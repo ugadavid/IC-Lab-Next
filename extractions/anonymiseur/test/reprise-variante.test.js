@@ -22,7 +22,7 @@ function workshop({versions=[one], current=project, desktop=true, local=new Map(
     return elements.get(id);
   }
   const ctx = vm.createContext({document:{getElementById},window:{fuoricampoDesktop:desktop},
-    sessionStorage:storage(new Map()),localStorage:storage(local),
+    workshopText:key=>require("../ui/langues.js").translate("fr",key),sessionStorage:storage(new Map()),localStorage:storage(local),
     workshopProgress:{hide(){}}, clearTimeout});
   for (const file of ['workshop-project.js','workshop-export.js']) {
     vm.runInContext(fs.readFileSync(path.join(__dirname,'../ui',file),'utf8'),ctx);

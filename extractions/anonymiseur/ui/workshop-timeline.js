@@ -25,20 +25,23 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     setTip(el, label);
     el.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' + iconPaths[el.id] + '"/></svg>';
   }
-  const tips = {
-    undo: 'Annuler (Ctrl+Z)',
-    redo: 'Rétablir (Ctrl+Y)',
-    mag: 'Aimants · aligner les passages pendant le glissement (Alt pour suspendre)',
-    loop: 'Boucle · relire la sélection avec une seconde de contexte (B)',
-    mode: 'Prévisualiser le résultat',
-    newMask: 'Ajouter une zone à flouter au curseur (M)',
-    newSound: 'Ajouter un passage sonore au curseur (S)',
-    zoomAll: 'Afficher toute la timeline'
-  };
-  for (const [id, label] of Object.entries(tips))
-    icon($(id), label);
-  $('newMask').append('Flouter');
-  $('newSound').append('Traiter le son');
+  const tips = () => ({
+    undo: workshopText('undo') + ' (Ctrl+Z)',
+    redo: workshopText('redo') + ' (Ctrl+Y)',
+    mag: workshopText('align'),
+    loop: workshopText('loopTip'),
+    mode: workshopText('preview'),
+    newMask: workshopText('addMaskTip'),
+    newSound: workshopText('addAudioTip'),
+    zoomAll: workshopText('allTime')
+  });
+  function updateTools() {
+    for (const [id, label] of Object.entries(tips()))
+      icon($(id), label);
+    $('newMask').append(workshopText('blur'));
+    $('newSound').append(workshopText('audio'));
+  }
+  updateTools();
   $('pickopenProject').onclick = () => $('openProject').click();
   const tip = $('toolTip');
   let tipTimer;
@@ -165,14 +168,14 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
       preview = review.beforePreview;
       review = null;
     }
-    $('review').textContent = 'Revoir les passages modifiés';
+    $('review').textContent = workshopText('review');
     $('reviewStatus').textContent = '';
     playingClip = false;
     playbackTurn++;
     cancelAnimationFrame(frame);
     playing = false;
     v.pause();
-    $('play').textContent = '▶ Lire';
+    $('play').textContent = workshopText('play');
     if (gain)
       gain.gain.value = 0;
   }
@@ -186,12 +189,12 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     let box = $('editor');
     box.replaceChildren();
     if (!selected) {
-      box.textContent = 'Choisissez une modification sur une piste ou ajoutez-en une.';
+      box.textContent = workshopText('selectPart');
       return;
     }
     let p = selected, isImg = p.type === 'image';
-    box.innerHTML = '<h2></h2><div class="row"><label>Début (secondes)<br><input id="start" type="number" step=".01"></label><label>Fin (secondes)<br><input id="end" type="number" step=".01"></label></div>';
-    box.querySelector('h2').textContent = isImg ? 'Zone à flouter' : 'Passage sonore';
+    box.innerHTML = '<h2></h2><div class="row"><label>' + workshopText('startSeconds') + '<br><input id="start" type="number" step=".01"></label><label>' + workshopText('endSeconds') + '<br><input id="end" type="number" step=".01"></label></div>';
+    box.querySelector('h2').textContent = isImg ? workshopText('mask') : workshopText('soundPart');
     for (let k of ['start', 'end']) {
       let n = $(k);
       n.min = 0;
@@ -213,7 +216,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
       b.onclick = fn;
       if (id)
         b.id = id;
-      icon(b, title + (id === 'deletePart' ? ' (Suppr)' : ''));
+      icon(b, title + (id === 'deletePart' ? ' (Delete)' : ''));
       let tools = box.querySelector('.miniTools');
       if (!tools) {
         tools = document.createElement('div');
@@ -222,7 +225,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
       }
       tools.append(b);
     }
-    btn('Scinder ici', () => {
+    btn(workshopText('splitHere'), () => {
       const { id, type, start, end, ...options } = p;
       p.end = t;
       add(type, t, end, options);
@@ -231,10 +234,10 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     }, 'split');
     if (!isImg) {
       let l = document.createElement('label');
-      l.textContent = 'Traitement du passage ';
+      l.textContent = workshopText('effect') + ' ';
       let sel = document.createElement('select');
       for (let e of ['Couper le son', 'Remplacer par un bip'])
-        sel.add(new Option(e, e));
+        sel.add(new Option(workshopMessage(e), e));
       sel.value = p.effect;
       sel.onchange = () => {
         p.effect = sel.value;
@@ -243,17 +246,17 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
       l.append(sel);
       box.append(l);
     }
-    btn(isImg ? 'Débuter le flou au curseur' : 'Débuter le passage au curseur', () => {
+    btn(isImg ? workshopText('startBlur') : workshopText('startAudio'), () => {
       p.start = t;
       edit();
       refresh();
     }, 'startAt');
-    btn(isImg ? 'Arrêter le flou au curseur' : 'Terminer le passage au curseur', () => {
+    btn(isImg ? workshopText('stopBlur') : workshopText('stopAudio'), () => {
       p.end = t;
       edit();
       refresh();
     }, 'stopAt');
-    btn(isImg ? 'Supprimer le masque' : 'Supprimer le passage sonore', removeSelected, 'deletePart');
+    btn(isImg ? workshopText('deleteMask') : workshopText('deleteSound'), removeSelected, 'deletePart');
     $('deletePart').dataset.selection = isImg ? 'image' : 'audio';
     $('deletePart').setAttribute('aria-keyshortcuts', 'Delete');
   }
@@ -278,11 +281,12 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
   document.addEventListener('keydown', deleteShortcut);
   let step = 1, durationTarget = null;
   const popup = $('popup'), dialog = $('durationBox');
-  const secondsLabel = n => String(n).replace('.', ',') + ' s';
+  const secondsLabel = n => new Intl.NumberFormat(workshopLanguage,{maximumFractionDigits:2}).format(n) + ' s';
   function updateSteps() {
-    for (const [id, sign, name] of [['back', '−', 'Reculer'], ['forward', '+', 'Avancer']]) {
+    for (const [id, sign, name] of [['back', '−', workshopText('back')], ['forward', '+', workshopText('forward')]]) {
+      $(id).title = name + (sign === '−' ? ' (←)' : ' (→)');
       $(id).textContent = sign + secondsLabel(step);
-      $(id).setAttribute('aria-label', name + ' de ' + secondsLabel(step));
+      $(id).setAttribute('aria-label', name + ' ' + secondsLabel(step));
     }
   }
   function place(el, x, y) {
@@ -362,7 +366,6 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
   for (const [id, sign, key] of [['back', -1, 'ArrowLeft'], ['forward', 1, 'ArrowRight']]) {
     $(id).onclick = () => moveByStep(sign);
     $(id).setAttribute('aria-keyshortcuts', key);
-    $(id).title = sign < 0 ? 'Reculer (←)' : 'Avancer (→)';
   }
   function editTiming(key, x, y) {
     pause();
@@ -420,14 +423,14 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     const p = durationTarget, value = parseDuration($('lengthInput').value);
     const max = availableCS(p), tooLong = value * 100 > max + 1e-8;
     $('fit').hidden = !tooLong || max < 1;
-    $('lengthInfo').textContent = tooLong ? 'Durée disponible : ' + (max / 100).toFixed(2).replace('.', ',') + ' s' :
-      !(value > 0) ? 'Saisissez une durée positive, par exemple 3s15.' :
-        'Début ' + fmt(p.start) + ' → Fin ' + fmt(p.start + value);
+    $('lengthInfo').textContent = tooLong ? workshopText('available') + ' · ' + (max / 100).toFixed(2).replace('.', ',') + ' s' :
+      !(value > 0) ? workshopText('positive') :
+        workshopText('begin') + ' ' + fmt(p.start) + ' → ' + workshopText('end') + ' ' + fmt(p.start + value);
     return value > 0 && !tooLong ? value : null;
   }
   function openLength(p, x, y) {
     durationTarget = p;
-    $('durationTitle').textContent = p.type === 'image' ? 'Durée du masque' : 'Durée du passage sonore';
+    $('durationTitle').textContent = p.type === 'image' ? workshopText('maskLength') : workshopText('audioLength');
     $('lengthInput').value = (Math.min(Math.round((p.end - p.start) * 100), availableCS(p)) / 100).toFixed(2).replace('.', ',');
     inspectLength();
     dialog.showModal();
@@ -509,7 +512,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
   function positionBar(b, p) {
     b.style.left = 100 * p.start / duration + '%';
     b.style.width = 100 * (p.end - p.start) / duration + '%';
-    b.title = (p.type === 'image' ? 'Flou' : p.effect) + ' · ' + fmt(p.start) + ' – ' + fmt(p.end);
+    b.title = (p.type === 'image' ? workshopText('blurring') : workshopMessage(p.effect)) + ' · ' + fmt(p.start) + ' – ' + fmt(p.end);
     b.setAttribute('aria-label', b.title);
   }
   function showTracks() {
@@ -528,7 +531,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
           b.className = 'bar ' + type + (p === selected ? ' active' : '');
           b.style.top = (3 + lane * 31) + 'px';
           b.innerHTML = '<i class="grip" data-edge="left"></i><span></span><i class="grip" data-edge="right"></i>';
-          b.querySelector('span').textContent = type === 'image' ? 'Flou' : p.effect;
+          b.querySelector('span').textContent = type === 'image' ? workshopText('blurring') : workshopMessage(p.effect);
           positionBar(b, p);
           b.onpointerdown = e => {
             if (e.button !== 0 || gesture)
@@ -553,9 +556,9 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
             refresh();
             const { clientX: x, clientY: y } = e;
             openPopup(x, y, [
-              ['Définir le début…', () => editTiming('d', x, y), 'D'],
-              ['Définir la fin…', () => editTiming('f', x, y), 'F'],
-              ['Définir la durée…', () => editTiming('u', x, y), 'U']
+              [workshopText('setStart'), () => editTiming('d', x, y), 'D'],
+              [workshopText('setEnd'), () => editTiming('f', x, y), 'F'],
+              [workshopText('duration') + '…', () => editTiming('u', x, y), 'U']
             ]);
           };
           b.onclick = e => {
@@ -595,7 +598,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
         [g.p.start, g.p.end] = match;
         track.style.setProperty('--snap', 100 * match[2] / duration + '%');
       }
-      $('snapInfo').textContent = match ? 'Aligné à ' + fmt(match[2]) : '';
+      $('snapInfo').textContent = match ? workshopText('aligned') + ' ' + fmt(match[2]) : '';
       positionBar(g.b, g.p);
       $('start').value = +g.p.start.toFixed(2);
       $('end').value = +g.p.end.toFixed(2);
@@ -636,7 +639,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
       const badge = document.createElement('span');
       badge.className = 'mask-count';
       badge.textContent = String(count);
-      badge.setAttribute('aria-label', count + ' masques superposés');
+      badge.setAttribute('aria-label', workshopText('overlaps',{count}));
       node.append(badge);
     }
   }
@@ -669,7 +672,6 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
         node.maskPart = p;
         node.className = 'mask';
         node.setAttribute('role', 'button');
-        node.setAttribute('aria-label', 'Zone à flouter ' + p.id + ' · flèches pour déplacer, Maj + flèches pour redimensionner');
         stage.append(node);
         node.onpointerdown = e => {
           if (preview || e.button !== 0 || drag)
@@ -707,6 +709,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
       }
       node.tabIndex = preview ? -1 : 0;
       node.classList.toggle('sel', p === selected);
+      node.setAttribute('aria-label', workshopText('maskLabel',{id:p.id}));
       Object.assign(node.style, { left: p.x * 100 + '%', top: p.y * 100 + '%', width: p.w * 100 + '%', height: p.h * 100 + '%' });
     }
     updateMaskCounts();
@@ -716,7 +719,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     for (let id of ['split', 'stopAt'])
       if ($(id))
         $(id).disabled = !(selected && t > selected.start + .01 && t < selected.end - .01);
-    setTip($('mode'), preview ? 'Revenir au montage' : 'Prévisualiser le résultat');
+    setTip($('mode'), preview ? workshopText('backEdit') : workshopText('preview'));
     $('mode').setAttribute('aria-pressed', preview);
   }
   stage.onpointermove = event => {
@@ -756,7 +759,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
       if (review.index + 1 === review.spans.length) {
         pause();
         seek(Math.max(span.start,span.end - .000001));
-        $('reviewStatus').textContent = 'Revue terminée.';
+        $('reviewStatus').textContent = workshopText('reviewDone');
         return;
       }
       jumpReview(review.index + 1);
@@ -784,7 +787,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
   function jumpReview(index) {
     review.index = index;
     seek(review.spans[index].start);
-    $('reviewStatus').textContent = 'Passage ' + (index + 1) + '/' + review.spans.length + ' · ← précédent · → suivant';
+    $('reviewStatus').textContent = workshopText('reviewPosition',{i:index+1,n:review.spans.length});
     if (playing && v.paused) v.play().catch(pause);
   }
   $('review').onclick = () => {
@@ -792,14 +795,14 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     pause();
     const spans = reviewIntervals(parts,range());
     if (!spans.length) {
-      $('reviewStatus').textContent = 'Aucun passage modifié dans cet extrait.';
+      $('reviewStatus').textContent = workshopText('noReview');
       refresh();
       return;
     }
     review = {spans,index:0,beforePreview:preview,cursor:t};
     preview = true;
     $('review').focus();
-    $('review').textContent = 'Arrêter la revue';
+    $('review').textContent = workshopText('stopReview');
     jumpReview(0);
     $('play').click();
   };
@@ -836,7 +839,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     }
     if (turn !== playbackTurn) return;
     playing = true;
-    $('play').textContent = 'Ⅱ Pause';
+    $('play').textContent = workshopText('pause');
     frame = requestAnimationFrame(tick);
   };
   $('seek').oninput = e => {
@@ -862,14 +865,14 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     const {start, end} = range();
     $('markStart').disabled = t >= end;
     $('markEnd').disabled = t <= start;
-    const action = playingClip ? 'Arrêter l’extrait' : 'Lire l’extrait';
+    const action = playingClip ? workshopText('stopClip') : workshopText('playClip');
     if ($('playClip').textContent !== action) $('playClip').textContent = action;
     if (shownRange && shownRange.start === start && shownRange.end === end) return;
     shownRange = {start, end};
     const a = 100 * start / duration, b = 100 * end / duration;
     $('clipBand').style.left = a + '%';
     $('clipBand').style.width = (b - a) + '%';
-    const summary = 'Début ' + fmt(start) + ' · Fin ' + fmt(end) + ' · Durée ' + fmt(end - start);
+    const summary = workshopText('begin') + ' ' + fmt(start) + ' · ' + workshopText('end') + ' ' + fmt(end) + ' · ' + workshopText('span') + ' ' + fmt(end - start);
     if ($('clipSummary').textContent !== summary) $('clipSummary').textContent = summary;
     for (const [id, time, min, max] of [['clipStart',start,0,end], ['clipEnd',end,start,duration]]) {
       const edge = $(id);
@@ -980,15 +983,15 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
         return;
       if ((localStorage.getItem(draftKey) || '') !== lastDraft) {
         draftWriteBlocked = true;
-        $('autos').textContent = 'Cette version a été modifiée dans un autre onglet. Enregistrez votre projet avec Ctrl+S.';
+        $('autos').textContent = workshopText('locked');
         return;
       }
       localStorage.setItem(draftKey, data);
       lastDraft = data;
-      $('autos').textContent = 'Reprise automatique à jour';
+      $('autos').textContent = workshopText('resume');
     }
     catch {
-      $('autos').textContent = 'Reprise automatique indisponible · enregistrez avec Ctrl+S';
+      $('autos').textContent = workshopText('noRecovery');
     }
   }
   function applyProject(p) {
@@ -1035,7 +1038,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
           await stream.write(blob);
           await stream.close();
           handle = target;
-          $('fileStatus').textContent = 'Projet enregistré · ' + target.name;
+          $('fileStatus').textContent = workshopText('projectSaved') + ' · ' + target.name;
           return;
         }
         catch (e) {
@@ -1050,10 +1053,10 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
       link.download = fileName;
       link.click();
       setTimeout(() => URL.revokeObjectURL(href), 60000);
-      $('fileStatus').textContent = 'Copie du projet proposée au téléchargement';
+      $('fileStatus').textContent = workshopText('downloadOffered');
     }
     catch (e) {
-      alert('Enregistrement impossible : ' + e.message);
+      alert(workshopText('saveFailed') + ' · ' + e.message);
     }
     finally {
       saving = false;
@@ -1079,8 +1082,8 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
         !/^[a-f0-9]{64}$/.test(imported.assetId) && !/^[a-f0-9]{64}$/.test(imported.playableId);
       const p = readProject(fromCatalogue ? {...imported, assetId, playableId} : imported);
       const question = fromCatalogue
-        ? 'Ce projet Proto05 utilise des identifiants de catalogue. Confirmez-vous que la vidéo choisie est bien sa source et que vous souhaitez ouvrir ce montage ?'
-        : 'Ouvrir ce projet à la place du montage affiché ?';
+        ? workshopText('protoSource')
+        : workshopText('openInstead');
       if (!confirm(question))
         return;
       if (draftWriteBlocked) {
@@ -1094,23 +1097,23 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
       applyProject(p);
       versions.imported();
       handle = null;
-      $('fileStatus').textContent = 'Projet ouvert · ' + file.name;
+      $('fileStatus').textContent = workshopText('projectOpened') + ' · ' + file.name;
     }
     catch (err) {
-      alert(err.message);
+      alert(workshopMessage(err.message));
     }
   };
   function readProject(project) {
     if (project?.format !== 'iclab-atelier')
-      throw Error('Format de projet inconnu.');
+      throw Error(workshopText('unknownProject'));
     if (project.version !== 1) {
       if (project.assetId !== assetId || project.playableId !== playableId)
-        throw Error('Ce projet appartient à une autre vidéo ou version. Choisissez le fichier vidéo correspondant.');
+        throw Error(workshopText('wrongProject'));
       return validateProject(project);
     }
     // La V12 autonome exprimait ses rectangles dans toute la scène 16:9.
     if (!project.media || project.media.name !== name || (Number.isSafeInteger(size) && project.media.size !== size))
-      throw Error('Le fichier vidéo du projet V12 ne correspond pas à cette version.');
+      throw Error(workshopText('oldFile'));
     const aspect = v.videoWidth / v.videoHeight;
     const width = Math.min(1, aspect / (16 / 9)), height = Math.min(1, (16 / 9) / aspect);
     function convert(parts) {
@@ -1124,7 +1127,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
         p.w = right - p.x;
         p.h = bottom - p.y;
         if (!(p.w > 0 && p.h > 0))
-          throw Error('Un masque V12 est entièrement en dehors de l’image.');
+          throw Error(workshopText('outside'));
       }
       return parts;
     }
@@ -1199,12 +1202,12 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     if (draft) {
       applyProject(JSON.parse(draft));
       lastDraft = draft;
-      $('autos').textContent = 'Montage récupéré automatiquement';
+      $('autos').textContent = workshopText('restored');
     }
   }
   catch {
     draftWriteBlocked = true;
-    $('autos').textContent = 'Ce brouillon ne peut pas être repris. Ouvrez votre fichier projet ou enregistrez une copie avec Ctrl+S.';
+    $('autos').textContent = workshopText('badDraft');
   }
   const recoveredDraft = Boolean(lastDraft) && !draftWriteBlocked;
   ready = true;
@@ -1238,6 +1241,14 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     if (wasPlaying) refresh();
     autoSave();
   }
+  window.addEventListener('fuoricampo-language', () => {
+    shownRange = null;
+    if (dialog.open && durationTarget) {
+      $('durationTitle').textContent = workshopText(durationTarget.type === 'image' ? 'maskLength' : 'audioLength');
+      inspectLength();
+    }
+    updateTools(); updateSteps(); edit(); refresh(); versions?.syncProject();
+  });
   return { suspend, resume() {
       v.currentTime = t;
       sizePicture();

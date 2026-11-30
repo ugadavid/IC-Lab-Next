@@ -8,7 +8,8 @@ const {desktopHandler,origin} = require("./transport.cjs");
 
 const {installMenus} = require("./menus.cjs");
 
-const title = "Fuoricampo — Atelier d’anonymisation";
+const {names, translate} = require("../ui/langues.js");
+const title = "Fuoricampo";
 const root = path.join(process.env.LOCALAPPDATA,"IC-Lab","Anonymiseur");
 const profile = path.join(root,"profil-windows");
 const lastFile = path.join(profile,"derniere-video.json");
@@ -16,20 +17,46 @@ app.setName(title);
 app.setAppUserModelId("ICLab.AtelierAnonymisation");
 require("node:fs").mkdirSync(profile,{recursive:true});
 app.setPath("userData",profile);
+const languageFile = path.join(profile,"langue.txt");
+const syncFs = require("node:fs");
+let code = "fr";
+try {
+  const saved = syncFs.readFileSync(languageFile,"utf8").trim();
+  if (Object.hasOwn(names,saved)) code = saved;
+} catch (error) { if (error.code !== "ENOENT") throw error; }
+const tr = key => translate(code,key);
+const preferences = {
+  get code() { return code; },
+  save(next) {
+    if (!Object.hasOwn(names,next)) return;
+    syncFs.writeFileSync(languageFile + ".tmp",next,"utf8");
+    syncFs.renameSync(languageFile + ".tmp",languageFile);
+    code = next;
+    // Inno Setup reads this value before displaying its language selector.
+    const reg = path.join(process.env.SystemRoot,"System32","reg.exe");
+    const key = "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\ICLab.AtelierAnonymisation_is1";
+    const run = args => require("node:child_process").spawnSync(reg,args,{windowsHide:true,stdio:"ignore"});
+    const location = require("node:child_process").spawnSync(reg,["query",key,"/v","InstallLocation","/reg:64"],
+      {windowsHide:true,encoding:"utf8"});
+    const folder = /REG_SZ\s+([^\r\n]+)/.exec(location.stdout || "")?.[1].trim();
+    if (folder && path.resolve(folder).toLowerCase() === path.dirname(process.execPath).toLowerCase())
+      run(["add",key,"/v","Inno Setup: Language","/d",code,"/f","/reg:64"]);
+  }
+};
 let win, workshop, closing = false, canClose = false;
 
 async function chooseVideo() {
-  const result = await dialog.showOpenDialog(win,{title:"Ouvrir une vidéo",properties:["openFile"],
-    filters:[{name:"Vidéos",extensions:["mp4","m4v","mov","webm"]},{name:"Tous les fichiers",extensions:["*"]}]});
+  const result = await dialog.showOpenDialog(win,{title:tr('pickVideo'),properties:["openFile"],
+    filters:[{name:tr('videos'),extensions:["mp4","m4v","mov","webm"]},{name:tr('allFiles'),extensions:["*"]}]});
   return result.canceled ? null : result.filePaths[0];
 }
 async function chooseFolder() {
-  const result = await dialog.showOpenDialog(win,{title:"Choisir le dossier des MP4",properties:["openDirectory"]});
+  const result = await dialog.showOpenDialog(win,{title:tr('pickFolder'),properties:["openDirectory"]});
   return result.canceled ? null : result.filePaths[0];
 }
 async function chooseDestination(name) {
-  const result = await dialog.showSaveDialog(win,{title:"Enregistrer le MP4 dans un nouveau fichier",
-    defaultPath:name,filters:[{name:"Vidéo MP4",extensions:["mp4"]}]});
+  const result = await dialog.showSaveDialog(win,{title:tr('pickDestination'),
+    defaultPath:name,filters:[{name:"MP4",extensions:["mp4"]}]});
   return result.canceled ? null : result.filePath;
 }
 async function closeWindow(event) {
@@ -40,8 +67,8 @@ async function closeWindow(event) {
   try {
     if (workshop.hasActiveExport()) {
       const {response} = await dialog.showMessageBox(win,{type:"question",title,
-        message:"Un export MP4 est en cours.",detail:"Gardez la fenêtre ouverte pour le terminer, ou arrêtez le rendu et quittez.",
-        buttons:["Continuer l’export","Arrêter et quitter"],defaultId:0,cancelId:0});
+        message:tr('closeExport'),detail:tr('closeDetail'),
+        buttons:[tr('continue'),tr('stopQuit')],defaultId:0,cancelId:0});
       if (response === 0) return;
     }
     // Le même geste que lors d’un changement de page arrête la lecture et enregistre le brouillon.
@@ -86,7 +113,11 @@ async function start() {
   win = new BrowserWindow({title,icon:path.join(__dirname,"fuoricampo.ico"),width:1280,height:840,minWidth:750,minHeight:540,show:false,
     autoHideMenuBar:false,webPreferences:{preload:path.join(__dirname,"preload.cjs"),
       additionalArguments:["--fuoricampo-version="+app.getVersion()],sandbox:true,contextIsolation:true,nodeIntegration:false,webviewTag:false}});
-  installMenus(win,{Menu,ipcMain},origin);
+  ipcMain.on("fuoricampo:initial-language", event => {
+    event.returnValue = event.sender === win.webContents && event.senderFrame === win.webContents.mainFrame &&
+      URL.parse(event.senderFrame.url)?.origin === origin ? code : "fr";
+  });
+  installMenus(win,{Menu,ipcMain},origin,preferences);
   win.webContents.on("will-navigate",event => { if (URL.parse(event.url)?.origin !== origin) event.preventDefault(); });
   win.webContents.setWindowOpenHandler(({url}) => {
     const link = new URL(url);

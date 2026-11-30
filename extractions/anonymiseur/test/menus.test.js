@@ -24,7 +24,7 @@ test('le menu natif suit la fenêtre, la sélection et les commandes de l’atel
     return {getMenuItemById: id => items.find(item => item.id === id)};
   }};
   installMenus(win, {Menu, ipcMain}, origin);
-  assert.deepEqual(template.map(group => group.label.replace('&','')), ['Fichier','Édition','Aide']);
+  assert.deepEqual(template.map(group => group.label.replace('&','')), ['Fichier','Édition','Affichage','Aide']);
   const item = id => menu.getMenuItemById(id);
   const send = (state, senderFrame = frame) => ipcMain.emit('fuoricampo:menu-state', {sender:win.webContents, senderFrame}, state);
   assert.equal(item('save').enabled, false);

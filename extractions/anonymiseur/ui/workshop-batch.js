@@ -3,17 +3,17 @@
 function mountWorkshopBatch({request, newId, isLocked, onPublished}) {
   const $ = id => document.getElementById(id);
   const checked = new Set(), rows = new Map();
-  const phases = {queued:'En attente',starting:'Préparation',rendering:'Rendu',validating:'Vérification',publishing:'Enregistrement'};
+  const phases = () => ({queued:workshopText('queued'),starting:workshopText('prepare'),rendering:workshopText('render'),validating:workshopText('verify'),publishing:workshopText('saving')});
   let batch = null, sending = false, generation = 0, timer, pending = null;
   const running = () => ['choosing','running'].includes(batch?.status);
   function controls() {
     const locked = sending || running() || isLocked();
     for (const {box} of rows.values()) box.disabled = locked;
     $('exportBatch').disabled = locked || !checked.size;
-    $('exportBatch').textContent = 'Exporter ensemble' + (checked.size ? ' (' + checked.size + ')' : '') + '…';
+    $('exportBatch').textContent = workshopText('batch') + (checked.size ? ' (' + checked.size + ')' : '') + '…';
     $('retryBatch').hidden = !pending && !batch?.items.some(item => item.status === 'failed');
     $('retryBatch').disabled = locked;
-    $('retryBatch').textContent = pending ? 'Réessayer la demande' : 'Réessayer les échecs';
+    $('retryBatch').textContent = pending ? workshopText('retryRequest') : workshopText('retryFailed');
   }
   function paint() {
     const items = new Map((batch?.items || []).map(item => [item.versionId,item]));
@@ -21,16 +21,16 @@ function mountWorkshopBatch({request, newId, isLocked, onPublished}) {
       const item = items.get(id);
       if (!item) { row.result.hidden = true; continue; }
       const label = item.status === 'completed' ? '✓ ' + item.destination :
-        item.status === 'failed' ? 'Échec · ' + item.error :
-        item.status === 'rendering' ? 'Rendu · ' + (item.progress ?? 0) + ' %' : phases[item.status] || '';
+        item.status === 'failed' ? workshopText('failed') + ' · ' + workshopMessage(item.error) :
+        item.status === 'rendering' ? workshopText('render') + ' · ' + (item.progress ?? 0) + ' %' : phases()[item.status] || '';
       if (row.result.textContent !== label) row.result.textContent = label;
       row.result.hidden = batch.status === 'cancelled';
     }
     const total = batch?.items.length || 0;
     const done = batch?.items.filter(item => item.status === 'completed').length || 0;
-    const messages = {choosing:'Choisissez le dossier des MP4.',cancelled:'Choix du dossier annulé.',
-      running:done + ' sur ' + total + ' enregistrés…',completed:done + ' sur ' + total + ' enregistrés.',
-      partial:done + ' sur ' + total + ' enregistrés. Les sorties réussies sont conservées.',failed:batch?.error};
+    const messages = {choosing:workshopText('folderPrompt'),cancelled:workshopText('folderCancel'),
+      running:workshopText('completedBatch',{done,total}) + '…',completed:workshopText('completedBatch',{done,total}),
+      partial:workshopText('completedBatch',{done,total}) + '. ' + workshopText('batchPartial'),failed:workshopMessage(batch?.error)};
     $('batchStatus').textContent = messages[batch?.status] || '';
     controls();
   }
@@ -51,7 +51,7 @@ function mountWorkshopBatch({request, newId, isLocked, onPublished}) {
       if (running()) timer = setTimeout(sync,500);
     } catch (error) {
       if (generation !== turn) return;
-      $('batchStatus').textContent = error.message;
+      $('batchStatus').textContent = workshopMessage(error.message);
       if ($('serverVersions').open || running()) timer = setTimeout(sync,1500);
     }
   }
@@ -66,7 +66,7 @@ function mountWorkshopBatch({request, newId, isLocked, onPublished}) {
       if (running()) timer = setTimeout(sync,250);
     } catch (error) {
       pending = error.status ? null : operation;
-      $('batchStatus').textContent = error.message;
+      $('batchStatus').textContent = workshopMessage(error.message);
       if (error.status === 409) void sync();
     } finally { sending = false; controls(); }
   }

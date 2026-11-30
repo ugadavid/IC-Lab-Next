@@ -9,7 +9,9 @@ const {failure} = require("./stockage");
 const types = {".html":"text/html; charset=utf-8", ".js":"text/javascript; charset=utf-8",
   ".png":"image/png", ".webp":"image/webp", ".svg":"image/svg+xml",
   ".css":"text/css; charset=utf-8", ".mp4":"video/mp4", ".m4v":"video/mp4", ".mov":"video/quicktime", ".webm":"video/webm"};
-const ui = new Set(["index.html","local.js","menus.js","bandeau.css","aide.css",
+const localizedFigures = ["es","it","pt","ro"].flatMap(code =>
+  ["extrait","masque-son","versions"].map(name => "aide/" + code + "/" + name + ".png"));
+const ui = new Set([...localizedFigures,"index.html","langues.js","localisation.js","local.js","menus.js","bandeau.css","aide.css",
   "aide/extrait.png","aide/masque-son.png","aide/versions.png","workshop-project.js","workshop-timeline.js","workshop-timeline.css",
   "workshop-progress.js","workshop-batch.js","workshop-versions.js","workshop-export.js"]);
 const logos = new Set(["logos/fuoricampo.png","logos/parlavia.png","logos/uga.webp","logos/lidilem.svg"]);

@@ -18,10 +18,10 @@ choose.onclick = async () => {
     timeline?.suspend();
     const response = await fetch('/api/choisir', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{}'});
     const result = await response.json();
-    if (!response.ok) throw Error(result.error);
+    if (!response.ok) throw Error(workshopMessage(result.error));
     if (result.source) location.assign('?video=' + result.source.id);
   } catch (error) {
-    notify(error.message || 'Impossible de choisir la vidéo.');
+    notify(error.message || workshopText('cannotPick'));
   } finally {
     choose.disabled = false;
     if (hadFocus && document.activeElement === document.body) choose.focus({preventScroll:true});
@@ -31,7 +31,7 @@ choose.onclick = async () => {
 async function openSource(id) {
   const url = '/api/sources/' + encodeURIComponent(id);
   const response = await fetch(url, {cache:'no-store'});
-  if (!response.ok) { notify('Choisissez à nouveau cette vidéo pour retrouver ses montages.'); return; }
+  if (!response.ok) { notify(workshopText('selectAgain')); return; }
   const {source} = await response.json();
   const heading = document.getElementById('sourceName');
   heading.textContent = heading.title = source.name;
@@ -40,12 +40,12 @@ async function openSource(id) {
   document.getElementById('sourceLabel').hidden = false;
   video.onloadeddata = () => {
     if (timeline) return;
-    if (!(Number.isFinite(video.duration) && video.duration > 0)) { notify('Durée du média indisponible.'); return; }
+    if (!(Number.isFinite(video.duration) && video.duration > 0)) { notify(workshopText('mediaDuration')); return; }
     panel.hidden = true;
     for (const key of ['workspace','projectTools','variantField','layoutBtn']) document.getElementById(key).hidden = false;
     timeline = mountWorkshopTimeline({video, assetId:id, playableId:id, name:source.name, size:source.size, media:() => ({})});
   };
-  video.onerror = () => notify('Cette vidéo ne peut pas être lue ici. Choisissez un MP4 H.264 ou un fichier WebM compatible avec votre navigateur.');
+  video.onerror = () => notify(workshopText('cannotPlay'));
   video.src = url + '/media';
 }
 const mediaId = new URL(location.href).searchParams.get('video');

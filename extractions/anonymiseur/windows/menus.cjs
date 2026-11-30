@@ -1,6 +1,9 @@
 'use strict';
 
-function installMenus(win, {Menu, ipcMain}, origin) {
+function installMenus(win, {Menu, ipcMain}, origin, preferences = {code:'fr', save() {}}) {
+  const {names, translate} = require('../ui/langues.js');
+  const tr = key => translate(preferences.code,key);
+  let menu, latest = {};
   const contents = win.webContents;
   const items = [];
   function command(id, label, accelerator) {
@@ -16,29 +19,43 @@ function installMenus(win, {Menu, ipcMain}, origin) {
     };
   }
   const separator = {type: 'separator'};
-  const menu = Menu.buildFromTemplate([
-    {label: '&Fichier', submenu: [
-      command('chooseMedia', 'Choisir une vidéo…'), separator,
-      command('saveVersion', 'Enregistrer une version…'), command('listVersions', 'Versions…'), separator,
-      command('pickopenProject', 'Importer un projet JSON…'), command('save', 'Exporter le projet JSON…', 'Ctrl+S'), separator,
-      command('exportMp4', 'Exporter en MP4…'), command('lastExport', 'Lire l’export'), separator,
-      {label: 'Quitter', click: () => win.close()}
+  function rebuild() {
+    items.length = 0;
+    menu = Menu.buildFromTemplate([
+    {label: tr('file'), submenu: [
+      command('chooseMedia', tr('choose')), separator,
+      command('saveVersion', tr('saveVersion') + '…'), command('listVersions', tr('versions') + '…'), separator,
+      command('pickopenProject', tr('import')), command('save', tr('save'), 'Ctrl+S'), separator,
+      command('exportMp4', tr('export') + '…'), command('lastExport', tr('read')), separator,
+      {label: tr('quit'), click: () => win.close()}
     ]},
-    {label: 'É&dition', submenu: [
-      command('undo', 'Annuler', 'Ctrl+Z'), command('redo', 'Rétablir', 'Ctrl+Y'), separator,
-      command('newMask', 'Ajouter une zone à flouter', 'M'), command('newSound', 'Ajouter un passage sonore', 'S'),
-      command('split', 'Scinder au curseur'), command('deletePart', 'Supprimer la sélection', 'Delete')
+    {label: tr('edit'), submenu: [
+      command('undo', tr('undo'), 'Ctrl+Z'), command('redo', tr('redo'), 'Ctrl+Y'), separator,
+      command('newMask', tr('newMask'), 'M'), command('newSound', tr('newSound'), 'S'),
+      command('split', tr('split')), command('deletePart', tr('deletePart'), 'Delete')
     ]},
-    {label: '&Aide', submenu: [
-      command('guide', 'Prise en main', 'F1'), command('shortcuts', 'Raccourcis clavier'), separator,
-      command('about', 'À propos de Fuoricampo')
+    {label: tr('view'), submenu: [{label: tr('language'), submenu: Object.entries(names).map(([code,label]) => ({
+      type: 'radio', label, checked: preferences.code === code,
+      click() {
+        preferences.save(code);
+        rebuild();
+        if (URL.parse(contents.getURL())?.origin === origin) contents.send('fuoricampo:language', code);
+      }
+    }))}]},
+    {label: tr('helpMenu'), submenu: [
+      command('guide', tr('guide'), 'F1'), command('shortcuts', tr('shortcuts')), separator,
+      command('about', tr('about'))
     ]}
   ]);
-  win.setMenu(menu);
+    win.setMenu(menu);
+    update(latest);
+  }
+  rebuild();
   function update(state) {
+    latest = state;
     for (const id of items) menu.getMenuItemById(id).enabled = state[id] === true;
-    const names = {image: 'Supprimer le masque', audio: 'Supprimer le passage sonore'};
-    menu.getMenuItemById('deletePart').label = names[state.selection] || 'Supprimer la sélection';
+    const names = {image: tr('deleteMask'), audio: tr('deleteSound')};
+    menu.getMenuItemById('deletePart').label = names[state.selection] || tr('deletePart');
   }
   function receive(event, state) {
     if (event.sender !== contents || event.senderFrame !== contents.mainFrame ||

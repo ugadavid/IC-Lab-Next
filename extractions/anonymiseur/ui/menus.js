@@ -63,7 +63,6 @@ window.workshopMenu = (() => {
     if (!event.repeat) openHelp('guide');
   }, true);
 
-  $('aboutVersion').textContent = desktop ? 'Version Windows ' + desktop.version : 'Édition navigateur';
   $('browserFiles').hidden = !!desktop;
   if (desktop) {
     const observer = new MutationObserver(publish);

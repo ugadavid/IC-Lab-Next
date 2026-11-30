@@ -62,7 +62,24 @@ try {
     [IO.File]::WriteAllText("$dist/SHA256.txt","$sha  $name" + [Environment]::NewLine)
     Copy-Item -LiteralPath "$PSScriptRoot/MEMO-ZI.md" -Destination $dist
     [void][IO.Directory]::CreateDirectory($OutputRoot)
-    [IO.Directory]::Move($dist,$destination)
+    # Copier dans un dossier frère pour hériter des droits de la livraison.
+    $stagingName = '.fuoricampo-' + [Guid]::NewGuid()
+    $publication = Join-Path ([IO.Path]::GetDirectoryName($destination)) $stagingName
+    [void][IO.Directory]::CreateDirectory($publication)
+    try {
+        foreach ($file in $name,'SHA256.txt','MEMO-ZI.md') {
+            [IO.File]::Copy((Join-Path $dist $file),(Join-Path $publication $file))
+        }
+        CheckHash (Join-Path $publication $name) $sha
+        [IO.Directory]::Move($publication,$destination)
+    } finally {
+        if ([IO.Directory]::Exists($publication)) {
+            foreach ($file in $name,'SHA256.txt','MEMO-ZI.md') {
+                [IO.File]::Delete((Join-Path $publication $file))
+            }
+            [IO.Directory]::Delete($publication)
+        }
+    }
     Write-Output "$destination/$name"
 } finally {
     $resolved = [IO.Path]::GetFullPath($work)
