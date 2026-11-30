@@ -7,6 +7,22 @@ const os = require("node:os");
 const path = require("node:path");
 const {desktopHandler,origin} = require("../windows/transport.cjs");
 
+test("les quatre logos sont servis hors ligne sous leur format réel", async () => {
+  const handle = desktopHandler({});
+  for (const [name, mime, original] of [
+    ["fuoricampo.png", "image/png", "fuoricampo.png"],
+    ["parlavia.png", "image/png", "parlavia.png"],
+    ["uga.webp", "image/webp", "uga.png"],
+    ["lidilem.svg", "image/svg+xml", "lidilem.png"]
+  ]) {
+    const response = await handle(new Request(origin + "/logos/" + name));
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("Content-Type"), mime);
+    const expected = await fs.readFile(path.join(__dirname, "../assets/logos", original));
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), expected);
+  }
+});
+
 test("les requêtes de la fenêtre lisent les plages et passent par le même contrôle d’origine",async () => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(),"atelier-transport-"));
   try {

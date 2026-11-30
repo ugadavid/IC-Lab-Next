@@ -89,6 +89,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
   const range = () => clip || {start:0, end:duration};
   const historyEntry = () => savedClip ? [saved, savedId, savedClip] : [saved, savedId];
   let saved = JSON.stringify(parts), savedId = selected?.id, looping = false, magnet = false, frame;
+  let versions;
   function trackEdit() {
     if (drag || gesture || clipDrag)
       return;
@@ -98,6 +99,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
       savedClip = clip;
       historyForward.length = 0;
       saved = next;
+      versions?.syncProject();
     }
     savedId = selected?.id;
     $('undo').disabled = !historyBack.length;
@@ -111,6 +113,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     [saved, savedId, savedClip = null] = from.pop();
     clip = savedClip;
     parts = JSON.parse(saved);
+    versions?.syncProject();
     selected = parts.find(p => p.id === savedId) || null;
     edit();
     refresh();
@@ -1096,6 +1099,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
         }
       }
       applyProject(p);
+      versions.imported();
       handle = null;
       $('fileStatus').textContent = 'Projet ouvert · ' + file.name;
     }
@@ -1142,13 +1146,19 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     refresh();
   };
   const layoutKey = 'iclab-v12-disposition';
-  let hasReaderPreference = false;
+  let hasReaderPreference = false, autoReaderSize = 100;
+  function showReaderSize() {
+    const actual = Math.round(100 * $('stage').getBoundingClientRect().width / Math.max(1, view.clientWidth));
+    if (!hasReaderPreference) $('readerSize').value = clamp(Math.round(actual / 5) * 5, 40, 100);
+    $('sizeLabel').textContent = (hasReaderPreference ? $('readerSize').value : actual) + ' %';
+  }
   function applyLayout() {
     const left = visibleTimes()[0];
     document.body.classList.toggle('wide', $('workspaceWidth').value === 'wide');
     document.body.dataset.panel = $('panelSide').value;
-    document.body.style.setProperty('--reader-size', $('readerSize').value + '%');
-    $('sizeLabel').textContent = $('readerSize').value + ' %';
+    document.body.classList.toggle('reader-auto', !hasReaderPreference);
+    document.body.style.setProperty('--reader-size', (hasReaderPreference ? $('readerSize').value : autoReaderSize) + '%');
+    showReaderSize();
     setZoom(zoom, left);
   }
   try {
@@ -1170,9 +1180,10 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
   applyLayout();
   for (const id of ['workspaceWidth', 'panelSide', 'readerSize']) {
     $(id).oninput = () => {
+      if (id === 'readerSize') hasReaderPreference = true;
       applyLayout();
       try {
-        localStorage.setItem(layoutKey, JSON.stringify({ width: $('workspaceWidth').value, panel: $('panelSide').value, size: +$('readerSize').value }));
+        localStorage.setItem(layoutKey, JSON.stringify({ width: $('workspaceWidth').value, panel: $('panelSide').value, size: hasReaderPreference ? +$('readerSize').value : undefined }));
       }
       catch {
       }
@@ -1182,6 +1193,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     const box = $('layoutBox');
     if (!box.matches(':popover-open'))
       return;
+    showReaderSize();
     const r = $('layoutBtn').getBoundingClientRect();
     box.style.margin = '0';
     box.style.inset = 'auto';
@@ -1210,10 +1222,10 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     const pictureHeight = $('stage').getBoundingClientRect().height;
     const overflow = Math.max(0, view.getBoundingClientRect().bottom + 48 - innerHeight);
     const percent = 100 * (1 - overflow / Math.max(1, pictureHeight));
-    $('readerSize').value = clamp(Math.floor(percent / 5) * 5, 40, 100);
+    autoReaderSize = clamp(Math.floor(percent / 5) * 5, 40, 100);
     applyLayout();
   }
-  mountWorkshopVersions({
+  versions = mountWorkshopVersions({
     assetId, playableId, snapshot, pause, media, restore(project) {
       applyProject(project);
       handle = null;

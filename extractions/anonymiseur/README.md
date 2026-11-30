@@ -1,6 +1,6 @@
 # Atelier d’anonymisation autonome · 0.1.1
 
-L’[application Windows 0.1.5](windows/README.md) installe cette interface, son lecteur et les outils de rendu. Son raccourci **Atelier d’anonymisation** ouvre une fenêtre dédiée. Les instructions ci-dessous concernent l’édition navigateur.
+L’[application Windows 0.1.6](windows/README.md) installe cette interface, son lecteur et les outils de rendu. Son raccourci **Atelier d’anonymisation** ouvre une fenêtre dédiée. Les instructions ci-dessous concernent l’édition navigateur.
 
 Depuis la racine du clone sur CODEX_VM, lancez cette commande dans PowerShell.
 
@@ -16,7 +16,7 @@ Ouvrez **http://127.0.0.1:8797** dans Edge ou Chrome. Gardez la console ouverte 
 2. Placez le curseur au début du flou, appuyez sur **M**, dessinez ou ajustez le cadre et réglez la fin du passage. Cliquez sur **Enregistrer une version** et nommez-la *Visages seuls*.
 3. Déplacez le curseur, appuyez sur **S** et choisissez **Couper le son**. Ajustez sa fin indépendamment du flou. **B** boucle sur le passage sélectionné. Enregistrez *Visages et voix*.
 4. Le lendemain, relancez la commande et choisissez la même vidéo. **Versions (2)** rouvre chacune des variantes. Le même profil de navigateur retrouve aussi le brouillon, le curseur et l’historique d’annulation. **Ctrl+S** permet de garder le projet JSON v2 dans un fichier de votre choix.
-5. Ouvrez la variante souhaitée et cliquez sur **Exporter en MP4**. Si le montage a changé, nommez d’abord la nouvelle variante. Dans le dialogue Windows, choisissez un **nouveau nom de fichier** et son dossier. À la fin du contrôle du rendu, ouvrez le MP4 depuis l’Explorateur. **Lire le dernier MP4** retrouve également le dernier résultat disponible de la variante.
+5. Ouvrez la variante souhaitée et cliquez sur **Exporter en MP4**. Si le montage a changé, nommez d’abord la nouvelle variante. Dans le dialogue Windows, choisissez un **nouveau nom de fichier** et son dossier. À la fin du contrôle du rendu, ouvrez le MP4 depuis l’Explorateur. **▶ Lire l’export** retrouve également le dernier résultat disponible de la variante.
 
 ## Ce qui est enregistré
 

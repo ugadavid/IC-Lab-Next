@@ -7,9 +7,11 @@ const path = require("node:path");
 const {failure} = require("./stockage");
 
 const types = {".html":"text/html; charset=utf-8", ".js":"text/javascript; charset=utf-8",
+  ".png":"image/png", ".webp":"image/webp", ".svg":"image/svg+xml",
   ".css":"text/css; charset=utf-8", ".mp4":"video/mp4", ".m4v":"video/mp4", ".mov":"video/quicktime", ".webm":"video/webm"};
-const ui = new Set(["index.html","local.js","workshop-project.js","workshop-timeline.js","workshop-timeline.css",
+const ui = new Set(["index.html","local.js","bandeau.css","workshop-project.js","workshop-timeline.js","workshop-timeline.css",
   "workshop-progress.js","workshop-batch.js","workshop-versions.js","workshop-export.js"]);
+const logos = new Set(["logos/fuoricampo.png","logos/parlavia.png","logos/uga.webp","logos/lidilem.svg"]);
 function json(res,status,body) {
   res.writeHead(status,{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"});
   res.end(JSON.stringify(body));
@@ -61,6 +63,7 @@ function createHandler(workshop, origin) {
       if (!reading && (req.headers.origin !== origin || !isJson(req.headers["content-type"])))
         throw failure(403,"Ouvrez l’atelier pour effectuer cette action.");
       const name = route === "/" ? "index.html" : route.slice(1);
+      if (reading && logos.has(name)) return await sendFile(req,res,path.join(__dirname,"assets",name));
       if (reading && ui.has(name)) return await sendFile(req,res,path.join(__dirname,"ui",name));
       if (route === "/api/choisir" && req.method === "POST") return json(res,200,{source:await workshop.open()});
       const out = /^\/api\/exports\/([a-f0-9-]{36})$/.exec(route);

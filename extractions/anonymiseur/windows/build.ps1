@@ -32,6 +32,10 @@ try {
     foreach ($item in 'atelier-local.js','exports-groupes.js','http-local.js','stockage.js','NOTICES.md','ui','moteur') {
         Copy-Item -Recurse -LiteralPath "$source/$item" -Destination $app
     }
+    $logos = New-Item -ItemType Directory -Force -Path "$app/assets/logos"
+    foreach ($name in 'fuoricampo.png','parlavia.png','uga.webp','lidilem.svg') {
+        Copy-Item -LiteralPath "$source/assets/logos/$name" -Destination $logos
+    }
     Copy-Item -LiteralPath "$PSScriptRoot/DEPENDANCES.md" -Destination "$stage/DEPENDANCES.md"
     Copy-Item -LiteralPath "$FFmpegDir/LICENSE" -Destination "$tools/COPYING.txt"
     Copy-Item -LiteralPath "$FFmpegDir/README.txt" -Destination "$tools/README-Gyan.txt"

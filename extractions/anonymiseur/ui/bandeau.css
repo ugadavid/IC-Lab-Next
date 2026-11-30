@@ -1,0 +1,150 @@
+/* Bandeau Fuoricampo, validé dans la maquette 251. */
+body {
+  --gouttiere: clamp(12px, 2.2vw, 28px);
+}
+header.identites {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px var(--gouttiere);
+  background: #fff;
+  border-bottom: 1px solid #bbc9c1;
+}
+.atelier-marque, .partenaires {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+.atelier-marque { gap: 20px; }
+.partenaires { gap: 18px; }
+.identites img { display: block; height: auto; }
+.fuoricampo { width: 210px; }
+.signature {
+  display: flex;
+  align-items: center;
+  border-left: 1px solid #d8ded8;
+  padding-left: 18px;
+}
+/* Le fond crème et le mot-symbole appartiennent au même original. */
+.papier {
+  position: relative;
+  display: block;
+  width: 91px;
+  height: 34px;
+  overflow: hidden;
+  border-radius: 3px;
+}
+.papier img { position: absolute; top: 50%; transform: translateY(-50%); width: 100%; }
+.uga { width: 81px; }
+.lidilem { width: 133px; }
+
+main.plan { padding: 14px var(--gouttiere) 28px; }
+.session {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.projet {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, max-content);
+  justify-content: start;
+  align-items: end;
+  column-gap: 22px;
+  min-width: 0;
+}
+.champ { min-width: 0; position: relative; }
+.champ + .champ { border-left: 1px solid #c4cfc8; padding-left: 21px; }
+.libelle { display: block; color: #4e625c; font-size: 12px; line-height: 1.35; }
+.nom { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+h1.nom {
+  font: normal 26px/1.25 Georgia, serif;
+  letter-spacing: -.55px;
+  margin: 2px 0 0;
+}
+.variante {
+  font: 600 17px/1.45 "Segoe UI", Arial, sans-serif;
+  padding-bottom: 1px;
+  color: #174e46;
+}
+.fenetre, .outils, .groupe, .reprise { display: flex; align-items: center; }
+.fenetre { gap: 7px; flex: none; }
+.fenetre #layoutBtn { margin: 0; }
+.outils { margin: 13px 0 14px; gap: 8px 14px; flex-wrap: wrap; }
+.groupe { gap: 6px; }
+.outils button, .bouton-lecture, .fenetre button { font-size: 14px; }
+.groupe + .groupe { border-left: 1px solid #c4cfc8; padding-left: 14px; }
+.bouton-lecture {
+  position: relative;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  border: 1px solid #9dbbb0;
+  border-radius: 7px;
+  background: #e7f1eb;
+  color: #184c40;
+  padding: 8px 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.bouton-lecture[href]:hover { background: #d9eae0; }
+.bouton-lecture:focus-visible, .nom:focus-visible { outline: 3px solid #ae741b; outline-offset: 2px; }
+.aide-titre { display: none; }
+.nom:focus-visible + .aide-titre, .bouton-lecture:focus-visible::after {
+  display: block;
+  position: absolute;
+  inset: 100% auto auto 0;
+  margin-top: 4px;
+  z-index: 2;
+  width: max-content;
+  max-width: min(32rem, 85vw);
+  padding: 6px 9px;
+  border-radius: 5px;
+  background: #213b34;
+  color: white;
+  font: 13px/1.45 "Segoe UI", Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+.bouton-lecture:focus-visible::after { content: attr(title); }
+.reprise { gap: 6px; margin-left: auto; color: #4e625c; font-size: 12px; }
+.reprise::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #53826b; }
+/* Le réglage manuel du lecteur garde la priorité sur la taille automatique. */
+.reader-auto .stage { width: min(100%, max(var(--reader-size), 403px)); }
+@media (max-width: 960px) {
+  .session { column-gap: 12px; }
+  .projet { column-gap: 12px; }
+  .champ + .champ { padding-left: 12px; }
+  .fenetre, .groupe { gap: 5px; }
+  h1.nom { font-size: 23px; }
+}
+@media (max-width: 780px) {
+  .reader-auto .stage { width: 100%; }
+  .session { flex-wrap: wrap; gap: 9px; }
+  .projet { flex-basis: 100%; }
+  .outils { margin-top: 9px; }
+  .groupe + .groupe { border: 0; padding: 0; }
+  .reprise { margin-left: 0; }
+}
+@media (max-width: 620px) {
+  .fuoricampo { width: 162px; }
+  .atelier-marque { gap: 10px; }
+  .signature { padding-left: 10px; }
+  .partenaires { gap: 8px; }
+  .uga { width: 65px; }
+  .lidilem { width: 104px; }
+}
+@media (max-width: 490px) {
+  header.identites { gap: 6px; }
+  .atelier-marque { flex-direction: column; align-items: start; gap: 3px; }
+  .signature { border: 0; padding: 0; }
+  .papier { width: 75px; height: 24px; }
+  .fuoricampo { width: clamp(122px, 34vw, 162px); }
+  .projet { grid-template-columns: minmax(0, 1fr) minmax(0, max-content); }
+  .variante { font-size: 15px; }
+}
+
+.bouton-lecture:not([href]) { opacity: .55; cursor: default; }
+.reprise:empty, #fileStatus:empty { display: none; }
+#fileStatus { margin: 0 0 10px; }
+#projectTools { margin-left: 0; }

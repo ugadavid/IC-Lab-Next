@@ -1,6 +1,6 @@
 'use strict';
 
-function mountWorkshopBatch({request, newId, isLocked}) {
+function mountWorkshopBatch({request, newId, isLocked, onPublished}) {
   const $ = id => document.getElementById(id);
   const checked = new Set(), rows = new Map();
   const phases = {queued:'En attente',starting:'Préparation',rendering:'Rendu',validating:'Vérification',publishing:'Enregistrement'};
@@ -40,7 +40,13 @@ function mountWorkshopBatch({request, newId, isLocked}) {
     try {
       const body = await request('/lots');
       if (generation !== turn) return;
+      const previous = batch;
       batch = body.batch;
+      for (const item of batch?.items || []) {
+        if (item.status === 'completed' && !previous?.items.some(old => old.id === item.id && old.status === 'completed')) {
+          onPublished(item.versionId);
+        }
+      }
       paint();
       if (running()) timer = setTimeout(sync,500);
     } catch (error) {

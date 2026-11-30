@@ -144,4 +144,8 @@ test("le lot réutilise le dossier et reprend uniquement l’échec, y compris a
   assert.equal(JSON.stringify([batch.items[0],batch.items[2]]),success);
   assert.equal(await fs.readFile(existing,"utf8"),"déjà là");
   for (const item of batch.items) assert.equal((await versions.lastExport(item.versionId)).id,item.id);
+  const item = batch.items[0];
+  assert.equal((await app.current(source.id,item.versionId)).mediaUrl,item.mediaUrl);
+  await fs.rename(item.destination,item.destination + ".deplace");
+  assert.equal((await app.current(source.id,item.versionId)).status,"unavailable");
 });

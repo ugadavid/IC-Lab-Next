@@ -33,13 +33,16 @@ async function openSource(id) {
   const response = await fetch(url, {cache:'no-store'});
   if (!response.ok) { notify('Choisissez à nouveau cette vidéo pour retrouver ses montages.'); return; }
   const {source} = await response.json();
-  document.querySelector('h1').textContent = source.name;
+  const heading = document.getElementById('sourceName');
+  heading.textContent = heading.title = source.name;
+  heading.tabIndex = 0;
+  document.getElementById('sourceTooltip').textContent = source.name;
+  document.getElementById('sourceLabel').hidden = false;
   video.onloadeddata = () => {
     if (timeline) return;
     if (!(Number.isFinite(video.duration) && video.duration > 0)) { notify('Durée du média indisponible.'); return; }
     panel.hidden = true;
-    for (const key of ['workspace','projectTools','layoutBtn','help']) document.getElementById(key).hidden = false;
-    document.getElementById('version').textContent = 'Vidéo locale';
+    for (const key of ['workspace','projectTools','variantField','layoutBtn','help']) document.getElementById(key).hidden = false;
     timeline = mountWorkshopTimeline({video, assetId:id, playableId:id, name:source.name, size:source.size, media:() => ({})});
   };
   video.onerror = () => notify('Cette vidéo ne peut pas être lue ici. Choisissez un MP4 H.264 ou un fichier WebM compatible avec votre navigateur.');

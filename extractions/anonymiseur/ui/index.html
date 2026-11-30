@@ -3,34 +3,64 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Atelier d’anonymisation</title>
+    <title>Fuoricampo — Atelier d’anonymisation</title>
     <link rel="stylesheet" href="./workshop-timeline.css">
+    <link rel="stylesheet" href="./bandeau.css">
   </head>
   <body>
-    <header>
-      <b>Atelier d’anonymisation</b>
-      <button id="chooseMedia" type="button">Choisir une vidéo…</button>
-      <button hidden class="icon" id="layoutBtn" popovertarget="layoutBox" aria-label="Disposition de l’atelier" data-tip="Disposition de l’atelier">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-          <rect x="2" y="4" width="20" height="16" rx="2"/>
-          <path d="M16 4v16M2 15h14"/>
-        </svg>
-      </button>
-      <button hidden id="help" title="Raccourcis clavier (?)" aria-label="Afficher les raccourcis clavier">?</button>
-    </header>
-    <main>
-      <div class="row spread">
-        <h1>Montage image et son</h1>
-        <div class="row" id="projectTools" hidden>
-          <button type="button" id="saveVersion">Enregistrer une version</button>
-          <button type="button" id="listVersions">Versions (…)</button>
-          <button type="button" id="exportMp4">Exporter en MP4</button>
-          <a id="lastExport" target="_blank" rel="noopener" hidden>Lire le dernier MP4</a>
-          <button id="save" title="Ctrl+S">Enregistrer le projet</button>
-          <button id="pickopenProject" type="button">Ouvrir un projet</button>
-          <input hidden id="openProject" type="file" accept=".json">
+    <header class="identites">
+    <div class="atelier-marque">
+      <img class="fuoricampo" src="./logos/fuoricampo.png" width="2172" height="724" alt="Fuoricampo">
+      <span class="signature"><span class="papier">
+        <img src="./logos/parlavia.png" width="1774" height="887" alt="Parlavia">
+      </span></span>
+    </div>
+    <div class="partenaires" role="group" aria-label="Partenaires">
+      <img class="uga" src="./logos/uga.webp" width="1280" height="786" alt="Université Grenoble Alpes">
+      <img class="lidilem" src="./logos/lidilem.svg" width="1414" height="482" alt="LIDILEM">
+    </div>
+  </header>
+    <main class="plan">
+      <div class="session">
+        <div class="projet">
+          <div class="champ">
+            <span class="libelle" id="sourceLabel" hidden>Vidéo locale</span>
+            <h1 class="nom" id="sourceName">Montage image et son</h1>
+            <span class="aide-titre" id="sourceTooltip" aria-hidden="true"></span>
+          </div>
+          <div class="champ" id="variantField" hidden>
+            <span class="libelle" id="variantLabel">Montage en cours</span>
+            <strong class="nom variante" id="variantName" tabindex="0">Brouillon</strong>
+            <span class="aide-titre" id="variantTooltip" aria-hidden="true">Brouillon</span>
+          </div>
+        </div>
+        <div class="fenetre">
+          <button id="chooseMedia" type="button">Choisir une vidéo…</button>
+          <button hidden class="icon" id="layoutBtn" popovertarget="layoutBox" aria-label="Disposition de l’atelier" data-tip="Disposition de l’atelier">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="M16 4v16M2 15h14"/>
+            </svg>
+          </button>
+          <button hidden id="help" title="Raccourcis clavier (?)" aria-label="Afficher les raccourcis clavier">?</button>
         </div>
       </div>
+    <div class="outils" id="projectTools" role="group" aria-label="Actions du montage" hidden>
+      <div class="groupe">
+        <button type="button" id="saveVersion">Enregistrer une version</button>
+        <button type="button" id="listVersions">Versions (…)</button>
+      </div>
+      <div class="groupe">
+        <button type="button" id="exportMp4">Exporter en MP4</button>
+        <a class="bouton-lecture" id="lastExport" target="_blank" rel="noopener" aria-disabled="true" title="Aucun export disponible"><span aria-hidden="true">▶</span> Lire l’export</a>
+      </div>
+      <div class="groupe">
+        <button id="save" title="Ctrl+S">Enregistrer le projet</button>
+        <button id="pickopenProject" type="button">Ouvrir un projet</button>
+        <input hidden id="openProject" type="file" accept=".json">
+      </div>
+      <span class="reprise" id="autos" role="status"></span>
+    </div>
       <section id="exportPanel" aria-labelledby="taskTitle" hidden>
         <strong id="taskTitle"></strong>
         <div class="taskLine"><span id="exportMessage" role="status"></span>
@@ -41,18 +71,11 @@
         <button type="button" id="retryExport" hidden>Réessayer l’export</button>
         <button type="button" id="closeProgress" hidden>Fermer</button>
       </section>
-      <p id="version" class="small">
-      </p>
       <section id="panel">
         <p id="message" role="status">Choisissez une vidéo sur votre disque pour commencer.</p>
       </section>
       <div id="workspace" hidden>
-        <p class="small">
-          <span id="autos">
-          </span>
-          <span id="fileStatus">
-          </span>
-        </p>
+        <p class="small" id="fileStatus" role="status"></p>
         <div class="grid">
           <section class="card">
             <div class="stage" id="stage">

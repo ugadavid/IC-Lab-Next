@@ -1,6 +1,6 @@
 # Construire l’application Windows
 
-**Atelier d’anonymisation 0.1.5** reprend la version autonome 0.1.1. L’installateur x64 s’utilise hors ligne, par utilisateur. Electron embarque le moteur JavaScript et le lecteur. Les deux programmes de rendu sont lancés par leur chemin absolu sous `resources/outils`. La version en navigateur reste disponible avec son lanceur d’origine.
+**Atelier d’anonymisation 0.1.6** reprend la version autonome 0.1.1. L’installateur x64 s’utilise hors ligne, par utilisateur. Electron embarque le moteur JavaScript et le lecteur. Les deux programmes de rendu sont lancés par leur chemin absolu sous `resources/outils`. La version en navigateur reste disponible avec son lanceur d’origine.
 
 ## Construction sur CODEX_VM
 
@@ -13,7 +13,7 @@ $archive = Get-ChildItem "$env:LOCALAPPDATA\electron\Cache" -Recurse -File -Filt
 .\extractions\anonymiseur\windows\build.ps1 -ElectronZip $archive.FullName -FFmpegDir 'C:\Tools\FFmpeg' -OutputRoot (Join-Path $PWD 'dist')
 ```
 
-Cette commande dépose le setup, `SHA256.txt` et `MEMO-ZI.md` dans `dist\Anonymiseur-0.1.5-ZI` du projet. Le script construit dans un dossier temporaire neuf et préserve une livraison existante. Les signatures et horodatages du compilateur peuvent faire varier le SHA du setup entre deux constructions. Les exécutables tiers ont chacun une empreinte verrouillée.
+Cette commande dépose le setup, `SHA256.txt` et `MEMO-ZI.md` dans `dist\Anonymiseur-0.1.6-ZI` du projet. Le script construit dans un dossier temporaire neuf et préserve une livraison existante. Les signatures et horodatages du compilateur peuvent faire varier le SHA du setup entre deux constructions. Les exécutables tiers ont chacun une empreinte verrouillée.
 
 ## Données et fermeture
 

@@ -67,7 +67,14 @@ function createWorkshop({dataDir, chooseVideo, chooseDestination, chooseFolder, 
   }
   async function current(sourceId, versionId) {
     const live = jobs.get(sourceId + "/" + versionId);
-    if (live) return live.view;
+    if (live && !["completed","failed","cancelled"].includes(live.view.status)) return live.view;
+    const lastExport = await availableExport(sourceId,versionId);
+    if (live && live.view.status !== "completed") {
+      return {...live.view,lastExport:lastExport.status === "completed" ? lastExport : null};
+    }
+    return lastExport;
+  }
+  async function availableExport(sourceId, versionId) {
     const saved = await versionsOnDisk(dataDir,sourceId).lastExport(versionId);
     if (!saved) return {status:"idle"};
     outputs.set(saved.id,{file:saved.destination,stamp:saved.stamp});

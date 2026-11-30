@@ -40,7 +40,7 @@ function mountWorkshopVersions({assetId, playableId, snapshot, pause, restore, m
     if (!response.ok) throw Object.assign(Error(body.error || 'L’atelier local ne peut pas répondre.'), {status:response.status});
     return body;
   }
-  const batch = mountWorkshopBatch({request,newId,isLocked:() => busy});
+  const batch = mountWorkshopBatch({request,newId,isLocked:() => busy, onPublished:id => exporter.refreshFor(id)});
   function message(text, retry) {
     $('versionStatus').textContent = text;
     $('versionRetry').hidden = !retry;
@@ -118,7 +118,7 @@ function mountWorkshopVersions({assetId, playableId, snapshot, pause, restore, m
     exporter.opened(version,version.project);
     reference = JSON.stringify(snapshot());
     dialog.close();
-    $('fileStatus').textContent = 'Version ouverte · ' + version.name;
+    $('fileStatus').textContent = '';
   }
   async function load(id) {
     if (busy) return;
@@ -167,7 +167,7 @@ function mountWorkshopVersions({assetId, playableId, snapshot, pause, restore, m
       if (next && reference === JSON.stringify(snapshot())) apply(next);
       else {
         dialog.close();
-        $('fileStatus').textContent = 'Version enregistrée · ' + version.name;
+        $('fileStatus').textContent = '';
       }
       refreshList(false);
     } catch (e) {
@@ -186,4 +186,5 @@ function mountWorkshopVersions({assetId, playableId, snapshot, pause, restore, m
   dialog.addEventListener('keydown', event => event.stopPropagation());
   refreshList(false);
   if (pending?.exporting) openForm(null,true);
+  return exporter;
 }

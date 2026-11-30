@@ -6,12 +6,28 @@ function mountWorkshopExport({assetId, playableId, request, snapshot, pause, med
   let selected = null, parts = null, generation = 0, timer, busy = false, queuedStart = false, restoring;
   const retry = $('retryExport'), read = $('readExport'), download = $('downloadExport');
   let tracking = false;
+  let available = null;
+  const link = $('lastExport');
+  function syncProject() {
+    const modified = selected && parts !== workshopRenderKey(snapshot());
+    const name = selected?.name || 'Brouillon';
+    $('variantLabel').textContent = selected ? (modified ? 'Brouillon de' : 'Variante ouverte') : 'Montage en cours';
+    $('variantName').textContent = $('variantName').title = $('variantTooltip').textContent = name;
+    if (available && !modified) {
+      link.href = available.mediaUrl;
+      link.title = available.destination.split(/[\/\\]/).pop();
+      link.removeAttribute('aria-disabled');
+    } else {
+      link.removeAttribute('href');
+      link.setAttribute('aria-disabled','true');
+      link.title = modified ? 'Le brouillon doit être enregistré et exporté.' : 'Aucun export disponible';
+    }
+  }
   function clear() {
     tracking = false;
     clearTimeout(timer);
     retry.hidden = read.hidden = download.hidden = true;
-    $('lastExport').hidden = true;
-    $('lastExport').removeAttribute('href');
+    available = null;
     read.removeAttribute('href'); download.removeAttribute('href');
     workshopProgress.hide('export');
   }
@@ -19,6 +35,7 @@ function mountWorkshopExport({assetId, playableId, request, snapshot, pause, med
     clear(); generation++; busy = queuedStart = false;
     selected = {id:version.id, name:version.name};
     parts = workshopRenderKey(project);
+    syncProject();
     try { sessionStorage.setItem(key,selected.id); } catch {}
   }
   function announce(text, percent = null, terminal = false) {
@@ -42,13 +59,16 @@ function mountWorkshopExport({assetId, playableId, request, snapshot, pause, med
       const {job} = await request('/' + selected.id + '/export', options);
       if (token !== generation) return;
       if (start) { try { sessionStorage.removeItem(key + '.export'); } catch {} }
+      if (job.status === 'completed' || ['idle','unavailable','failed','cancelled'].includes(job.status)) {
+        available = job.status === 'completed' ? job : job.lastExport || null;
+        syncProject();
+      }
       if (job.status === 'idle') return;
       if (job.status === 'cancelled') { announce('Enregistrement annulé.',null,true); return; }
       if (job.status === 'completed') {
         retry.hidden = true;
         if (tracking) announce('MP4 enregistré · ' + job.destination,null,true);
-        $('lastExport').href = read.href = download.href = job.mediaUrl;
-        $('lastExport').hidden = false;
+        read.href = download.href = job.mediaUrl;
         download.download = selected.name.replace(/[<>:"/\\|?*\u0000-\u001f]/g,'_').slice(0,100) + '-' + selected.id + '.mp4';
         read.hidden = download.hidden = false;
       } else if (job.status === 'failed') {
@@ -98,5 +118,11 @@ function mountWorkshopExport({assetId, playableId, request, snapshot, pause, med
     if (!selected || parts !== workshopRenderKey(snapshot())) askSave();
     else await query(true);
   };
-  return {opened};
+  function imported() {
+    clear(); generation++; busy = queuedStart = false;
+    selected = parts = null;
+    try { sessionStorage.removeItem(key); } catch {}
+    syncProject();
+  }
+  return {opened, imported, syncProject, refreshFor(id) { if (selected?.id === id) void query(false); }};
 }
