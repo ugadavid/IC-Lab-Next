@@ -824,3 +824,12 @@ header a {
 }
 #clipEnd::after { border-width: 3px 3px 3px 0; }
 .clip-edge:focus-visible { outline: 2px solid #173b34; outline-offset: -2px; z-index: 1; }
+
+.batch-choice { display: flex; gap: .55rem; align-items: center; min-width: 0; cursor: pointer; }
+.batch-choice input { flex: none; width: 1.1rem; height: 1.1rem; }
+.batch-result { grid-column: 1 / -1; color: #31564b; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+#batchTools { margin-top: .8rem; }
+#batchStatus:empty, #reviewStatus:empty { display: none; }
+#reviewStatus { color: #31564b; font-size: .85rem; }
+
+.clip-controls .margin-step { padding: .25rem .5rem; font-size: .85rem; }

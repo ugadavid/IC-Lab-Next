@@ -86,6 +86,8 @@
               <button id="redo" title="Rétablir (Ctrl+Y)">↷ Rétablir</button>
               <button id="mag" aria-pressed="false">Aimants</button>
               <button id="loop" aria-pressed="false" title="Rejouer la sélection avec 1 s de contexte (B)">↻ Boucle</button>
+              <button id="review" data-tip="Lire les passages modifiés avec une seconde de contexte">Revoir les passages modifiés</button>
+              <small id="reviewStatus" role="status"></small>
               <small id="snapInfo">
               </small>
             </div>
@@ -96,7 +98,11 @@
                 <button id="playClip" data-tip="Lire le passage avec ses effets image et son">Lire l’extrait</button>
                 <button id="wholeClip" data-tip="Étendre la plage aux deux extrémités de la source">Vidéo entière</button>
               </div>
-              <output id="clipSummary"></output>
+              <div class="row">
+                <button class="margin-step" id="earlier" aria-label="Commencer 0,5 s plus tôt" data-tip="Commencer 0,5 s plus tôt">Début −0,5 s</button>
+                <button class="margin-step" id="later" aria-label="Finir 0,5 s plus tard" data-tip="Finir 0,5 s plus tard">Fin +0,5 s</button>
+                <output id="clipSummary"></output>
+              </div>
             </div>
             <div class="zoomrow">
               <small id="windowTimes">
@@ -167,7 +173,7 @@
   <h2 id="helpTitle">Raccourcis clavier</h2>
   <dl>
     <dt>← / →</dt>
-    <dd>Reculer / avancer du pas choisi</dd>
+    <dd>Reculer / avancer du pas choisi. Pendant la revue, passer au raccord précédent / suivant.</dd>
     <dt>P</dt>
     <dd>Choisir le pas avec ↑ ↓, valider avec Entrée</dd>
     <dt>M</dt>
@@ -216,6 +222,13 @@
       <button type="submit" class="primary" id="confirmVersion">Enregistrer</button>
     </form>
     <div id="versionList" hidden></div>
+    <section id="batchTools" hidden aria-label="Export groupé">
+      <div class="row">
+        <button type="button" id="exportBatch" class="primary" disabled>Exporter ensemble…</button>
+        <button type="button" id="retryBatch" hidden>Réessayer les échecs</button>
+      </div>
+      <p id="batchStatus" role="status"></p>
+    </section>
     <div id="replaceVersion" hidden>
       <p>Voulez-vous garder le montage en cours avant d’ouvrir cette version ?</p>
       <button type="button" id="keepVersion">Enregistrer le montage actuel…</button>
@@ -230,6 +243,7 @@
   <script src="./workshop-project.js"></script>
   <script src="./workshop-progress.js"></script>
   <script src="./workshop-export.js"></script>
+  <script src="./workshop-batch.js"></script>
   <script src="./workshop-versions.js"></script>
   <script src="./workshop-timeline.js"></script>
   <script src="./local.js"></script>

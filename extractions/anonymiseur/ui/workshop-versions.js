@@ -40,6 +40,7 @@ function mountWorkshopVersions({assetId, playableId, snapshot, pause, restore, m
     if (!response.ok) throw Object.assign(Error(body.error || 'L’atelier local ne peut pas répondre.'), {status:response.status});
     return body;
   }
+  const batch = mountWorkshopBatch({request,newId,isLocked:() => busy});
   function message(text, retry) {
     $('versionStatus').textContent = text;
     $('versionRetry').hidden = !retry;
@@ -48,6 +49,7 @@ function mountWorkshopVersions({assetId, playableId, snapshot, pause, restore, m
   function show(section, title) {
     pause();
     for (const id of ['versionForm','versionList','replaceVersion']) $(id).hidden = section !== id;
+    $('batchTools').hidden = section !== 'versionList';
     $('serverVersionsTitle').textContent = title;
     $('closeVersions').textContent = section === 'versionList' ? 'Fermer' : 'Annuler';
     message('');
@@ -56,11 +58,14 @@ function mountWorkshopVersions({assetId, playableId, snapshot, pause, restore, m
   function lock(value) {
     busy = value;
     for (const el of dialog.querySelectorAll('button,input')) el.disabled = value;
+    batch.controls();
   }
   function render() {
     $('listVersions').textContent = 'Versions (' + versions.length + ')';
     const list = $('versionList');
     list.replaceChildren();
+    batch.reset(versions);
+    batch.controls();
     if (!versions.length) { list.textContent = 'Aucune version enregistrée pour cette source.'; return; }
     for (const version of versions) {
       const row = document.createElement('div');
@@ -74,13 +79,15 @@ function mountWorkshopVersions({assetId, playableId, snapshot, pause, restore, m
       button.type = 'button'; button.textContent = 'Ouvrir';
       button.setAttribute('aria-label','Ouvrir ' + version.name);
       button.onclick = () => load(version.id);
-      row.append(name, time, button); list.append(row);
+      batch.add(row,version,name,time,button); list.append(row);
     }
+    batch.paint();
   }
   async function refreshList(visible) {
     const generation = ++listGeneration;
     if (visible) {
       show('versionList','Versions du montage');
+      void batch.sync();
       message('Chargement des versions…');
     }
     try {

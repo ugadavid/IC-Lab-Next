@@ -84,6 +84,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
   }
   const historyBack = [], historyForward = [];
   let clip = null, savedClip = null, clipDrag = null, playingClip = false;
+  let review = null;
   let playbackTurn = 0, shownRange = null;
   const range = () => clip || {start:0, end:duration};
   const historyEntry = () => savedClip ? [saved, savedId, savedClip] : [saved, savedId];
@@ -161,6 +162,12 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     audio.resume();
   }
   function pause() {
+    if (review) {
+      preview = review.beforePreview;
+      review = null;
+    }
+    $('review').textContent = 'Revoir les passages modifiés';
+    $('reviewStatus').textContent = '';
     playingClip = false;
     playbackTurn++;
     cancelAnimationFrame(frame);
@@ -380,7 +387,9 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
       return;
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
-      moveByStep(e.key === 'ArrowLeft' ? -1 : 1);
+      const direction = e.key === 'ArrowLeft' ? -1 : 1;
+      if (review) jumpReview(clamp(review.index + direction,0,review.spans.length - 1));
+      else moveByStep(direction);
       return;
     }
     const key = e.key.toLowerCase();
@@ -746,12 +755,22 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     if (!playing)
       return;
     t = v.currentTime;
+    if (review && (t >= review.spans[review.index].end || v.ended)) {
+      const span = review.spans[review.index];
+      if (review.index + 1 === review.spans.length) {
+        pause();
+        seek(Math.max(span.start,span.end - .000001));
+        $('reviewStatus').textContent = 'Revue terminée.';
+        return;
+      }
+      jumpReview(review.index + 1);
+    }
     if (playingClip && (t >= range().end || v.ended)) {
       pause();
       seek(Math.max(range().start, range().end - .000001));
       return;
     }
-    if (looping && selected) {
+    if (!review && looping && selected) {
       const [a, b] = loopRange();
       if (t >= b || t < a - .02 || v.ended) {
         t = a;
@@ -766,6 +785,28 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     if (playing)
       frame = requestAnimationFrame(tick);
   }
+  function jumpReview(index) {
+    review.index = index;
+    seek(review.spans[index].start);
+    $('reviewStatus').textContent = 'Passage ' + (index + 1) + '/' + review.spans.length + ' · ← précédent · → suivant';
+    if (playing && v.paused) v.play().catch(pause);
+  }
+  $('review').onclick = () => {
+    if (review) { pause(); refresh(); return; }
+    pause();
+    const spans = reviewIntervals(parts,range());
+    if (!spans.length) {
+      $('reviewStatus').textContent = 'Aucun passage modifié dans cet extrait.';
+      refresh();
+      return;
+    }
+    review = {spans,index:0,beforePreview:preview,cursor:t};
+    preview = true;
+    $('review').focus();
+    $('review').textContent = 'Arrêter la revue';
+    jumpReview(0);
+    $('play').click();
+  };
   $('playClip').onclick = () => {
     if (playingClip) { pause(); refresh(); return; }
     pause();
@@ -781,7 +822,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
       refresh();
       return;
     }
-    if (looping && selected) {
+    if (!review && looping && selected) {
       const [a, b] = loopRange();
       if (t < a || t >= b)
         seek(a);
@@ -807,6 +848,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     seek(+e.target.value);
   };
   $('mode').onclick = () => {
+    if (review) pause();
     preview = !preview;
     refresh();
   };
@@ -841,6 +883,8 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
       edge.setAttribute('aria-valuenow', time);
       edge.setAttribute('aria-valuetext', fmt(time));
     }
+    $('earlier').disabled = start === 0;
+    $('later').disabled = end === duration;
     $('wholeClip').disabled = start === 0 && end === duration;
   }
   function setEdge(key, time) {
@@ -884,6 +928,8 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
       autoSave();
     };
   }
+  $('earlier').onclick = () => { pause(); setEdge('start',Math.max(0,range().start - .5)); };
+  $('later').onclick = () => { pause(); setEdge('end',Math.min(duration,range().end + .5)); };
   $('wholeClip').onclick = () => { pause(); clip = null; refresh(); };
   const view = $('timelineView');
   let zoom = 1;
@@ -923,8 +969,8 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
   const draftKey = 'anonymiseur.brouillon.' + JSON.stringify([assetId, playableId]);
   let ready = false, lastDraft = '', handle = null, draftWriteBlocked = false;
   function snapshot() {
-    return { format: 'iclab-atelier', version: 2, assetId, playableId, zoom, leftTime: visibleTimes()[0], duration, ...(clip ? {clip} : {}), cursor: t, parts, selectedId: selected?.id ?? null,
-      serial, step, magnet, preview, looping, undo: historyBack, redo: historyForward };
+    return { format: 'iclab-atelier', version: 2, assetId, playableId, zoom, leftTime: visibleTimes()[0], duration, ...(clip ? {clip} : {}), cursor: review?.cursor ?? t, parts, selectedId: selected?.id ?? null,
+      serial, step, magnet, preview: review?.beforePreview ?? preview, looping, undo: historyBack, redo: historyForward };
   }
   function validateProject(p) {
     return validateWorkshopProject(p, assetId, playableId, duration);

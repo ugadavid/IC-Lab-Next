@@ -21,6 +21,10 @@ async function chooseVideo() {
     filters:[{name:"Vidéos",extensions:["mp4","m4v","mov","webm"]},{name:"Tous les fichiers",extensions:["*"]}]});
   return result.canceled ? null : result.filePaths[0];
 }
+async function chooseFolder() {
+  const result = await dialog.showOpenDialog(win,{title:"Choisir le dossier des MP4",properties:["openDirectory"]});
+  return result.canceled ? null : result.filePaths[0];
+}
 async function chooseDestination(name) {
   const result = await dialog.showSaveDialog(win,{title:"Enregistrer le MP4 dans un nouveau fichier",
     defaultPath:name,filters:[{name:"Vidéo MP4",extensions:["mp4"]}]});
@@ -54,7 +58,7 @@ async function start() {
   const tools = path.join(process.resourcesPath,"outils");
   const programs = {ffmpeg:path.join(tools,"ffmpeg.exe"),ffprobe:path.join(tools,"ffprobe.exe")};
   await Promise.all(Object.values(programs).map(file => fs.access(file)));
-  workshop = createWorkshop({dataDir:path.join(root,"projets"),chooseVideo,chooseDestination,programs});
+  workshop = createWorkshop({dataDir:path.join(root,"projets"),chooseVideo,chooseDestination,chooseFolder,programs});
   const open = workshop.open;
   workshop.open = async () => {
     const result = await open();

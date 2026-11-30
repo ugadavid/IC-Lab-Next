@@ -29,7 +29,7 @@ try {
     Copy-Item -LiteralPath "$PSScriptRoot/package.json" -Destination $app
     $hostDir = New-Item -ItemType Directory -Path "$app/windows"
     foreach ($item in 'main.cjs','transport.cjs') { Copy-Item -LiteralPath "$PSScriptRoot/$item" -Destination $hostDir }
-    foreach ($item in 'atelier-local.js','http-local.js','stockage.js','NOTICES.md','ui','moteur') {
+    foreach ($item in 'atelier-local.js','exports-groupes.js','http-local.js','stockage.js','NOTICES.md','ui','moteur') {
         Copy-Item -Recurse -LiteralPath "$source/$item" -Destination $app
     }
     Copy-Item -LiteralPath "$PSScriptRoot/DEPENDANCES.md" -Destination "$stage/DEPENDANCES.md"

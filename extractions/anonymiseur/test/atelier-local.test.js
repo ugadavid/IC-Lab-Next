@@ -99,3 +99,49 @@ test("le reçu reste associé à sa version dans un profil Windows au chemin lon
   await versions.recordExport(id,receipt);
   assert.deepEqual(await versions.lastExport(id),receipt);
 });
+
+test("revue des effets intersectant l’extrait, fusion des contextes et bornes exclusives", () => {
+  const {reviewIntervals} = require("../ui/workshop-project");
+  const parts = [[8.75,12],[4,4.5],[1,2.2],[2,2.6],[4.6,5],[0,1],[10,12]]
+    .map(([start,end],i)=>({type:i%2 ? "audio":"image",start,end}));
+  const before = JSON.stringify(parts);
+  assert.deepEqual(reviewIntervals(parts,{start:2,end:10}),[{start:2,end:6},{start:7.75,end:10}]);
+  assert.deepEqual(reviewIntervals([{start:1,end:2},{start:4,end:5}],{start:2,end:4}),[]);
+  assert.deepEqual(reviewIntervals([{start:1,end:2},{start:4,end:5}],{start:0,end:7}),[{start:0,end:6}]);
+  assert.equal(JSON.stringify(parts),before);
+});
+
+test("le lot réutilise le dossier et reprend uniquement l’échec, y compris après un double clic", async t => {
+  const {root,options} = await fixture(t);
+  const programs = require("../atelier").programs();
+  const file = path.join(root,"vidéo.mp4");
+  require("node:child_process").execFileSync(programs.ffmpeg,["-v","error","-f","lavfi","-i","testsrc2=s=96x64:r=10:d=2",
+    "-c:v","libx264",file],{windowsHide:true});
+  let choices = 0;
+  const app = createWorkshop({...options,programs,chooseFolder:async()=>{choices++;return root;}});
+  t.after(()=>app.close());
+  const description = await app.openFile(file), source = app.sourceFor(description.id), versions = app.versions(source.id);
+  const ids = [randomUUID(),randomUUID(),randomUUID()];
+  const project = {format:"iclab-atelier",version:2,assetId:source.id,playableId:source.id,cursor:0,duration:2,
+    zoom:1,leftTime:0,parts:[],selectedId:null,serial:0,step:1,magnet:false,preview:false,looping:false,undo:[],redo:[]};
+  const save = (id,name) => versions.save(id,{name,project});
+  await save(ids[0],"CON.txt"); await save(ids[2],"CON.txt");
+  const existing = path.join(root,"_CON.txt.mp4");
+  await fs.writeFile(existing,"déjà là");
+  const request = {requestId:randomUUID(),versionIds:ids};
+  const batch = app.batchExports.start(source,request);
+  assert.equal(app.batchExports.start(source,request),batch);
+  await app.batchExports.close();
+  assert.deepEqual(batch.items.map(i=>i.status),["completed","failed","completed"]);
+  assert.deepEqual([batch.items[0],batch.items[2]].map(i=>path.basename(i.destination)),["_CON.txt (2).mp4","_CON.txt (3).mp4"]);
+  const success = JSON.stringify([batch.items[0],batch.items[2]]);
+  await save(ids[1],"A/B: fin.");
+  const retry = randomUUID();
+  app.batchExports.retry(source,batch.id,retry); app.batchExports.retry(source,batch.id,retry);
+  await app.batchExports.close();
+  assert.equal(batch.status,"completed"); assert.equal(choices,1);
+  assert.equal(path.basename(batch.items[1].destination),"A_B_ fin.mp4");
+  assert.equal(JSON.stringify([batch.items[0],batch.items[2]]),success);
+  assert.equal(await fs.readFile(existing,"utf8"),"déjà là");
+  for (const item of batch.items) assert.equal((await versions.lastExport(item.versionId)).id,item.id);
+});

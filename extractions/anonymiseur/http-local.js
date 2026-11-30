@@ -9,7 +9,7 @@ const {failure} = require("./stockage");
 const types = {".html":"text/html; charset=utf-8", ".js":"text/javascript; charset=utf-8",
   ".css":"text/css; charset=utf-8", ".mp4":"video/mp4", ".m4v":"video/mp4", ".mov":"video/quicktime", ".webm":"video/webm"};
 const ui = new Set(["index.html","local.js","workshop-project.js","workshop-timeline.js","workshop-timeline.css",
-  "workshop-progress.js","workshop-versions.js","workshop-export.js"]);
+  "workshop-progress.js","workshop-batch.js","workshop-versions.js","workshop-export.js"]);
 function json(res,status,body) {
   res.writeHead(status,{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"});
   res.end(JSON.stringify(body));
@@ -65,6 +65,15 @@ function createHandler(workshop, origin) {
       if (route === "/api/choisir" && req.method === "POST") return json(res,200,{source:await workshop.open()});
       const out = /^\/api\/exports\/([a-f0-9-]{36})$/.exec(route);
       if (out && reading) return await sendFile(req,res,await workshop.outputFile(out[1]));
+      const lot = /^\/api\/sources\/([a-f0-9]{64})\/versions\/lots(?:\/([a-f0-9-]{36})\/reprendre)?$/.exec(route);
+      if (lot) {
+        const source = workshop.sourceFor(lot[1]);
+        if (!lot[2] && reading) return json(res,200,{batch:workshop.batchExports.latest(source)});
+        if (req.method !== "POST") throw failure(405,"Commande de lot indisponible.");
+        const data = await body(req);
+        const batch = lot[2] ? workshop.batchExports.retry(source,lot[2],data.requestId) : workshop.batchExports.start(source,data);
+        return json(res,200,{batch});
+      }
       const m = /^\/api\/sources\/([a-f0-9]{64})(?:\/(media|versions)(?:\/([a-f0-9-]{36})(\/export)?)?)?$/.exec(route);
       if (!m) throw failure(404,"Ressource locale inconnue.");
       const [,sourceId,section,versionId,exporting] = m;

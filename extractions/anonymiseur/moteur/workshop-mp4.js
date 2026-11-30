@@ -51,7 +51,9 @@ async function writeFrameMap(probe, file, input, range, parts, destination, sign
     .flatMap(p => [microseconds(p.start), microseconds(p.end)])
     .filter(t => t > start && t < end))].sort((a,b) => a-b);
   const from = input.start + Math.max(0, range.start - 1);
-  const child = spawn(probe, ["-v","error","-read_intervals",sec(from) + "%",
+  // Le FFprobe Windows livré peut finir sans trame après un seek en décodage multithread.
+  const seek = from > input.start ? ["-read_intervals",sec(from) + "%"] : [];
+  const child = spawn(probe, ["-v","error","-threads","1",...seek,
     "-select_streams",String(input.video.index),"-show_frames","-show_entries","frame=best_effort_timestamp",
     "-of","csv=p=0",file], {windowsHide:true, signal, stdio:["ignore","pipe","ignore"]});
   const closed = new Promise(resolve => {
@@ -59,6 +61,7 @@ async function writeFrameMap(probe, file, input, range, parts, destination, sign
     child.once("close", code => resolve(code === 0));
   });
   const lines = require("node:readline").createInterface({input:child.stdout, crlfDelay:Infinity});
+  const frames = lines[Symbol.asyncIterator]();
   let count = 0, edge = 0, previous, nextTime, reachedEnd = false;
   function* emitFrame(until) {
     if (previous === undefined || nextTime >= until) return;
@@ -73,7 +76,7 @@ async function writeFrameMap(probe, file, input, range, parts, destination, sign
   }
   async function* mapping() {
     // FFprobe décode dans l’ordre de présentation, y compris les images B.
-    for await (const line of lines) {
+    for await (const line of frames) {
       const stamp = Number.parseInt(line,10);
       if (!Number.isSafeInteger(stamp)) continue;
       const ticks = stamp - originTicks, time = Math.round(ticks*num*1e6/den);

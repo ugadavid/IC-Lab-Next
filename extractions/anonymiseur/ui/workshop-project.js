@@ -9,6 +9,19 @@ function workshopRange(project) {
   return {start: clip.start, end: clip.end};
 }
 
+function reviewIntervals(parts, range) {
+  const spans = parts.filter(p => p.start < range.end && p.end > range.start)
+    .map(p => ({start:Math.max(range.start,p.start - 1),end:Math.min(range.end,p.end + 1)}))
+    .sort((a,b) => a.start - b.start);
+  const merged = [];
+  for (const span of spans) {
+    const last = merged.at(-1);
+    if (last && span.start <= last.end + 1e-9) last.end = Math.max(last.end,span.end);
+    else merged.push(span);
+  }
+  return merged;
+}
+
 function workshopRenderKey(project) {
   const {start, end} = workshopRange(project);
   return JSON.stringify([project.parts, start, end]);
@@ -77,4 +90,4 @@ function validateWorkshopProject(p, assetId, playableId, duration = p?.duration)
   return project;
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = {validateWorkshopProject, workshopRange, workshopRenderKey};
+if (typeof module !== 'undefined' && module.exports) module.exports = {validateWorkshopProject, workshopRange, workshopRenderKey, reviewIntervals};

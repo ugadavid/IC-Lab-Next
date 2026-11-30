@@ -38,6 +38,7 @@ function start() {
   const port = 8797, origin = "http://127.0.0.1:" + port;
   const dataDir = path.join(process.env.LOCALAPPDATA || os.homedir(),"IC-Lab","Anonymiseur","projets");
   const workshop = createWorkshop({dataDir,programs:programs(),chooseVideo:signal => dialog("ouvrir","",signal),
+    chooseFolder:signal => dialog("dossier","",signal),
     chooseDestination:(name,signal) => dialog("exporter",name,signal)});
   const server = http.createServer(createHandler(workshop,origin));
   server.on("error", error => {

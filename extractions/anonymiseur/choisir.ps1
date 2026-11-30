@@ -1,4 +1,4 @@
-﻿param([ValidateSet('ouvrir','exporter')][string]$Mode)
+﻿param([ValidateSet('ouvrir','exporter','dossier')][string]$Mode)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms
 [System.Windows.Forms.Application]::EnableVisualStyles()
@@ -38,6 +38,9 @@ if ($Mode -eq 'ouvrir') {
     $dialog = [System.Windows.Forms.OpenFileDialog]::new()
     $dialog.Title = 'Ouvrir une vidéo'
     $dialog.Filter = 'Vidéos|*.mp4;*.m4v;*.mov;*.webm|Tous les fichiers|*.*'
+} elseif ($Mode -eq 'dossier') {
+    $dialog = [System.Windows.Forms.FolderBrowserDialog]::new()
+    $dialog.Description = 'Choisir le dossier des MP4'
 } else {
     $dialog = [System.Windows.Forms.SaveFileDialog]::new()
     $dialog.Title = 'Enregistrer le MP4 dans un nouveau fichier'
@@ -58,7 +61,7 @@ try {
     $owner.Activate()
     if ($dialog.ShowDialog($owner) -eq [System.Windows.Forms.DialogResult]::OK) {
         [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
-        [Console]::Write($dialog.FileName)
+        if ($Mode -eq 'dossier') { [Console]::Write($dialog.SelectedPath) } else { [Console]::Write($dialog.FileName) }
     }
 } finally {
     $dialog.Dispose()
