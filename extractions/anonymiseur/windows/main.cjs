@@ -1,10 +1,12 @@
 "use strict";
 
-const {app,BrowserWindow,dialog,session,shell} = require("electron");
+const {app,BrowserWindow,dialog,session,shell,Menu,ipcMain} = require("electron");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const {createWorkshop} = require("../atelier-local");
 const {desktopHandler,origin} = require("./transport.cjs");
+
+const {installMenus} = require("./menus.cjs");
 
 const title = "Atelier d’anonymisation";
 const root = path.join(process.env.LOCALAPPDATA,"IC-Lab","Anonymiseur");
@@ -82,9 +84,10 @@ async function start() {
     answer({cancel:url.origin !== origin});
   });
   win = new BrowserWindow({title,width:1280,height:840,minWidth:750,minHeight:540,show:false,
-    autoHideMenuBar:true,webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false,webviewTag:false}});
-  win.removeMenu();
-  win.webContents.on("will-navigate",(event,url) => { if (new URL(url).origin !== origin) event.preventDefault(); });
+    autoHideMenuBar:false,webPreferences:{preload:path.join(__dirname,"preload.cjs"),
+      additionalArguments:["--fuoricampo-version="+app.getVersion()],sandbox:true,contextIsolation:true,nodeIntegration:false,webviewTag:false}});
+  installMenus(win,{Menu,ipcMain},origin);
+  win.webContents.on("will-navigate",event => { if (URL.parse(event.url)?.origin !== origin) event.preventDefault(); });
   win.webContents.setWindowOpenHandler(({url}) => {
     const link = new URL(url);
     const match = /^\/api\/exports\/([a-f0-9-]{36})$/.exec(link.pathname);

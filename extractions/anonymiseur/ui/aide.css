@@ -1,0 +1,31 @@
+#helpBox {
+  width: min(780px, 94vw);
+  max-height: 90vh;
+  padding: 0;
+  overflow: hidden;
+}
+#helpBox[open] { display: flex; flex-direction: column; }
+.aide-entete, .aide-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 18px;
+}
+.aide-entete { justify-content: space-between; }
+.aide-entete h2 { margin: 0; }
+.aide-navigation { background: #f2f6f3; border-block: 1px solid #ced9d1; }
+.aide-navigation button[aria-pressed=true] { background: #194b45; color: white; }
+#helpContent { overflow: auto; padding: 0 20px 18px; }
+#helpContent h3 { font: normal 25px/1.2 Georgia, serif; margin: 18px 0 12px; }
+#helpContent h4 { font-size: 17px; margin: 21px 0 5px; }
+#helpContent p, #helpContent li { line-height: 1.5; }
+#helpContent li + li { margin-top: 7px; }
+#helpContent figure { margin: 12px 0; }
+#helpContent img { display: block; max-width: 100%; height: auto; border: 1px solid #cad6ce; border-radius: 6px; }
+#helpContent figcaption { margin-top: 4px; font-size: 13px; color: #4e625c; }
+#helpContent dt, #helpContent kbd { font-weight: 600; }
+.fichiers-json { position: relative; }
+.fichiers-json summary { cursor: pointer; padding: 7px 12px; border: 1px solid #bdcdc3; border-radius: 6px; background: white; }
+.fichiers-json div { position: absolute; z-index: 4; padding: 5px; background: white; box-shadow: 0 4px 14px #19333030; }
+.fichiers-json button { display: block; width: 100%; white-space: nowrap; text-align: left; }

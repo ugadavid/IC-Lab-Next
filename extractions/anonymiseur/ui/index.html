@@ -6,6 +6,7 @@
     <title>Fuoricampo — Atelier d’anonymisation</title>
     <link rel="stylesheet" href="./workshop-timeline.css">
     <link rel="stylesheet" href="./bandeau.css">
+    <link rel="stylesheet" href="./aide.css">
   </head>
   <body>
     <header class="identites">
@@ -42,7 +43,7 @@
               <path d="M16 4v16M2 15h14"/>
             </svg>
           </button>
-          <button hidden id="help" title="Raccourcis clavier (?)" aria-label="Afficher les raccourcis clavier">?</button>
+          <button id="help" title="Prise en main (F1)" aria-label="Ouvrir l’aide de Fuoricampo">?</button>
         </div>
       </div>
     <div class="outils" id="projectTools" role="group" aria-label="Actions du montage" hidden>
@@ -54,11 +55,14 @@
         <button type="button" id="exportMp4">Exporter en MP4</button>
         <a class="bouton-lecture" id="lastExport" target="_blank" rel="noopener" aria-disabled="true" title="Aucun export disponible"><span aria-hidden="true">▶</span> Lire l’export</a>
       </div>
-      <div class="groupe">
-        <button id="save" title="Ctrl+S">Enregistrer le projet</button>
-        <button id="pickopenProject" type="button">Ouvrir un projet</button>
-        <input hidden id="openProject" type="file" accept=".json">
-      </div>
+      <details id="browserFiles" class="fichiers-json" hidden>
+        <summary>Fichier</summary>
+        <div>
+          <button id="pickopenProject" type="button">Importer un projet JSON…</button>
+          <button id="save" type="button">Exporter le projet JSON…</button>
+        </div>
+      </details>
+      <input hidden id="openProject" type="file" accept=".json">
       <span class="reprise" id="autos" role="status"></span>
     </div>
       <section id="exportPanel" aria-labelledby="taskTitle" hidden>
@@ -193,8 +197,47 @@
 <div id="popup" class="popup" hidden>
 </div>
 <dialog id="helpBox" aria-labelledby="helpTitle">
-  <h2 id="helpTitle">Raccourcis clavier</h2>
-  <dl>
+  <div class="aide-entete">
+    <h2 id="helpTitle">Aide de Fuoricampo</h2>
+    <button id="closeHelp" type="button">Revenir à l’atelier</button>
+  </div>
+  <nav class="aide-navigation" aria-label="Rubriques de l’aide">
+    <button type="button" data-page="guide" aria-controls="help-guide">Prise en main</button>
+    <button type="button" data-page="shortcuts" aria-controls="help-shortcuts">Raccourcis clavier</button>
+    <button type="button" data-page="about" aria-controls="help-about">À propos</button>
+  </nav>
+  <div id="helpContent" tabindex="0" aria-label="Contenu de l’aide">
+    <section id="help-guide">
+      <h3>Trois extraits d’une séance de vingt minutes</h3>
+      <p>Ouvrez la séance avec <strong>Fichier → Choisir une vidéo…</strong>. Le titre de la source apparaît près du nom du montage. Chaque variante gardera ses propres bornes, masques et réglages sonores.</p>
+
+      <h4>Délimiter et écouter la consigne</h4>
+      <p>Sur la piste <strong>Temps</strong>, placez le curseur à <strong>2:00</strong>, puis cliquez sur <strong>Début au curseur</strong>. Allez à <strong>2:45</strong> et cliquez sur <strong>Fin au curseur</strong>. Les deux poignées bleues de la piste <strong>Extrait</strong> délimitent les 45 secondes conservées.</p>
+      <p><strong>Lire l’extrait</strong> joue cette plage avec ses effets. Si le premier mot commence trop tôt, utilisez <strong>Début −0,5 s</strong>. Le bouton <strong>+</strong> du zoom permet d’ajuster les poignées plus finement.</p>
+      <figure><img src="./aide/extrait.png" alt="Dans la timeline de la séance, la bande bleue couvre 2:00 à 2:45." width="820"><figcaption>Consigne · la ligne de durée confirme les deux bornes.</figcaption></figure>
+
+      <h4>Flouter le visage et traiter le nom prononcé</h4>
+      <p>Placez le curseur au début de l’apparition du visage. Appuyez sur <kbd>M</kbd> ou cliquez sur <strong>Flouter</strong>. Déplacez le cadre sur le visage et ajustez son coin inférieur droit. Dans le panneau de droite, réglez la fin du masque. S’il y a du mouvement, relisez le passage pour vérifier la couverture.</p>
+      <p>Placez ensuite le curseur au premier son du nom. Appuyez sur <kbd>S</kbd> ou cliquez sur <strong>Traiter le son</strong>. Réglez la fin du passage, puis choisissez <strong>Couper le son</strong> ou <strong>Remplacer par un bip</strong>. Les pistes Image et Son peuvent commencer à des instants différents.</p>
+      <figure><img src="./aide/masque-son.png" alt="Le cadre couvre un visage sur la vidéo de démonstration. Le passage sonore sélectionné possède ses propres bornes et son traitement." width="820"><figcaption>Le masque est déjà actif quand commence le bip.</figcaption></figure>
+      <p>Écoutez le raccord avec <strong>Revoir les passages modifiés</strong>. Pendant la revue, <kbd>←</kbd> revient au raccord précédent. Pour vérifier un passage sélectionné en boucle, appuyez sur <kbd>B</kbd>.</p>
+
+      <h4>Garder trois variantes</h4>
+      <ol>
+        <li><strong>Enregistrer une version</strong> → <strong>Consigne</strong>.</li>
+        <li>Cliquez sur <strong>Vidéo entière</strong> pour replacer librement les bornes. Délimitez par exemple <strong>8:10 à 9:00</strong>, contrôlez les effets de cet extrait et enregistrez <strong>Échange entre étudiants</strong>.</li>
+        <li>Recommencez pour <strong>16:30 à 17:20</strong> et enregistrez <strong>Mise en commun</strong>. Vous pouvez rouvrir chacune des trois variantes depuis <strong>Versions</strong>.</li>
+      </ol>
+      <p>Les effets restent calés sur les temps de la source. Si vous partez d’une variante existante, ses autres effets sont encore dans le montage. Seule la plage choisie sera rendue.</p>
+
+      <h4>Exporter les trois MP4 dans un dossier</h4>
+      <p>Ouvrez <strong>Versions</strong>, cochez les trois noms, puis cliquez sur <strong>Exporter ensemble…</strong>. Choisissez un dossier, par exemple <strong>Vidéos\Extraits de séance</strong>. La liste indique l’avancement et le chemin de chaque fichier terminé.</p>
+      <figure><img src="./aide/versions.png" alt="Les trois variantes sont cochées dans Versions et la commande Exporter ensemble indique trois fichiers." width="510"><figcaption>Les cases servent à l’export groupé. Le bouton Ouvrir reprend une seule variante pour la modifier.</figcaption></figure>
+      <p>Dans l’Explorateur Windows, ouvrez le dossier choisi. Vous y trouverez <strong>Consigne.mp4</strong>, <strong>Échange entre étudiants.mp4</strong> et <strong>Mise en commun.mp4</strong>. Un suffixe distingue les noms déjà présents. Dans l’atelier, <strong>Lire l’export</strong> ouvre le MP4 de la variante affichée.</p>
+    </section>
+    <section id="help-shortcuts" hidden>
+      <h3>Raccourcis clavier</h3>
+      <dl>
     <dt>← / →</dt>
     <dd>Reculer / avancer du pas choisi. Pendant la revue, passer au raccord précédent / suivant.</dd>
     <dt>P</dt>
@@ -208,20 +251,29 @@
     <dt>Suppr</dt>
     <dd>Supprimer la sélection</dd>
     <dt>Ctrl+S</dt>
-    <dd>Enregistrer le projet avec son historique</dd>
+    <dd>Exporter le projet JSON avec son historique</dd>
     <dt>Ctrl+Z / Ctrl+Y</dt>
     <dd>Annuler / rétablir une modification</dd>
     <dt>B</dt>
     <dd>Boucler sur la sélection avec 1 s de contexte</dd>
     <dt>Alt + glisser</dt>
     <dd>Suspendre les aimants pendant le geste</dd>
-    <dt>?</dt>
+    <dt>F1 ou ?</dt>
     <dd>Afficher cette aide</dd>
+    <dt>Alt, flèches, Entrée</dt>
+    <dd>Dans la fenêtre Windows, parcourir les menus et activer la commande choisie.</dd>
     <dt>Échap</dt>
     <dd>Fermer le menu ou le panneau</dd>
   </dl>
   <p class="small">Glissez un passage pour le déplacer ou tirez ses bords. Sur la vidéo, déplacez le cadre ou tirez son coin inférieur droit. Sur un cadre sélectionné et focalisé, les flèches le déplacent d’un pixel vidéo. Maj + flèches ajuste sa taille.</p>
-  <button id="closeHelp">Fermer</button>
+    </section>
+    <section id="help-about" hidden>
+      <h3>À propos de Fuoricampo</h3>
+      <p><strong id="aboutVersion"></strong></p>
+      <p>Fuoricampo permet d’extraire un passage vidéo, de flouter des visages et de couper ou de biper des voix. La vidéo source, les variantes et les exports restent sur votre ordinateur.</p>
+      <p>Pour emporter un montage avec son historique, choisissez <strong>Fichier → Exporter le projet JSON…</strong>. Pour le reprendre, ouvrez la même vidéo, puis choisissez <strong>Importer un projet JSON…</strong>.</p>
+    </section>
+  </div>
 </dialog>
 <dialog id="durationBox" aria-labelledby="durationTitle">
   <form id="durationForm">
@@ -270,4 +322,5 @@
   <script src="./workshop-versions.js"></script>
   <script src="./workshop-timeline.js"></script>
   <script src="./local.js"></script>
+  <script src="./menus.js"></script>
 </body></html>

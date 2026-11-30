@@ -1,6 +1,6 @@
 # Atelier d’anonymisation autonome · 0.1.1
 
-L’[application Windows 0.1.6](windows/README.md) installe cette interface, son lecteur et les outils de rendu. Son raccourci **Atelier d’anonymisation** ouvre une fenêtre dédiée. Les instructions ci-dessous concernent l’édition navigateur.
+L’[application Windows 0.1.7](windows/README.md) installe cette interface, son lecteur et les outils de rendu. Son raccourci **Atelier d’anonymisation** ouvre une fenêtre dédiée. Les instructions ci-dessous concernent l’édition navigateur.
 
 Depuis la racine du clone sur CODEX_VM, lancez cette commande dans PowerShell.
 
@@ -22,7 +22,7 @@ Ouvrez **http://127.0.0.1:8797** dans Edge ou Chrome. Gardez la console ouverte 
 
 Les variantes résident dans `%LOCALAPPDATA%\IC-Lab\Anonymiseur\projets\<SHA-256 de la vidéo>\versions\`. Chaque version possède son propre `montage.json`. Son sous-dossier `exports` contient les reçus des MP4 enregistrés, avec leur destination. Un fichier vidéo identique garde ses variantes après un déplacement ou un changement de nom. Un contenu différent reçoit sa propre identité.
 
-Le brouillon automatique appartient au profil du navigateur et à l’adresse de l’atelier. Pour le transporter, utilisez **Enregistrer le projet**, puis **Ouvrir un projet** avec la même vidéo. À l’import d’un JSON v2 de Proto05, l’atelier vérifie la durée et vous demande de confirmer la correspondance avec le média du catalogue.
+Le brouillon automatique appartient au profil du navigateur et à l’adresse de l’atelier. Pour le transporter, utilisez **Fichier → Exporter le projet JSON…**, puis **Fichier → Importer un projet JSON…** avec la même vidéo. À l’import d’un JSON v2 de Proto05, l’atelier vérifie la durée et vous demande de confirmer la correspondance avec le média du catalogue.
 
 ## Prérequis et contrôles
 

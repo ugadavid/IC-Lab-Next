@@ -1,8 +1,7 @@
-# Fuoricampo 0.1.6 — essai sur Zenith Ice
+# Fuoricampo 0.1.7 · essai sur Zenith Ice
 
-1. Fermez l’atelier. Dans le même compte Windows, lancez `Anonymiseur-0.1.6-Setup-x64.exe` par-dessus la 0.1.5. Rouvrez le raccourci habituel **Atelier d’anonymisation**.
-2. Choisissez une vidéo au titre long qui possède une variante. Dans **Versions**, ouvrez-la. Réduisez la fenêtre. Le nom de la variante reste près du titre de la vidéo. Survolez le titre abrégé ou atteignez-le avec Tab pour lire le nom entier.
-3. Cliquez sur **Exporter en MP4** et choisissez un nouveau nom facile à reconnaître. Après le rendu, fermez la progression, survolez **▶ Lire l’export** et cliquez. Le lecteur associé doit ouvrir le fichier portant exactement ce nom.
-4. Choisissez une autre vidéo sans export. Vérifiez le titre, la mention **Brouillon** et l’absence de lien actif vers le fichier précédent.
-
-L’empreinte à comparer après transfert figure dans `SHA256.txt`. Les variantes et les brouillons gardent leur emplacement habituel.
+1. Fermez Fuoricampo et lancez `Anonymiseur-0.1.7-Setup-x64.exe` dans le même compte que la 0.1.6. L’empreinte du setup figure dans `SHA256.txt`. Ouvrez le raccourci **Atelier d’anonymisation**. **Aide → À propos de Fuoricampo** doit afficher **Version Windows 0.1.7**.
+2. Ouvrez votre vidéo et retrouvez une ancienne variante par **Fichier → Versions…**. Sur un brouillon d’essai, ajoutez un masque avec **M**. **Ctrl+Z** doit l’enlever et **Ctrl+Y** le remettre une seule fois.
+3. Ouvrez **Fichier → Enregistrer une version…**. Tapez « Masquex », placez le curseur devant le x et appuyez sur **Suppr** puis **Ctrl+Z**. Le x doit disparaître puis revenir, le masque rester en place. Annulez la boîte.
+4. Réduisez la fenêtre, sélectionnez un passage et notez le temps. Sans connexion, ouvrez **F1**, consultez une illustration, puis **Échap**. Retrouvez le même curseur et la même sélection. Le bouton **?** ouvre le même guide. Essayez aussi **Alt**, les flèches, **Entrée** et **Échap** dans la barre de menus.
+5. Exportez le projet JSON par **Fichier**. Modifiez le brouillon, réimportez le JSON, puis retrouvez le montage. Rouvrez une variante, choisissez **Fichier → Exporter en MP4…** et donnez un nom reconnaissable au fichier. **Fichier → Lire l’export** doit ouvrir ce MP4.

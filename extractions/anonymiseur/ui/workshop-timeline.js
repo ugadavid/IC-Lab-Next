@@ -2,8 +2,6 @@
 function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }) {
   const $ = id => document.getElementById(id), stage = $('picture'), canvas = $('canvas'), ctx = canvas.getContext('2d'), v = video;
   const iconPaths = {
-    "save": "M4 3h13l4 4v14H3V3z M7 3v6h9V3 M7 21v-8h10v8",
-    "pickopenProject": "M3 19V5h6l3 3h8v3 M3 19l3-8h16l-3 8z",
     "undo": "M8 4L3 9l5 5 M4 9h9a7 7 0 017 7v3",
     "redo": "M16 4l5 5-5 5 M20 9h-9a7 7 0 00-7 7v3",
     "loop": "M4 12V9a3 3 0 013-3h13l-3-3 M20 6l-3 3 M20 12v3a3 3 0 01-3 3H4l3 3 M4 18l3-3",
@@ -28,8 +26,6 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     el.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' + iconPaths[el.id] + '"/></svg>';
   }
   const tips = {
-    save: 'Enregistrer le projet (Ctrl+S)',
-    pickopenProject: 'Ouvrir un projet',
     undo: 'Annuler (Ctrl+Z)',
     redo: 'Rétablir (Ctrl+Y)',
     mag: 'Aimants · aligner les passages pendant le glissement (Alt pour suspendre)',
@@ -258,6 +254,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
       refresh();
     }, 'stopAt');
     btn(isImg ? 'Supprimer le masque' : 'Supprimer le passage sonore', removeSelected, 'deletePart');
+    $('deletePart').dataset.selection = isImg ? 'image' : 'audio';
     $('deletePart').setAttribute('aria-keyshortcuts', 'Delete');
   }
   function removeSelected() {
@@ -269,7 +266,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     refresh();
   }
   function deleteShortcut(e) {
-    if ($('helpBox').open || dialog.open || !popup.hidden || e.key !== 'Delete' || e.repeat || e.isComposing || e.ctrlKey || e.altKey || e.shiftKey || e.metaKey)
+    if (e.defaultPrevented || document.querySelector('dialog[open]') || !popup.hidden || e.key !== 'Delete' || e.repeat || e.isComposing || e.ctrlKey || e.altKey || e.shiftKey || e.metaKey)
       return;
     if (!selected || drag || gesture || clipDrag || e.target.isContentEditable)
       return;
@@ -358,10 +355,6 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
       closeStepMenu();
     }
   });
-  $('help').onclick = () => {
-    $('helpBox').showModal();
-  };
-  $('closeHelp').onclick = () => $('helpBox').close();
   function moveByStep(sign) {
     pause();
     seek(Math.round((t + sign * step) * 1e9) / 1e9);
@@ -384,7 +377,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
   function timelineKeys(e) {
     if (!ready || $('workspace').hidden || $('layoutBox').matches(':popover-open') || e.defaultPrevented || e.isComposing || e.ctrlKey || e.altKey || e.metaKey || (e.shiftKey && e.key !== '?'))
       return;
-    if ($('helpBox').open || dialog.open || !popup.hidden || gesture || drag || clipDrag || e.target.isContentEditable)
+    if (document.querySelector('dialog[open]') || !popup.hidden || gesture || drag || clipDrag || e.target.isContentEditable)
       return;
     if (e.target.closest?.('input:not([type="range"]),select,textarea'))
       return;
@@ -396,14 +389,14 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
       return;
     }
     const key = e.key.toLowerCase();
-    if (['m', 's', 'p', '?'].includes(key)) {
+    if (['m', 's', 'p'].includes(key)) {
       e.preventDefault();
       if (e.repeat)
         return;
       if (key === 'p')
         chooseStep(document.querySelector('[data-step]'));
       else
-        $({ 'm': 'newMask', 's': 'newSound', '?': 'help' }[key]).click();
+        $({ 'm': 'newMask', 's': 'newSound' }[key]).click();
       return;
     }
     if (!selected || e.repeat || !['d', 'f', 'u'].includes(key))
@@ -1068,7 +1061,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
   }
   $('save').onclick = saveProject;
   document.addEventListener('keydown', e => {
-    if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 's') {
+    if (!e.defaultPrevented && !document.querySelector('dialog[open]') && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 's') {
       e.preventDefault();
       if (!e.repeat)
         saveProject();
@@ -1238,9 +1231,10 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
       suspend();
   });
   function suspend() {
-    if (playing)
-      t = v.currentTime;
+    const wasPlaying = playing;
+    if (wasPlaying) t = v.currentTime;
     pause();
+    if (wasPlaying) refresh();
     autoSave();
   }
   return { suspend, resume() {
