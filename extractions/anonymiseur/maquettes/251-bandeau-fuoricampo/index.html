@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fuoricampo — maquette du bandeau</title>
+  <link rel="stylesheet" href="../../ui/workshop-timeline.css">
+  <link rel="stylesheet" href="bandeau.css">
+</head>
+<body class="wide" data-panel="right">
+  <header class="identites">
+    <div class="atelier-marque">
+      <img class="fuoricampo" src="../../assets/logos/fuoricampo.png" width="2172" height="724" alt="Fuoricampo">
+      <span class="signature"><span class="papier">
+        <img src="../../assets/logos/parlavia.png" width="1774" height="887" alt="Parlavia">
+      </span></span>
+    </div>
+    <div class="partenaires" role="group" aria-label="Partenaires">
+      <img class="uga" src="../../assets/logos/uga.png" width="1280" height="786" alt="Université Grenoble Alpes">
+      <img class="lidilem" src="lidilem.svg" width="1414" height="482" alt="LIDILEM">
+    </div>
+  </header>
+  <main class="plan">
+    <div class="session">
+      <div class="projet">
+        <div class="champ">
+          <span class="libelle">Vidéo locale</span>
+          <h1 class="nom" id="source" tabindex="0" title="Témoin · damier et voix.mp4">Témoin · damier et voix.mp4</h1>
+          <span class="aide-titre" aria-hidden="true">Témoin · damier et voix.mp4</span>
+        </div>
+        <div class="champ">
+          <span class="libelle">Variante ouverte</span>
+          <strong class="nom variante">Mise en commun</strong>
+        </div>
+      </div>
+      <div class="fenetre">
+        <div class="choix">
+          <button type="button" id="choisir" aria-controls="exemples" aria-expanded="false">Choisir une vidéo…</button>
+          <div id="exemples" hidden>
+            <p>Titres de démonstration</p>
+            <button type="button" data-nom="Témoin · damier et voix.mp4">Témoin · damier et voix.mp4</button>
+            <button type="button" data-nom="Séance filmée du 12 juin — échanges entre étudiants sur les stratégies d’intercompréhension et mise en commun des observations.mp4">Séance filmée du 12 juin… (titre long)</button>
+          </div>
+        </div>
+        <div class="groupe" inert><button class="icon" id="layoutBtn" aria-label="Disposition de l’atelier" data-tip="Disposition de l’atelier">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          <path d="M16 4v16M2 15h14"></path>
+        </svg>
+      </button> <button id="help" title="Raccourcis clavier (?)" aria-label="Afficher les raccourcis clavier">?</button></div>
+      </div>
+    </div>
+    <div class="outils" role="group" aria-label="Actions du montage">
+      <div class="groupe" inert><button type="button" id="saveVersion">Enregistrer une version</button> <button type="button" id="listVersions">Versions (3)</button></div>
+      <div class="groupe">
+        <span inert><button type="button" id="exportMp4">Exporter en MP4</button></span>
+        <a class="bouton-lecture" href="Mise en commun.mp4" target="_blank" rel="noopener" title="Mise en commun.mp4"><span aria-hidden="true">▶</span> Lire l’export</a>
+      </div>
+      <div class="groupe" inert><button id="save" class="icon" data-tip="Enregistrer le projet (Ctrl+S)" aria-label="Enregistrer le projet (Ctrl+S)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h13l4 4v14H3V3z M7 3v6h9V3 M7 21v-8h10v8"></path></svg></button> <button id="pickopenProject" type="button" class="icon" data-tip="Ouvrir un projet" aria-label="Ouvrir un projet"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V5h6l3 3h8v3 M3 19l3-8h16l-3 8z"></path></svg></button></div>
+      <span class="reprise">Reprise automatique à jour</span>
+    </div>
+    <!-- Vue du montage 0.1.5 à 0,60 s. Les pistes et les outils servent de contexte visuel. -->
+    <div role="img" aria-label="Montage de démonstration à 0,60 s. Le lecteur affiche un masque sur le damier. La timeline contient un flou, un bip, puis une coupure de son.">
+      <div inert>
+        <div class="grid">
+          <section class="card">
+            <div class="stage" id="stage">
+              <div id="picture">
+                <img src="apercu.png" width="320" height="180" alt="">
+                <div class="mask" role="button" aria-label="Zone à flouter 1 · flèches pour déplacer, Maj + flèches pour redimensionner" tabindex="0" style="left: 27%; top: 37%; width: 43%; height: 24%;"></div></div>
+            </div>
+            <div class="row spread controls">
+              <div class="row">
+                <span class="jump">
+                  <button data-step="" title="Choisir le pas (P)" aria-keyshortcuts="P" aria-label="Choisir le pas de déplacement" aria-haspopup="true">▾</button>
+                  <button id="back" aria-label="Reculer de 1 s" aria-keyshortcuts="ArrowLeft" title="Reculer (←)">−1 s</button>
+                </span>
+                <button id="play" class="primary">▶ Lire</button>
+                <span class="jump">
+                  <button id="forward" aria-label="Avancer de 1 s" aria-keyshortcuts="ArrowRight" title="Avancer (→)">+1 s</button>
+                  <button data-step="" title="Choisir le pas (P)" aria-keyshortcuts="P" aria-label="Choisir le pas de déplacement" aria-haspopup="true">▾</button>
+                </span>
+                <span id="clock" class="time">0:00,60 / 0:06,00</span>
+              </div>
+              <button id="mode" class="icon" data-tip="Prévisualiser le résultat" aria-label="Prévisualiser le résultat" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M15 12a3 3 0 11-6 0 3 3 0 016 0"></path></svg></button>
+            </div>
+            <div class="row">
+              <button id="undo" class="icon" data-tip="Annuler (Ctrl+Z)" aria-label="Annuler (Ctrl+Z)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4L3 9l5 5 M4 9h9a7 7 0 017 7v3"></path></svg></button>
+              <button id="redo" class="icon" data-tip="Rétablir (Ctrl+Y)" aria-label="Rétablir (Ctrl+Y)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l5 5-5 5 M20 9h-9a7 7 0 00-7 7v3"></path></svg></button>
+              <button id="mag" aria-pressed="false" class="icon" data-tip="Aimants · aligner les passages pendant le glissement (Alt pour suspendre)" aria-label="Aimants · aligner les passages pendant le glissement (Alt pour suspendre)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h5v9a3 3 0 006 0V4h5v9a8 8 0 01-16 0z M4 8h5 M15 8h5"></path></svg></button>
+              <button id="loop" aria-pressed="false" class="icon" data-tip="Boucle · relire la sélection avec une seconde de contexte (B)" aria-label="Boucle · relire la sélection avec une seconde de contexte (B)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12V9a3 3 0 013-3h13l-3-3 M20 6l-3 3 M20 12v3a3 3 0 01-3 3H4l3 3 M4 18l3-3"></path></svg></button>
+              <button id="review" data-tip="Lire les passages modifiés avec une seconde de contexte">Revoir les passages modifiés</button>
+              <small id="reviewStatus" role="status"></small>
+              <small id="snapInfo">
+              </small>
+            </div>
+            <div class="clip-controls">
+              <div class="row">
+                <button id="markStart" data-tip="Utiliser la position du curseur comme début">Début au curseur</button>
+                <button id="markEnd" data-tip="Utiliser la position du curseur comme fin">Fin au curseur</button>
+                <button id="playClip" data-tip="Lire le passage avec ses effets image et son">Lire l’extrait</button>
+                <button id="wholeClip" data-tip="Étendre la plage aux deux extrémités de la source">Vidéo entière</button>
+              </div>
+              <div class="row">
+                <button class="margin-step" id="earlier" aria-label="Commencer 0,5 s plus tôt" data-tip="Commencer 0,5 s plus tôt">Début −0,5 s</button>
+                <button class="margin-step" id="later" aria-label="Finir 0,5 s plus tard" data-tip="Finir 0,5 s plus tard">Fin +0,5 s</button>
+                <output id="clipSummary">Début 0:00,35 · Fin 0:05,75 · Durée 0:05,40</output>
+              </div>
+            </div>
+            <div class="zoomrow">
+              <small id="windowTimes">0:00,00 – 0:06,00</small>
+              <span>Zoom</span>
+              <button id="zoomOut" aria-label="Réduire le zoom" disabled="">−</button>
+              <output id="zoomLevel">×1</output>
+              <button id="zoomIn" aria-label="Agrandir autour du curseur">+</button>
+              <button id="zoomAll" class="icon" data-tip="Afficher toute la timeline" aria-label="Afficher toute la timeline" disabled=""><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v14 M21 5v14 M6 12h12 M9 9l-3 3 3 3 M15 9l3 3-3 3"></path></svg></button>
+            </div>
+            <div id="timelineView" class="timeline-view">
+              <div id="timelineBody" class="timeline">
+                <b>Temps</b>
+                <input id="seek" type="range" min="0" max="6" step=".01" value=".6" aria-label="Position de lecture">
+                <b>Extrait</b>
+                <div class="track clip-track" id="clipTrack">
+                  <div id="clipBand" style="left: 5.83333%; width: 90%;"></div>
+                  <button class="clip-edge" id="clipStart" role="slider" aria-label="Début de l’extrait" data-tip="Début · glisser ou utiliser les flèches" aria-valuemin="0" aria-valuemax="5.75" aria-valuenow="0.35" aria-valuetext="0:00,35" style="left: clamp(0px, 5.83333% - 14px, 100% - 14px);"></button>
+                  <button class="clip-edge" id="clipEnd" role="slider" aria-label="Fin de l’extrait" data-tip="Fin · glisser ou utiliser les flèches" aria-valuemin="0.35" aria-valuemax="6" aria-valuenow="5.75" aria-valuetext="0:05,75" style="left: clamp(0px, 95.8333% - 0px, 100% - 14px);"></button>
+                </div>
+                <b>Image</b>
+                <div class="track" id="imageTrack" style="height: 33px;"><button class="bar image" title="Flou · 0:00,10 – 0:00,65" aria-label="Flou · 0:00,10 – 0:00,65" style="top: 3px; left: 1.66667%; width: 9.16667%;"><i class="grip" data-edge="left"></i><span>Flou</span><i class="grip" data-edge="right"></i></button><i class="needle" style="left: 10%;"></i></div>
+                <b>Son</b>
+                <div class="track" id="audioTrack" style="height: 33px;"><button class="bar audio" title="Remplacer par un bip · 0:00,45 – 0:00,80" aria-label="Remplacer par un bip · 0:00,45 – 0:00,80" style="top: 3px; left: 7.5%; width: 5.83333%;"><i class="grip" data-edge="left"></i><span>Remplacer par un bip</span><i class="grip" data-edge="right"></i></button><button class="bar audio active" title="Couper le son · 0:05,40 – 0:05,90" aria-label="Couper le son · 0:05,40 – 0:05,90" style="top: 3px; left: 90%; width: 8.33333%;"><i class="grip" data-edge="left"></i><span>Couper le son</span><i class="grip" data-edge="right"></i></button><i class="needle" style="left: 10%;"></i></div>
+              </div>
+            </div>
+          </section>
+          <aside class="card">
+            <h2>Ajouter au curseur</h2>
+            <div class="row">
+              <button id="newMask" aria-keyshortcuts="M" class="icon" data-tip="Ajouter une zone à flouter au curseur (M)" aria-label="Ajouter une zone à flouter au curseur (M)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H3v6 M3 15v5h6 M14 20h6v-5 M14 4h6v6 M7 14l6-7 M8 17l8-9 M12 17l5-6"></path></svg>Flouter</button>
+              <button id="newSound" aria-keyshortcuts="S" class="icon" data-tip="Ajouter un passage sonore au curseur (S)" aria-label="Ajouter un passage sonore au curseur (S)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16V5l11-2v11 M9 16a3 3 0 11-3-3h3 M20 14a3 3 0 11-3-3h3"></path></svg>Traiter le son</button>
+            </div>
+            <hr>
+              <div id="editor" class="stack"><h2>Passage sonore</h2><div class="row"><label>Début (secondes)<br><input id="start" value="5.4" type="number" step=".01" min="0" max="6"></label><label>Fin (secondes)<br><input id="end" value="5.9" type="number" step=".01" min="0" max="6"></label></div><div class="miniTools"><button id="split" class="icon" data-tip="Scinder ici" aria-label="Scinder ici" disabled=""><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5a3 3 0 11-6 0 3 3 0 016 0 M7 19a3 3 0 11-6 0 3 3 0 016 0 M6 7l14 14 M6 17L20 3"></path></svg></button><button id="startAt" class="icon" data-tip="Débuter le passage au curseur" aria-label="Débuter le passage au curseur"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16 M18 6l-8 6 8 6"></path></svg></button><button id="stopAt" class="icon" data-tip="Terminer le passage au curseur" aria-label="Terminer le passage au curseur" disabled=""><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v16 M6 6l8 6-8 6"></path></svg></button><button id="deletePart" class="icon" data-tip="Supprimer le passage sonore (Suppr)" aria-label="Supprimer le passage sonore (Suppr)" aria-keyshortcuts="Delete"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18 M8 6V3h8v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7"></path></svg></button></div><label>Traitement du passage <select><option value="Couper le son">Couper le son</option><option value="Remplacer par un bip">Remplacer par un bip</option></select></label></div>
+            </aside>
+          </div>
+      </div>
+    </div>
+  </main>
+  <script src="exemples.js"></script>
+</body>
+</html>
