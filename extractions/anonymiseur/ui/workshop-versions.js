@@ -1,6 +1,6 @@
 'use strict';
 
-function mountWorkshopVersions({assetId, playableId, snapshot, pause, restore, media}) {
+function mountWorkshopVersions({assetId, playableId, snapshot, pause, restore, media, recoveredDraft}) {
   const $ = id => document.getElementById(id);
   const api = '/api/sources/' + encodeURIComponent(assetId) + '/versions';
   const dialog = $('serverVersions');
@@ -83,7 +83,7 @@ function mountWorkshopVersions({assetId, playableId, snapshot, pause, restore, m
     }
     batch.paint();
   }
-  async function refreshList(visible) {
+  async function refreshList(visible, listing) {
     const generation = ++listGeneration;
     if (visible) {
       show('versionList','Versions du montage');
@@ -91,7 +91,7 @@ function mountWorkshopVersions({assetId, playableId, snapshot, pause, restore, m
       message('Chargement des versions…');
     }
     try {
-      const body = await request();
+      const body = await (listing || request());
       if (generation !== listGeneration) return;
       versions = body.versions; render();
       if (visible && dialog.open && !$('versionList').hidden) message('');
@@ -101,7 +101,8 @@ function mountWorkshopVersions({assetId, playableId, snapshot, pause, restore, m
     }
   }
   let exportAfterSave = false;
-  const exporter = mountWorkshopExport({assetId, playableId, request, snapshot, pause, media,
+  const firstList = request();
+  const exporter = mountWorkshopExport({recoveredDraft, firstList, assetId, playableId, request, snapshot, pause, media,
     askSave:() => openForm(null,true)});
   function openForm(next = null, exporting = false) {
     exportAfterSave = exporting;

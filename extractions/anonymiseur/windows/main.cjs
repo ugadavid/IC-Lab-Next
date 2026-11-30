@@ -8,7 +8,7 @@ const {desktopHandler,origin} = require("./transport.cjs");
 
 const {installMenus} = require("./menus.cjs");
 
-const title = "Atelier d’anonymisation";
+const title = "Fuoricampo — Atelier d’anonymisation";
 const root = path.join(process.env.LOCALAPPDATA,"IC-Lab","Anonymiseur");
 const profile = path.join(root,"profil-windows");
 const lastFile = path.join(profile,"derniere-video.json");
@@ -83,7 +83,7 @@ async function start() {
     const url = new URL(details.url);
     answer({cancel:url.origin !== origin});
   });
-  win = new BrowserWindow({title,width:1280,height:840,minWidth:750,minHeight:540,show:false,
+  win = new BrowserWindow({title,icon:path.join(__dirname,"fuoricampo.ico"),width:1280,height:840,minWidth:750,minHeight:540,show:false,
     autoHideMenuBar:false,webPreferences:{preload:path.join(__dirname,"preload.cjs"),
       additionalArguments:["--fuoricampo-version="+app.getVersion()],sandbox:true,contextIsolation:true,nodeIntegration:false,webviewTag:false}});
   installMenus(win,{Menu,ipcMain},origin);

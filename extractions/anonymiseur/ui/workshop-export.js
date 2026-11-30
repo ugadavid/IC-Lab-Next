@@ -1,6 +1,6 @@
 'use strict';
 
-function mountWorkshopExport({assetId, playableId, request, snapshot, pause, media, askSave}) {
+function mountWorkshopExport({assetId, playableId, request, snapshot, pause, media, askSave, recoveredDraft, firstList}) {
   const $ = id => document.getElementById(id);
   const key = 'iclab.atelier.version-ouverte.' + JSON.stringify([assetId,playableId]);
   let selected = null, parts = null, generation = 0, timer, busy = false, queuedStart = false, restoring;
@@ -31,12 +31,21 @@ function mountWorkshopExport({assetId, playableId, request, snapshot, pause, med
     read.removeAttribute('href'); download.removeAttribute('href');
     workshopProgress.hide('export');
   }
+  // La session conserve le suivi du rendu. Sur Windows, l’identité de la
+  // variante survit aussi à la fermeture du processus, séparément du brouillon.
+  function rememberVersion(id) {
+    try {
+      if (id) sessionStorage.setItem(key, id);
+      else sessionStorage.removeItem(key);
+      if (window.fuoricampoDesktop) localStorage.setItem(key, id || '');
+    } catch {}
+  }
   function select(version, project) {
     clear(); generation++; busy = queuedStart = false;
     selected = {id:version.id, name:version.name};
     parts = workshopRenderKey(project);
     syncProject();
-    try { sessionStorage.setItem(key,selected.id); } catch {}
+    rememberVersion(selected.id);
   }
   function announce(text, percent = null, terminal = false) {
     workshopProgress.show('export', selected.name, text, percent, terminal);
@@ -100,17 +109,43 @@ function mountWorkshopExport({assetId, playableId, request, snapshot, pause, med
     select(version, project);
     void query(start);
   }
+  async function findPreviousVersion(token) {
+    // En 0.1.7, seul le contenu du brouillon survivait à une nouvelle session.
+    // Deux copies identiques ne permettent pas de retrouver le nom choisi.
+    const signature = p => JSON.stringify([workshopRenderKey(p), p.serial, p.undo, p.redo]);
+    const initial = signature(snapshot());
+    const {versions} = await firstList;
+    let match = null;
+    for (const item of versions) {
+      if (generation !== token) return null;
+      const {version} = await request('/' + item.id);
+      if (signature(version.project) === initial) {
+        if (match) { match = null; break; }
+        match = version;
+      }
+    }
+    if (generation !== token || signature(snapshot()) !== initial) return null;
+    if (!match) rememberVersion(null);
+    return match;
+  }
   async function restoreSelection() {
-    let id;
-    try { id = sessionStorage.getItem(key); } catch {}
-    if (!id) return;
     const token = generation;
-    const {version} = await request('/' + id);
-    if (generation !== token) return;
+    let id = null;
+    try {
+      id = sessionStorage.getItem(key);
+      if (!id && recoveredDraft && window.fuoricampoDesktop) id = localStorage.getItem(key);
+    } catch {}
+    let version;
+    if (id) {
+      ({version} = await request('/' + id));
+    } else if (id === null && recoveredDraft && window.fuoricampoDesktop) {
+      version = await findPreviousVersion(token);
+    }
+    if (!version || generation !== token) return;
     select(version,version.project);
     let pending;
     try { pending = JSON.parse(sessionStorage.getItem(key + '.export')); } catch {}
-    await query(pending?.id === id, pending?.retryOf || null, pending?.requestId || null);
+    await query(pending?.id === version.id, pending?.retryOf || null, pending?.requestId || null);
   }
   restoring = restoreSelection().catch(()=>{});
   $('exportMp4').onclick = async () => {
@@ -121,7 +156,7 @@ function mountWorkshopExport({assetId, playableId, request, snapshot, pause, med
   function imported() {
     clear(); generation++; busy = queuedStart = false;
     selected = parts = null;
-    try { sessionStorage.removeItem(key); } catch {}
+    rememberVersion(null);
     syncProject();
   }
   return {opened, imported, syncProject, refreshFor(id) { if (selected?.id === id) void query(false); }};

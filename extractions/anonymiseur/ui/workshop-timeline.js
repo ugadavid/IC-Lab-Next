@@ -1206,6 +1206,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     draftWriteBlocked = true;
     $('autos').textContent = 'Ce brouillon ne peut pas être repris. Ouvrez votre fichier projet ou enregistrez une copie avec Ctrl+S.';
   }
+  const recoveredDraft = Boolean(lastDraft) && !draftWriteBlocked;
   ready = true;
   $('seek').max = duration;
   edit();
@@ -1219,7 +1220,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     applyLayout();
   }
   versions = mountWorkshopVersions({
-    assetId, playableId, snapshot, pause, media, restore(project) {
+    assetId, playableId, snapshot, pause, media, recoveredDraft, restore(project) {
       applyProject(project);
       handle = null;
     }

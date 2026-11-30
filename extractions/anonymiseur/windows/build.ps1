@@ -7,7 +7,7 @@
 $ErrorActionPreference = 'Stop'
 $version = (Get-Content -Raw -Encoding UTF8 "$PSScriptRoot/package.json" | ConvertFrom-Json).version
 $source = Split-Path $PSScriptRoot -Parent
-$destination = Join-Path ([IO.Path]::GetFullPath($OutputRoot)) "Anonymiseur-$version-ZI"
+$destination = Join-Path ([IO.Path]::GetFullPath($OutputRoot)) "Fuoricampo-$version-ZI"
 if (Test-Path $destination) { throw "Le dossier existe déjà : $destination" }
 function CheckHash($file,$expected) {
     if ((Get-FileHash -Algorithm SHA256 -LiteralPath $file).Hash -ne $expected) { throw "Empreinte inattendue : $file" }
@@ -24,10 +24,14 @@ $dist = Join-Path $work 'distribution'
 try {
     Expand-Archive -LiteralPath $ElectronZip -DestinationPath $stage
     Rename-Item -LiteralPath "$stage/electron.exe" -NewName 'Atelier.exe'
+    $icon = Join-Path $PSScriptRoot 'habillage/fuoricampo.ico'
+    & python "$PSScriptRoot/icone-pe.py" integrer "$stage/Atelier.exe" $icon
+    if ($LASTEXITCODE -ne 0) { throw "Icône de l’application non intégrée" }
     $app = New-Item -ItemType Directory -Path "$stage/resources/app"
     $tools = New-Item -ItemType Directory -Path "$stage/resources/outils"
     Copy-Item -LiteralPath "$PSScriptRoot/package.json" -Destination $app
     $hostDir = New-Item -ItemType Directory -Path "$app/windows"
+    Copy-Item -LiteralPath $icon -Destination $hostDir
     foreach ($item in 'main.cjs','transport.cjs','preload.cjs','menus.cjs') { Copy-Item -LiteralPath "$PSScriptRoot/$item" -Destination $hostDir }
     foreach ($item in 'atelier-local.js','exports-groupes.js','http-local.js','stockage.js','NOTICES.md','ui','moteur') {
         Copy-Item -Recurse -LiteralPath "$source/$item" -Destination $app
@@ -51,7 +55,9 @@ try {
     }
     & $Iscc /Qp "/DAtelierVersion=$version" "/DStage=$stage" "/DOutput=$dist" "$PSScriptRoot/atelier.iss"
     if ($LASTEXITCODE -ne 0) { throw "Échec de compilation Inno Setup ($LASTEXITCODE)" }
-    $name = "Anonymiseur-$version-Setup-x64.exe"
+    $name = "Fuoricampo-$version-Setup-x64.exe"
+    & python "$PSScriptRoot/icone-pe.py" verifier-setup "$dist/$name" $icon
+    if ($LASTEXITCODE -ne 0) { throw "Icône du setup non vérifiée" }
     $sha = (Get-FileHash -LiteralPath "$dist/$name" -Algorithm SHA256).Hash.ToLowerInvariant()
     [IO.File]::WriteAllText("$dist/SHA256.txt","$sha  $name" + [Environment]::NewLine)
     Copy-Item -LiteralPath "$PSScriptRoot/MEMO-ZI.md" -Destination $dist

@@ -1,10 +1,16 @@
 # Construire l’application Windows
 
-**Atelier d’anonymisation 0.1.7** reprend la version autonome 0.1.1. L’installateur x64 s’utilise hors ligne, par utilisateur. Electron embarque le moteur JavaScript et le lecteur. Les deux programmes de rendu sont lancés par leur chemin absolu sous `resources/outils`. La version en navigateur reste disponible avec son lanceur d’origine.
+**Fuoricampo 0.1.8** reprend la version autonome 0.1.1. L’installateur x64 s’utilise hors ligne, par utilisateur. Electron embarque le moteur JavaScript et le lecteur. Les deux programmes de rendu sont lancés par leur chemin absolu sous `resources/outils`. La version en navigateur reste disponible avec son lanceur d’origine.
 
 ## Construction sur CODEX_VM
 
-Préparer l’archive officielle `electron-v45.4.1-win32-x64.zip`, le dossier du build Gyan `2026-02-04-git-627da1111c-full_build` contenant `bin`, `LICENSE` et `README.txt`, et Inno Setup 7 (version de construction sur la VM, 7.1.1). Le script refuse les entrées dont l’empreinte diffère des binaires et notices retenus. Aucun téléchargement n’a lieu pendant la construction. Les dépendances de développement appartiennent au poste de construction.
+Préparer l’archive officielle `electron-v45.4.1-win32-x64.zip`, le dossier du build Gyan `2026-02-04-git-627da1111c-full_build` contenant `bin`, `LICENSE` et `README.txt`, Python 3 et Inno Setup 7 (version de construction sur la VM, 7.1.1). Le script refuse les entrées dont l’empreinte diffère des binaires et notices retenus. Aucun téléchargement n’a lieu pendant la construction. Les dépendances de développement appartiennent au poste de construction.
+
+Les ressources prêtes à compiler se trouvent dans `windows/habillage/`. Le build intègre l’ICO dans l’exécutable puis vérifie le groupe de ressources du setup. Le script `icone-pe.py` n’utilise que la bibliothèque standard de Python. Pour refaire les ressources graphiques et la planche, utiliser Pillow et Edge sur le poste de construction.
+
+```powershell
+python .\extractions\anonymiseur\windows\habillage\generer.py --edge 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe' --planche .\reports\assets\254_fuoricampo_icones.png
+```
 
 Depuis la racine du dépôt, dans PowerShell 7 sur CODEX_VM :
 
@@ -13,7 +19,7 @@ $archive = Get-ChildItem "$env:LOCALAPPDATA\electron\Cache" -Recurse -File -Filt
 .\extractions\anonymiseur\windows\build.ps1 -ElectronZip $archive.FullName -FFmpegDir 'C:\Tools\FFmpeg' -OutputRoot (Join-Path $PWD 'dist')
 ```
 
-Cette commande dépose le setup, `SHA256.txt` et `MEMO-ZI.md` dans `dist\Anonymiseur-0.1.7-ZI` du projet. Le script construit dans un dossier temporaire neuf et préserve une livraison existante. Les signatures et horodatages du compilateur peuvent faire varier le SHA du setup entre deux constructions. Les exécutables tiers ont chacun une empreinte verrouillée.
+Cette commande dépose le setup, `SHA256.txt` et `MEMO-ZI.md` dans `dist\Fuoricampo-0.1.8-ZI` du projet. Le script construit dans un dossier temporaire neuf et préserve une livraison existante. Les signatures et horodatages du compilateur peuvent faire varier le SHA du setup entre deux constructions. Les exécutables tiers ont chacun une empreinte verrouillée.
 
 ## Données et fermeture
 

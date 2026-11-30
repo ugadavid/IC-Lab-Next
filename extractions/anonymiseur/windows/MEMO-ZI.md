@@ -1,7 +1,7 @@
-# Fuoricampo 0.1.7 · essai sur Zenith Ice
+# Essai de Fuoricampo 0.1.8 sur Zenith Ice
 
-1. Fermez Fuoricampo et lancez `Anonymiseur-0.1.7-Setup-x64.exe` dans le même compte que la 0.1.6. L’empreinte du setup figure dans `SHA256.txt`. Ouvrez le raccourci **Atelier d’anonymisation**. **Aide → À propos de Fuoricampo** doit afficher **Version Windows 0.1.7**.
-2. Ouvrez votre vidéo et retrouvez une ancienne variante par **Fichier → Versions…**. Sur un brouillon d’essai, ajoutez un masque avec **M**. **Ctrl+Z** doit l’enlever et **Ctrl+Y** le remettre une seule fois.
-3. Ouvrez **Fichier → Enregistrer une version…**. Tapez « Masquex », placez le curseur devant le x et appuyez sur **Suppr** puis **Ctrl+Z**. Le x doit disparaître puis revenir, le masque rester en place. Annulez la boîte.
-4. Réduisez la fenêtre, sélectionnez un passage et notez le temps. Sans connexion, ouvrez **F1**, consultez une illustration, puis **Échap**. Retrouvez le même curseur et la même sélection. Le bouton **?** ouvre le même guide. Essayez aussi **Alt**, les flèches, **Entrée** et **Échap** dans la barre de menus.
-5. Exportez le projet JSON par **Fichier**. Modifiez le brouillon, réimportez le JSON, puis retrouvez le montage. Rouvrez une variante, choisissez **Fichier → Exporter en MP4…** et donnez un nom reconnaissable au fichier. **Fichier → Lire l’export** doit ouvrir ce MP4.
+1. Dans la 0.1.7, choisir une vidéo et noter le nom d’une variante, ses bornes et l’un de ses réglages sonores. Fermer l’atelier.
+2. Dans le même compte Windows, lancer `Fuoricampo-0.1.8-Setup-x64.exe`. Son empreinte figure dans `SHA256.txt`. Sur l’accueil, reconnaître Fuoricampo, Parlavia et les partenaires. Aller jusqu’à **Terminer**.
+3. Fermer l’atelier s’il est ouvert, puis utiliser le raccourci habituel **Atelier d’anonymisation**. Vérifier dès la réouverture le nom de la variante, ses bornes, son masque et son réglage sonore. Si plusieurs anciennes variantes portent exactement le même montage et le même historique, choisir le nom voulu dans **Fichier → Versions…**. **Aide → À propos** indique **0.1.8**.
+4. Entre plusieurs fenêtres, retrouver le photogramme et ses traits ambrés dans la barre des tâches. Cliquer sur l’ancienne épingle si elle existe, puis sur le raccourci Démarrer. Vérifier que la même fenêtre revient et qu’un seul bouton reste groupé. Dans **Paramètres → Applications → Applications installées**, chercher **Fuoricampo** et **Atelier d’anonymisation** pour vérifier qu’il n’y a qu’une installation.
+5. Si seule une ancienne épingle montre encore l’ancienne image, comparer d’abord avec le raccourci Démarrer et l’icône de `Atelier.exe` dans le dossier installé. Noter où l’écart apparaît avant de modifier l’épingle.
