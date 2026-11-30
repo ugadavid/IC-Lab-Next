@@ -70,3 +70,32 @@ test("le lecteur local reçoit les plages d’octets du fichier choisi", async t
   assert.equal((await get("/",{"sec-fetch-site":"cross-site","sec-fetch-dest":"document"})).status,200);
   assert.match((await get("/workshop-timeline.js")).text,/mountWorkshopTimeline/);
 });
+
+test("une variante conserve sa plage, son historique et tous les effets aux temps source", async t => {
+  const {atelier,source,project,options} = await fixture(t);
+  const {workshopRange,workshopRenderKey,validateWorkshopProject} = require("../ui/workshop-project");
+  const versions = atelier.versions(source.id), oldId = randomUUID(), id = randomUUID();
+  await versions.save(oldId,{name:"Entière",project});
+  const mask = {id:1,type:"image",start:.1,end:1,x:.1,y:.1,w:.2,h:.2};
+  const variant = {...project,clip:{start:2,end:4},serial:1,parts:[mask],
+    undo:[["[]",null],["[]",null,{start:1,end:5}]]};
+  await versions.save(id,{name:"Extrait",project:variant});
+  const reopened = createWorkshop(options).versions(source.id);
+  assert.deepEqual((await reopened.read(id)).project,JSON.parse(JSON.stringify(variant)));
+  assert.deepEqual(workshopRange((await reopened.read(oldId)).project),{start:0,end:6});
+  assert.notEqual(workshopRenderKey(variant),workshopRenderKey({...variant,clip:null}));
+  for (const [start,end] of [[1,1],[4,2],[-1,2],[0,7],[NaN,2],[0,Infinity]]) {
+    assert.throws(()=>validateWorkshopProject({...project,clip:{start,end}},source.id,source.id),/bornes/);
+  }
+});
+
+test("le reçu reste associé à sa version dans un profil Windows au chemin long", async t => {
+  const {root,source,project} = await fixture(t);
+  const {versionsOnDisk} = require("../stockage");
+  const prefix = "profil-de-recette-".repeat(4);
+  const versions = versionsOnDisk(path.join(root,prefix,prefix,"projets"),source.id);
+  const id = randomUUID(), receipt = {id:randomUUID(),versionId:id,createdAt:new Date().toISOString()};
+  await versions.save(id,{name:"Extrait",project:{...project,clip:{start:1,end:3}}});
+  await versions.recordExport(id,receipt);
+  assert.deepEqual(await versions.lastExport(id),receipt);
+});

@@ -1,5 +1,19 @@
 'use strict';
 
+function workshopRange(project) {
+  const {duration, clip} = project;
+  if (clip === undefined || clip === null) return {start: 0, end: duration};
+  if (!Number.isFinite(clip.start) || !Number.isFinite(clip.end) ||
+      clip.start < 0 || clip.start >= clip.end || clip.end > duration)
+    throw Error('Les bornes de l’extrait doivent être dans la vidéo, avec un début avant la fin.');
+  return {start: clip.start, end: clip.end};
+}
+
+function workshopRenderKey(project) {
+  const {start, end} = workshopRange(project);
+  return JSON.stringify([project.parts, start, end]);
+}
+
 function validateWorkshopProject(p, assetId, playableId, duration = p?.duration) {
   const fail = () => {
     throw Error('Format de projet invalide ou incompatible.');
@@ -37,13 +51,20 @@ function validateWorkshopProject(p, assetId, playableId, duration = p?.duration)
     if (id != null && !ids.has(id))
       fail();
   }
+  function checkedRange(clip) {
+    const range = workshopRange({duration:p.duration, clip});
+    range.end = Math.min(duration, range.end);
+    if (range.start >= range.end) fail();
+    return range;
+  }
   check(p.parts, p.selectedId);
   for (const stack of [p.undo, p.redo]) {
     if (!Array.isArray(stack))
       fail();
     for (const item of stack) {
-      if (!Array.isArray(item) || item.length !== 2 || typeof item[0] !== 'string')
+      if (!Array.isArray(item) || ![2, 3].includes(item.length) || typeof item[0] !== 'string')
         fail();
+      if (item.length === 3) item[2] = checkedRange(item[2]);
       const items = JSON.parse(item[0]);
       check(items, item[1]);
       item[0] = JSON.stringify(items);
@@ -51,7 +72,9 @@ function validateWorkshopProject(p, assetId, playableId, duration = p?.duration)
   }
   const fields = ['format', 'version', 'assetId', 'playableId', 'zoom', 'leftTime', 'duration', 'cursor',
     'parts', 'selectedId', 'serial', 'step', 'magnet', 'preview', 'looping', 'undo', 'redo'];
-  return Object.fromEntries(fields.map(key => [key, p[key]]));
+  const project = Object.fromEntries(fields.map(key => [key, p[key]]));
+  if (p.clip != null) project.clip = checkedRange(p.clip);
+  return project;
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = {validateWorkshopProject};
+if (typeof module !== 'undefined' && module.exports) module.exports = {validateWorkshopProject, workshopRange, workshopRenderKey};

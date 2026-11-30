@@ -83,13 +83,18 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     return p;
   }
   const historyBack = [], historyForward = [];
+  let clip = null, savedClip = null, clipDrag = null, playingClip = false;
+  let playbackTurn = 0, shownRange = null;
+  const range = () => clip || {start:0, end:duration};
+  const historyEntry = () => savedClip ? [saved, savedId, savedClip] : [saved, savedId];
   let saved = JSON.stringify(parts), savedId = selected?.id, looping = false, magnet = false, frame;
   function trackEdit() {
-    if (drag || gesture)
+    if (drag || gesture || clipDrag)
       return;
     const next = JSON.stringify(parts);
-    if (next !== saved) {
-      historyBack.push([saved, savedId]);
+    if (next !== saved || savedClip?.start !== clip?.start || savedClip?.end !== clip?.end) {
+      historyBack.push(historyEntry());
+      savedClip = clip;
       historyForward.length = 0;
       saved = next;
     }
@@ -98,11 +103,12 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     $('redo').disabled = !historyForward.length;
   }
   function restore(from, to) {
-    if (!from.length || drag || gesture)
+    if (!from.length || drag || gesture || clipDrag)
       return;
     pause();
-    to.push([saved, savedId]);
-    [saved, savedId] = from.pop();
+    to.push(historyEntry());
+    [saved, savedId, savedClip = null] = from.pop();
+    clip = savedClip;
     parts = JSON.parse(saved);
     selected = parts.find(p => p.id === savedId) || null;
     edit();
@@ -129,7 +135,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     refresh();
   };
   document.addEventListener('keydown', e => {
-    if (!ready || $('workspace').hidden || document.querySelector('dialog[open]') || !popup.hidden || drag || gesture || e.isComposing ||
+    if (!ready || $('workspace').hidden || document.querySelector('dialog[open]') || !popup.hidden || drag || gesture || clipDrag || e.isComposing ||
       e.target.isContentEditable || e.target.closest?.('input:not([type="range"]),textarea,select'))
       return;
     const key = e.key.toLowerCase();
@@ -155,6 +161,8 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     audio.resume();
   }
   function pause() {
+    playingClip = false;
+    playbackTurn++;
     cancelAnimationFrame(frame);
     playing = false;
     v.pause();
@@ -243,7 +251,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     $('deletePart').setAttribute('aria-keyshortcuts', 'Delete');
   }
   function removeSelected() {
-    if (!selected || drag || gesture)
+    if (!selected || drag || gesture || clipDrag)
       return;
     parts = parts.filter(part => part !== selected);
     selected = null;
@@ -253,7 +261,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
   function deleteShortcut(e) {
     if ($('helpBox').open || dialog.open || !popup.hidden || e.key !== 'Delete' || e.repeat || e.isComposing || e.ctrlKey || e.altKey || e.shiftKey || e.metaKey)
       return;
-    if (!selected || drag || gesture || e.target.isContentEditable)
+    if (!selected || drag || gesture || clipDrag || e.target.isContentEditable)
       return;
     if (e.target.closest?.('textarea,select,input:not([type="range"])'))
       return;
@@ -366,7 +374,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
   function timelineKeys(e) {
     if (!ready || $('workspace').hidden || $('layoutBox').matches(':popover-open') || e.defaultPrevented || e.isComposing || e.ctrlKey || e.altKey || e.metaKey || (e.shiftKey && e.key !== '?'))
       return;
-    if ($('helpBox').open || dialog.open || !popup.hidden || gesture || drag || e.target.isContentEditable)
+    if ($('helpBox').open || dialog.open || !popup.hidden || gesture || drag || clipDrag || e.target.isContentEditable)
       return;
     if (e.target.closest?.('input:not([type="range"]),select,textarea'))
       return;
@@ -630,6 +638,7 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
   function refresh() {
     if (!playing)
       trackEdit();
+    showClip();
     if (!selected)
       looping = false;
     $('loop').disabled = !selected;
@@ -737,6 +746,11 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     if (!playing)
       return;
     t = v.currentTime;
+    if (playingClip && (t >= range().end || v.ended)) {
+      pause();
+      seek(Math.max(range().start, range().end - .000001));
+      return;
+    }
     if (looping && selected) {
       const [a, b] = loopRange();
       if (t >= b || t < a - .02 || v.ended) {
@@ -752,6 +766,15 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     if (playing)
       frame = requestAnimationFrame(tick);
   }
+  $('playClip').onclick = () => {
+    if (playingClip) { pause(); refresh(); return; }
+    pause();
+    looping = false;
+    preview = true;
+    playingClip = true;
+    seek(range().start);
+    $('play').click();
+  };
   $('play').onclick = async () => {
     if (playing) {
       pause();
@@ -765,14 +788,16 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     }
     else if (t >= duration)
       seek(0);
+    const turn = playbackTurn;
     tone();
     try {
       await v.play();
     }
     catch {
-      pause();
+      if (turn === playbackTurn) { pause(); refresh(); }
       return;
     }
+    if (turn !== playbackTurn) return;
     playing = true;
     $('play').textContent = 'Ⅱ Pause';
     frame = requestAnimationFrame(tick);
@@ -795,6 +820,71 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
       edit();
       refresh();
     };
+  function showClip() {
+    const {start, end} = range();
+    $('markStart').disabled = t >= end;
+    $('markEnd').disabled = t <= start;
+    const action = playingClip ? 'Arrêter l’extrait' : 'Lire l’extrait';
+    if ($('playClip').textContent !== action) $('playClip').textContent = action;
+    if (shownRange && shownRange.start === start && shownRange.end === end) return;
+    shownRange = {start, end};
+    const a = 100 * start / duration, b = 100 * end / duration;
+    $('clipBand').style.left = a + '%';
+    $('clipBand').style.width = (b - a) + '%';
+    const summary = 'Début ' + fmt(start) + ' · Fin ' + fmt(end) + ' · Durée ' + fmt(end - start);
+    if ($('clipSummary').textContent !== summary) $('clipSummary').textContent = summary;
+    for (const [id, time, min, max] of [['clipStart',start,0,end], ['clipEnd',end,start,duration]]) {
+      const edge = $(id);
+      edge.style.left = 'clamp(0px, calc(' + (100*time/duration) + '% - ' + (id === 'clipStart' ? 14 : 0) + 'px), calc(100% - 14px))';
+      edge.setAttribute('aria-valuemin', min);
+      edge.setAttribute('aria-valuemax', max);
+      edge.setAttribute('aria-valuenow', time);
+      edge.setAttribute('aria-valuetext', fmt(time));
+    }
+    $('wholeClip').disabled = start === 0 && end === duration;
+  }
+  function setEdge(key, time) {
+    const next = {...range(), [key]: time};
+    if (next.start < 0 || next.end > duration || next.start >= next.end) return;
+    clip = next.start === 0 && next.end === duration ? null : next;
+    seek(time);
+  }
+  for (const [key, suffix] of [['start','Start'], ['end','End']]) {
+    $('mark' + suffix).onclick = () => { pause(); setEdge(key, t); };
+    const edge = $('clip' + suffix);
+    edge.onkeydown = e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      pause();
+      setEdge(key, clamp(range()[key] + (e.key === 'ArrowLeft' ? -step : step), 0, duration));
+    };
+    edge.onpointerdown = e => {
+      if (e.button !== 0 || clipDrag) return;
+      pause();
+      clipDrag = {id:e.pointerId, x:e.clientX, time:range()[key], original:clip, cursor:t};
+      edge.setPointerCapture(e.pointerId);
+    };
+    edge.onpointermove = e => {
+      if (!clipDrag || clipDrag.id !== e.pointerId || !edge.hasPointerCapture(e.pointerId)) return;
+      const width = $('clipTrack').getBoundingClientRect().width;
+      let time = clamp(clipDrag.time + (e.clientX - clipDrag.x) * duration / width, 0, duration);
+      if (magnet && !e.altKey) {
+        const targets = [0, duration, ...parts.flatMap(part => [part.start, part.end])];
+        const closest = targets.reduce((a,b) => Math.abs(a-time) <= Math.abs(b-time) ? a : b);
+        if (Math.abs(closest-time) <= Math.min(.3, 8*duration/width)) time = closest;
+      }
+      setEdge(key, time);
+    };
+    edge.onpointerup = edge.onpointercancel = edge.onlostpointercapture = e => {
+      if (!clipDrag || clipDrag.id !== e.pointerId) return;
+      const last = clipDrag;
+      clipDrag = null;
+      if (e.type === 'pointercancel') { clip = last.original; seek(last.cursor); }
+      else refresh();
+      autoSave();
+    };
+  }
+  $('wholeClip').onclick = () => { pause(); clip = null; refresh(); };
   const view = $('timelineView');
   let zoom = 1;
   function zoomLimit() {
@@ -833,14 +923,14 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
   const draftKey = 'anonymiseur.brouillon.' + JSON.stringify([assetId, playableId]);
   let ready = false, lastDraft = '', handle = null, draftWriteBlocked = false;
   function snapshot() {
-    return { format: 'iclab-atelier', version: 2, assetId, playableId, zoom, leftTime: visibleTimes()[0], duration, cursor: t, parts, selectedId: selected?.id ?? null,
+    return { format: 'iclab-atelier', version: 2, assetId, playableId, zoom, leftTime: visibleTimes()[0], duration, ...(clip ? {clip} : {}), cursor: t, parts, selectedId: selected?.id ?? null,
       serial, step, magnet, preview, looping, undo: historyBack, redo: historyForward };
   }
   function validateProject(p) {
     return validateWorkshopProject(p, assetId, playableId, duration);
   }
   function autoSave() {
-    if (!ready || draftWriteBlocked || gesture || drag || $('workspace').hidden)
+    if (!ready || draftWriteBlocked || gesture || drag || clipDrag || $('workspace').hidden)
       return;
     try {
       const data = JSON.stringify(snapshot());
@@ -860,10 +950,11 @@ function mountWorkshopTimeline({ video, assetId, playableId, name, size, media }
     }
   }
   function applyProject(p) {
-    validateProject(p);
+    p = validateProject(p);
     pause();
     t = clamp(p.cursor, 0, duration);
     v.currentTime = t;
+    clip = savedClip = p.clip || null;
     parts = p.parts;
     serial = p.serial;
     selected = parts.find(part => part.id === p.selectedId) || null;

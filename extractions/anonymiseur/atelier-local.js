@@ -1,5 +1,6 @@
 "use strict";
 
+const {workshopRange} = require("./ui/workshop-project");
 const fs = require("node:fs/promises");
 const {createReadStream, constants} = require("node:fs");
 const {createHash, randomUUID} = require("node:crypto");
@@ -72,12 +73,13 @@ function createWorkshop({dataDir, chooseVideo, chooseDestination, programs, temp
       const output = path.join(workspace,"rendu.mp4");
       let buffer = "";
       view.status = "rendering";
+      const {start, end} = workshopRange(version.project);
       function progress(chunk) {
         const lines = (buffer + chunk).split(/\r?\n/);
         buffer = lines.pop();
         for (const line of lines) {
           const match = /^out_time_us=(\d+)$/.exec(line);
-          if (match) view.progress = Math.min(99, Math.floor(Number(match[1]) / (version.project.duration * 10000)));
+          if (match) view.progress = Math.min(99, Math.floor(Number(match[1]) / ((end - start) * 10000)));
         }
       }
       await renderWorkshopMp4({...programs, input:source.file, output, project:version.project,

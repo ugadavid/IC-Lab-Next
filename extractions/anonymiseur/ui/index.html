@@ -89,6 +89,15 @@
               <small id="snapInfo">
               </small>
             </div>
+            <div class="clip-controls">
+              <div class="row">
+                <button id="markStart" data-tip="Utiliser la position du curseur comme début">Début au curseur</button>
+                <button id="markEnd" data-tip="Utiliser la position du curseur comme fin">Fin au curseur</button>
+                <button id="playClip" data-tip="Lire le passage avec ses effets image et son">Lire l’extrait</button>
+                <button id="wholeClip" data-tip="Étendre la plage aux deux extrémités de la source">Vidéo entière</button>
+              </div>
+              <output id="clipSummary"></output>
+            </div>
             <div class="zoomrow">
               <small id="windowTimes">
               </small>
@@ -103,6 +112,12 @@
               <div id="timelineBody" class="timeline">
                 <b>Temps</b>
                 <input id="seek" type="range" min="0" max="1" step=".01" value="0" aria-label="Position de lecture">
+                <b>Extrait</b>
+                <div class="track clip-track" id="clipTrack">
+                  <div id="clipBand"></div>
+                  <button class="clip-edge" id="clipStart" role="slider" aria-label="Début de l’extrait" data-tip="Début · glisser ou utiliser les flèches"></button>
+                  <button class="clip-edge" id="clipEnd" role="slider" aria-label="Fin de l’extrait" data-tip="Fin · glisser ou utiliser les flèches"></button>
+                </div>
                 <b>Image</b>
                 <div class="track" id="imageTrack">
                 </div>

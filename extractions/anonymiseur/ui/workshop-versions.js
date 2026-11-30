@@ -13,7 +13,7 @@ function mountWorkshopVersions({assetId, playableId, snapshot, pause, restore, m
   let listGeneration = 0;
   let reference = null;
   const initial = snapshot();
-  if (!initial.parts.length && !initial.undo.length && !initial.redo.length) reference = JSON.stringify(initial);
+  if (!initial.clip && !initial.parts.length && !initial.undo.length && !initial.redo.length) reference = JSON.stringify(initial);
   try {
     const record = JSON.parse(sessionStorage.getItem(pendingKey));
     if (record && record.project.assetId === assetId && record.project.playableId === playableId) pending = record;
@@ -150,7 +150,7 @@ function mountWorkshopVersions({assetId, playableId, snapshot, pause, restore, m
       versions = [version, ...versions.filter(entry => entry.id !== version.id)];
       render();
       const next = target;
-      const sameMontage = JSON.stringify(record.project.parts) === JSON.stringify(snapshot().parts);
+      const sameMontage = workshopRenderKey(record.project) === workshopRenderKey(snapshot());
       exporter.opened(version,record.project,exportAfterSave && sameMontage);
       if (exportAfterSave && !sameMontage) {
         openForm(null,true);

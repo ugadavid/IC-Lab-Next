@@ -18,7 +18,7 @@ function mountWorkshopExport({assetId, playableId, request, snapshot, pause, med
   function select(version, project) {
     clear(); generation++; busy = queuedStart = false;
     selected = {id:version.id, name:version.name};
-    parts = JSON.stringify(project.parts);
+    parts = workshopRenderKey(project);
     try { sessionStorage.setItem(key,selected.id); } catch {}
   }
   function announce(text, percent = null, terminal = false) {
@@ -95,7 +95,7 @@ function mountWorkshopExport({assetId, playableId, request, snapshot, pause, med
   restoring = restoreSelection().catch(()=>{});
   $('exportMp4').onclick = async () => {
     pause(); await restoring;
-    if (!selected || parts !== JSON.stringify(snapshot().parts)) askSave();
+    if (!selected || parts !== workshopRenderKey(snapshot())) askSave();
     else await query(true);
   };
   return {opened};

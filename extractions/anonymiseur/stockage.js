@@ -10,7 +10,8 @@ const failure = (status, message) => Object.assign(Error(message), {status});
 
 function versionsOnDisk(dataDir, sourceId) {
   if (!/^[a-f0-9]{64}$/.test(sourceId)) throw failure(400,"Identifiant vidéo invalide.");
-  const directory = path.join(dataDir, sourceId, "versions");
+  // Le reçu ajoute deux sous-dossiers et un UUID au chemin du profil Windows.
+  const directory = path.toNamespacedPath(path.resolve(dataDir, sourceId, "versions"));
   function folder(id) {
     if (!versionId.test(id)) throw failure(400,"Identifiant de version invalide.");
     return path.join(directory, id);

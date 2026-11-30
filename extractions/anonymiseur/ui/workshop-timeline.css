@@ -790,3 +790,37 @@ header a {
 #taskMeter { flex: 0 0 5ch; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 #exportPanel a, #exportPanel button { display: inline-block; margin: .5rem .5rem 0 0; }
 #exportMessage { overflow-wrap: anywhere; }
+
+.clip-controls {
+  display: grid;
+  gap: .35rem;
+  margin-top: .6rem;
+}
+#clipSummary { font-variant-numeric: tabular-nums; font-size: .85rem; }
+.clip-track { isolation: isolate; }
+#clipBand {
+  position: absolute;
+  inset-block: 9px;
+  background: #93b4cc;
+  border-block: 1px solid #426981;
+}
+.clip-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  padding: 0;
+  width: 14px;
+  border: 0;
+  background: transparent;
+  touch-action: none;
+  cursor: ew-resize;
+}
+.clip-edge::after {
+  content: "";
+  position: absolute;
+  inset: 2px 3px;
+  border: solid #214d68;
+  border-width: 3px 0 3px 3px;
+}
+#clipEnd::after { border-width: 3px 3px 3px 0; }
+.clip-edge:focus-visible { outline: 2px solid #173b34; outline-offset: -2px; z-index: 1; }
