@@ -1,0 +1,11 @@
+# Mission 249 — Garder et anonymiser un extrait dans l’application Windows
+
+Base : application autonome 0.1.3 validée sur Zenith Ice. Christian ouvre une vidéo de 20 minutes et veut garder deux minutes. Livrer ce parcours dans l’application Windows. Le site reste hors périmètre.
+
+Dans l’atelier, permettre de marquer au curseur le début et la fin d’un extrait continu avec deux commandes identifiables, ajuster les bornes sur la timeline, afficher début, fin et durée, prévisualiser l’extrait et revenir à la vidéo entière. Réutiliser les gestes de précision et les infobulles de l’atelier. La source reste intacte. Le projet conserve les temps source des masques et passages sonores, y compris ceux hors extrait si l’utilisateur élargit ensuite la sélection. Refuser une plage vide, inversée ou hors média.
+
+Conserver la plage dans le brouillon, les variantes et le JSON. Les projets et versions antérieurs ouvrent et exportent la vidéo entière. Chaque variante peut choisir sa plage. Exporter en une action un MP4 qui démarre à zéro, contient uniquement la plage choisie et applique les effets à l’intersection de cette plage avec leurs intervalles. Vérifier les bornes décodées de l’image et du son, la synchro et les contrôles de durée du moteur. Utiliser le même parcours pour un extrait sans effet.
+
+Recette : sélectionner une plage qui commence en milieu de vidéo hors image clé, poser un flou déjà actif au début et une coupure qui chevauche la fin. Lire le MP4 dans un lecteur indépendant ; vérifier première et dernière images, durée à la précision du média, absence d’audio hors plage et rendu des effets. Tester la réouverture d’une variante, un ancien montage sans plage et le retour à la vidéo entière. Fournir une recette courte sur ZI.
+
+Livrer un nouveau setup de test pour David dans le dossier dist de livraison autorisé, avec mémo et SHA-256. Commit et push du code et de reports/249_export_extrait_anonymise_report.md sur origin/atelier-anonymisation. Vérifier les livrables sur GitHub puis communiquer lien du rapport, SHA distant et emplacement du setup. En cas d’échec du push, signaler le blocage et le SHA local.
