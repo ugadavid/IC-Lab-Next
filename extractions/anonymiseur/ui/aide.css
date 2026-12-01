@@ -25,6 +25,10 @@
 #helpContent img { display: block; max-width: 100%; height: auto; border: 1px solid #cad6ce; border-radius: 6px; }
 #helpContent figcaption { margin-top: 4px; font-size: 13px; color: #4e625c; }
 #helpContent dt, #helpContent kbd { font-weight: 600; }
+#help-sources article { border-top: 1px solid #ced9d1; padding: 10px 0 14px; }
+#help-sources article h4, #help-sources article p { margin: 4px 0; overflow-wrap: anywhere; }
+#help-sources article div { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+#help-sources a { color: #15574e; overflow-wrap: anywhere; }
 .fichiers-json { position: relative; }
 .fichiers-json summary { cursor: pointer; padding: 7px 12px; border: 1px solid #bdcdc3; border-radius: 6px; background: white; }
 .fichiers-json div { position: absolute; z-index: 4; padding: 5px; background: white; box-shadow: 0 4px 14px #19333030; }

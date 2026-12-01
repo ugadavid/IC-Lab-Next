@@ -32,11 +32,13 @@ test('la coche, les commandes actives et la préférence suivent chaque choix du
   }};
   const preferences = {code:'es',save(code){this.code=code;}};
   installMenus(win,{Menu,ipcMain},'https://atelier.invalid',preferences);
-  ipcMain.emit('fuoricampo:menu-state',{sender:win.webContents,senderFrame:frame},{undo:true});
+  ipcMain.emit('fuoricampo:menu-state',{sender:win.webContents,senderFrame:frame},{undo:true,sources:true});
   for (const [code,name] of Object.entries(names)) {
     menu.groups[2].submenu[0].submenu.find(item=>item.label===name).click();
     assert.equal(sent,code);
     assert.deepEqual(menu.groups[2].submenu[0].submenu.filter(i=>i.checked).map(i=>i.label),[name]);
+    assert.equal(menu.getMenuItemById('sources').enabled,true);
+    assert.equal(menu.getMenuItemById('sources').label,translate(code,'sources'));
     assert.equal(menu.getMenuItemById('undo').enabled,true);
     assert.equal(menu.getMenuItemById('undo').label,translate(code,'undo'));
   }

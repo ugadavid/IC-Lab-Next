@@ -1,0 +1,5 @@
+Fuoricampo · IC-Lab
+
+Les pictogrammes et le moteur proviennent de l’atelier vidéo du Proto05. Les quatre dessins de Fuoricampo, Parlavia, de l’Université Grenoble Alpes et du LIDILEM ont été fournis au projet. Les logos UGA et LIDILEM sont conservés dans leurs formats WebP et SVG. Les documents du projet ne précisent pas de licence générale de réutilisation des dessins.
+
+https://github.com/ugadavid/IC-Lab-Next/tree/2098bc4a92feb6839ac0f256258b79ef40286d1a/prototypes/05-augmented-ic-video-01

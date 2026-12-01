@@ -4,6 +4,22 @@ const fuoricampoI18n = (() => {
   const names = {fr:'Français', es:'Español', it:'Italiano', pt:'Português', ro:'Română'};
   const codes = Object.keys(names);
   const messages = {
+    role_buildDependency: ["Dépendance de la compilation Windows de FFmpeg","Dependencia de la compilación Windows de FFmpeg","Dipendenza della build Windows di FFmpeg","Dependência da compilação Windows do FFmpeg","Dependență a compilării FFmpeg pentru Windows"],
+    componentNotices: ["Licences par composant dans la notice","Licencias por componente en el aviso","Licenze dei componenti nella nota","Licenças por componente no aviso","Licențele componentelor în documentul atașat"],
+    sources: ["Sources et licences","Fuentes y licencias","Sorgenti e licenze","Fontes e licenças","Surse și licențe"],
+    sourcesArchive: ["Cherchez {archive} à côté du fichier d’installation pour retrouver les sources des outils vidéo. Les notices ci-dessous s’ouvrent hors ligne.","Busque {archive} junto al instalador para consultar las fuentes de las herramientas de vídeo. Los avisos de abajo se abren sin conexión.","Accanto al programma di installazione, cerca {archive} per consultare i sorgenti degli strumenti video. Gli avvisi qui sotto si aprono anche offline.","Procure {archive} junto ao instalador para consultar o código-fonte das ferramentas de vídeo. Os avisos abaixo abrem sem ligação à Internet.","Lângă programul de instalare, caută {archive} pentru codul sursă al instrumentelor video. Notificările de mai jos se deschid și fără internet."],
+    upstream: ["Site du projet","Sitio del proyecto","Sito del progetto","Site do projeto","Site-ul proiectului"],
+    localNotice: ["Notice locale · {file}","Aviso local · {file}","Avviso locale · {file}","Aviso local · {file}","Notificare locală · {file}"],
+    role_video: ["Analyse et export des vidéos","Análisis y exportación de vídeos","Analisi ed esportazione dei video","Análise e exportação de vídeos","Analiză și export video"],
+    role_electron: ["Fenêtre et menus de l’application Windows","Ventana y menús de la aplicación Windows","Finestra e menu dell’applicazione Windows","Janela e menus da aplicação Windows","Fereastra și meniurile aplicației Windows"],
+    role_browser: ["Affichage de l’atelier et lecture des médias","Interfaz del taller y reproducción multimedia","Interfaccia del laboratorio e riproduzione multimediale","Interface da oficina e reprodução multimédia","Interfața atelierului și redarea fișierelor media"],
+    role_codec: ["Bibliothèque du moteur vidéo","Biblioteca del motor de vídeo","Libreria del motore video","Biblioteca do motor de vídeo","Bibliotecă a motorului video"],
+    role_library: ["Bibliothèque embarquée","Biblioteca incluida","Libreria inclusa","Biblioteca incluída","Bibliotecă inclusă"],
+    role_runtime: ["Exécution du code de l’application","Ejecución del código de la aplicación","Esecuzione del codice dell’applicazione","Execução do código da aplicação","Rularea codului aplicației"],
+    role_graphics: ["Identité visuelle","Identidad visual","Identità visiva","Identidade visual","Identitate vizuală"],
+    role_icons: ["Pictogrammes et interface","Pictogramas e interfaz","Icone e interfaccia","Pictogramas e interface","Pictograme și interfață"],
+    role_application: ["Montage et anonymisation des extraits","Edición y anonimización de fragmentos","Montaggio e anonimizzazione degli estratti","Edição e anonimização de excertos","Montarea și anonimizarea fragmentelor"],
+    role_installer: ["Installation et mise à jour sous Windows","Instalación y actualización en Windows","Installazione e aggiornamento su Windows","Instalação e atualização no Windows","Instalare și actualizare pe Windows"],
     overlapsOne: ["{count} masque superposé","{count} máscara superpuesta","{count} maschera sovrapposta","{count} máscara sobreposta","{count} mască suprapusă"],
     overlapsMany: ["{count} masques superposés","{count} máscaras superpuestas","{count} maschere sovrapposte","{count} máscaras sobrepostas","{count} de măști suprapuse"],
     partners: ["Partenaires","Entidades colaboradoras","Partner","Parceiros","Parteneri"],

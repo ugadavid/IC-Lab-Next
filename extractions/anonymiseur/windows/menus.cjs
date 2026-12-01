@@ -44,7 +44,7 @@ function installMenus(win, {Menu, ipcMain}, origin, preferences = {code:'fr', sa
     }))}]},
     {label: tr('helpMenu'), submenu: [
       command('guide', tr('guide'), 'F1'), command('shortcuts', tr('shortcuts')), separator,
-      command('about', tr('about'))
+      command('sources', tr('sources')), command('about', tr('about'))
     ]}
   ]);
     win.setMenu(menu);

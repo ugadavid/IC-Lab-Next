@@ -1,6 +1,7 @@
-﻿param(
+param(
     [Parameter(Mandatory)][string]$ElectronZip,
     [Parameter(Mandatory)][string]$FFmpegDir,
+    [Parameter(Mandatory)][string]$LibraryNotices,
     [string]$Iscc = "$env:LOCALAPPDATA\Programs\InnoSetup7\ISCC.exe",
     [string]$OutputRoot = (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Livraisons')
 )
@@ -12,17 +13,20 @@ if (Test-Path $destination) { throw "Le dossier existe déjà : $destination" }
 function CheckHash($file,$expected) {
     if ((Get-FileHash -Algorithm SHA256 -LiteralPath $file).Hash -ne $expected) { throw "Empreinte inattendue : $file" }
 }
-CheckHash $ElectronZip '2BA6223AFA9121F42831FEFE92C434334907540165294FC56697449D12E7CFE9'
-CheckHash "$FFmpegDir/bin/ffmpeg.exe" '175798EB093346C635B453E7E8A99D2862D3335F26F3C1C432B446B5D84F77B5'
-CheckHash "$FFmpegDir/bin/ffprobe.exe" '1C0D20E59226049212561C65FA222E0F4F70293AA8691181D33E9A5D91E648E3'
-CheckHash "$FFmpegDir/README.txt" 'E251DA4DA1655AE7E61821E38BF8F738B85BD64497DB04C41A76897B991E4EF9'
-CheckHash "$FFmpegDir/LICENSE" '8CEB4B9EE5ADEDDE47B31E975C1D90C73AD27B6B165A1DCD80C7C545EB65B903'
+$inventory = Get-Content -Raw -Encoding UTF8 "$PSScriptRoot/inventaire.json" | ConvertFrom-Json
+CheckHash $ElectronZip $inventory.electronZipSha256
+foreach ($name in 'ffmpeg.exe','ffprobe.exe') {
+    CheckHash "$FFmpegDir/bin/$name" $inventory.ffmpegFiles.$name
+}
+CheckHash "$FFmpegDir/LICENSE.txt" $inventory.ffmpegFiles.'LICENSE.txt'
+CheckHash $LibraryNotices $inventory.libraryNoticesSha256
 $work = Join-Path ([IO.Path]::GetTempPath()) ('atelier-build-' + [Guid]::NewGuid())
 $stage = Join-Path $work 'application'
 $dist = Join-Path $work 'distribution'
 [void][IO.Directory]::CreateDirectory($dist)
 try {
     Expand-Archive -LiteralPath $ElectronZip -DestinationPath $stage
+    if ((Get-Content -Raw "$stage/version").Trim() -ne $inventory.electronVersion) { throw 'Version Electron inattendue' }
     Rename-Item -LiteralPath "$stage/electron.exe" -NewName 'Atelier.exe'
     $icon = Join-Path $PSScriptRoot 'habillage/fuoricampo.ico'
     & python "$PSScriptRoot/icone-pe.py" integrer "$stage/Atelier.exe" $icon
@@ -32,7 +36,7 @@ try {
     Copy-Item -LiteralPath "$PSScriptRoot/package.json" -Destination $app
     $hostDir = New-Item -ItemType Directory -Path "$app/windows"
     Copy-Item -LiteralPath $icon -Destination $hostDir
-    foreach ($item in 'main.cjs','transport.cjs','preload.cjs','menus.cjs') { Copy-Item -LiteralPath "$PSScriptRoot/$item" -Destination $hostDir }
+    foreach ($item in 'main.cjs','transport.cjs','preload.cjs','menus.cjs','sources.cjs') { Copy-Item -LiteralPath "$PSScriptRoot/$item" -Destination $hostDir }
     foreach ($item in 'atelier-local.js','exports-groupes.js','http-local.js','stockage.js','NOTICES.md','ui','moteur') {
         Copy-Item -Recurse -LiteralPath "$source/$item" -Destination $app
     }
@@ -40,18 +44,29 @@ try {
     foreach ($name in 'fuoricampo.png','parlavia.png','uga.webp','lidilem.svg') {
         Copy-Item -LiteralPath "$source/assets/logos/$name" -Destination $logos
     }
+    Copy-Item -LiteralPath "$PSScriptRoot/inventaire.json" -Destination "$app/ui/inventaire.json"
+    Copy-Item -Recurse -LiteralPath "$PSScriptRoot/notices" -Destination "$stage/resources/notices"
+    Copy-Item -LiteralPath (Join-Path (Split-Path $Iscc) 'license.txt') -Destination "$stage/resources/notices/Inno-LICENSE.txt"
+    Copy-Item -LiteralPath $LibraryNotices -Destination "$tools/NOTICES.html"
     Copy-Item -LiteralPath "$PSScriptRoot/DEPENDANCES.md" -Destination "$stage/DEPENDANCES.md"
-    Copy-Item -LiteralPath "$FFmpegDir/LICENSE" -Destination "$tools/COPYING.txt"
-    Copy-Item -LiteralPath "$FFmpegDir/README.txt" -Destination "$tools/README-Gyan.txt"
+    Copy-Item -LiteralPath "$FFmpegDir/LICENSE.txt" -Destination "$tools/COPYING.txt"
     foreach ($name in 'ffmpeg','ffprobe') {
         $exe = "$tools/$name.exe"
         Copy-Item -LiteralPath "$FFmpegDir/bin/$name.exe" -Destination $exe
+        CheckHash $exe $inventory.ffmpegFiles."$name.exe"
+        $versionLines = & $exe -version
+        if ($LASTEXITCODE -ne 0 -or $versionLines[0].Split(' ')[2] -ne $inventory.ffmpegVersion) { throw "Version inattendue : $name" }
         $config = & $exe -hide_banner -buildconf 2>&1 | Out-String
         if ($LASTEXITCODE -ne 0 -or $config -match '--enable-nonfree' -or $config -notmatch '--enable-libx264') { throw "Configuration inattendue : $name" }
         [IO.File]::WriteAllText("$tools/$name-buildconf.txt",$config)
         $license = & $exe -L | Out-String
         if ($LASTEXITCODE -ne 0 -or $license -notmatch 'General Public License') { throw "Licence inattendue : $name" }
         [IO.File]::WriteAllText("$tools/$name-licence.txt",$license)
+    }
+    foreach ($entry in $inventory.components) {
+        foreach ($notice in $entry.notices) {
+            if (-not (Test-Path -LiteralPath (Join-Path $stage $notice) -PathType Leaf)) { throw "Notice absente : $notice" }
+        }
     }
     & $Iscc /Qp "/DAtelierVersion=$version" "/DStage=$stage" "/DOutput=$dist" "$PSScriptRoot/atelier.iss"
     if ($LASTEXITCODE -ne 0) { throw "Échec de compilation Inno Setup ($LASTEXITCODE)" }

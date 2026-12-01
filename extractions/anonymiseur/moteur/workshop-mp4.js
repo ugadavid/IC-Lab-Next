@@ -131,7 +131,11 @@ function buildRecipe(project, input, range) {
       const x = Math.floor(p.x * width), y = Math.floor(p.y * height);
       const w = Math.min(width, Math.ceil((p.x + p.w) * width)) - x;
       const h = Math.min(height, Math.ceil((p.y + p.h) * height)) - y;
-      return `drawbox=x=${x}:y=${y}:w=${w}:h=${h}:color=white:t=fill:enable='${windowExpr(p)}'`;
+      // fsync et la carte des images emploient la microseconde. Le temps t en
+      // double peut autrement placer une image exactement sur la borne du mauvais côté.
+      const clock = "round(t*1000000)";
+      const active = `gte(${clock},${Math.round(p.start * 1e6)})*lt(${clock},${Math.round(p.end * 1e6)})`;
+      return `drawbox=x=${x}:y=${y}:w=${w}:h=${h}:color=white:t=fill:enable='${active}'`;
     });
     // Un masque binaire commun aux trois plans conserve le flou une seule fois dans les intersections.
     graph.push("[stencil]extractplanes=y,lut=y=0," + shapes.join(",") +
@@ -191,7 +195,7 @@ async function renderWorkshopMp4({ffmpeg, ffprobe, input, output, project, signa
   const maps = ["-map","[outv]"];
   if (recipe.audioMap) maps.push("-map",recipe.audioMap);
   await execute(ffmpeg, ["-nostdin","-v","error","-xerror","-n","-copyts","-start_at_zero","-i",input,
-    "-filter_complex_script",script,...maps,"-map_metadata","-1","-map_chapters","-1","-sn","-dn",
+    "-/filter_complex",script,...maps,"-map_metadata","-1","-map_chapters","-1","-sn","-dn",
     "-c:v","libx264","-preset","veryfast","-crf","18","-fps_mode:v","passthrough","-enc_time_base:v","1:90000",
     ...(partial ? ["-bf","0","-movie_timescale","90000","-video_track_timescale","90000","-bsf:v",
       "setts=duration='max(1,if(gt(NEXT_PTS,PTS),NEXT_PTS,round(" + sec(length) + "/TB))-PTS)'"] : []),

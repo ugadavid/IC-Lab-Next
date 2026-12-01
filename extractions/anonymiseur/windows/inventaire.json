@@ -1,0 +1,1450 @@
+{
+  "archive": "Fuoricampo-0.1.10-Sources.zip",
+  "electronZipSha256": "2ba6223afa9121f42831fefe92c434334907540165294fc56697449d12e7cfe9",
+  "electronVersion": "45.4.1",
+  "ffmpegVersion": "n9.1-7-gb19b76de55-20261130",
+  "ffmpegFiles": {
+    "LICENSE.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "ffprobe.exe": "fc3d15f6b984f3e7a1a4bc3cfc32cde6181b11307d4204dc750dba58dcee6463",
+    "ffmpeg.exe": "943fb4f3be0e00b59b266dcc29c9936334d8e562215a55019525e5ce42f1ae99"
+  },
+  "components": [
+    {
+      "name": "Fuoricampo",
+      "version": "@app",
+      "role": "application",
+      "provider": "IC-Lab",
+      "license": {
+        "fr": "Licence de diffusion non précisée",
+        "es": "Licencia de distribución sin especificar",
+        "it": "Licenza di distribuzione non specificata",
+        "pt": "Licença de distribuição não especificada",
+        "ro": "Licență de distribuție nespecificată"
+      },
+      "source": "https://github.com/ugadavid/IC-Lab-Next",
+      "notices": [
+        "resources/notices/Provenance.txt"
+      ]
+    },
+    {
+      "name": "FFmpeg · ffprobe",
+      "version": "n9.1-7-gb19b76de55-20261130",
+      "role": "video",
+      "provider": "FFmpeg · BtbN",
+      "license": "GPL-3.0-or-later",
+      "source": "https://github.com/FFmpeg/FFmpeg/tree/b19b76de5528db185d0887a931957afbb16d3194",
+      "notices": [
+        "resources/outils/COPYING.txt",
+        "resources/outils/ffmpeg-buildconf.txt",
+        "resources/outils/ffprobe-buildconf.txt",
+        "resources/outils/NOTICES.html"
+      ]
+    },
+    {
+      "name": "Electron",
+      "version": "@electron",
+      "role": "electron",
+      "provider": "Electron",
+      "license": "MIT",
+      "source": "https://github.com/electron/electron/tree/v45.4.1",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "Chromium",
+      "version": "@chrome",
+      "role": "browser",
+      "provider": "Chromium",
+      "license": {
+        "fr": "Licences par composant dans la notice",
+        "es": "Licencias por componente en el aviso",
+        "it": "Licenze dei componenti nella nota",
+        "pt": "Licenças por componente no aviso",
+        "ro": "Licențele componentelor în documentul atașat"
+      },
+      "source": "https://chromium.googlesource.com/chromium/src/+/156.0.8078.100",
+      "notices": [
+        "LICENSES.chromium.html"
+      ]
+    },
+    {
+      "name": "Node.js",
+      "version": "@node",
+      "role": "runtime",
+      "provider": "Node.js",
+      "license": "MIT + Third Party Notices",
+      "source": "https://github.com/nodejs/node/tree/v24.22.3",
+      "notices": [
+        "resources/notices/Node-LICENSE.txt"
+      ]
+    },
+    {
+      "name": "ffmpeg.dll",
+      "version": "9db86ce5b5b4 · Electron 45.4.1",
+      "role": "browser",
+      "provider": "Chromium · Electron",
+      "license": "LGPL-2.1-or-later + Third Party Notices",
+      "source": "https://chromium.googlesource.com/chromium/third_party/ffmpeg/+/9db86ce5b5b454dfc96c435f9f0723012980c37f",
+      "notices": [
+        "resources/notices/Chromium-FFmpeg-LGPL.txt",
+        "LICENSES.chromium.html"
+      ]
+    },
+    {
+      "name": "ICU · V8 · SwiftShader · Vulkan Loader",
+      "version": "Electron 45.4.1",
+      "role": "browser",
+      "provider": "Chromium · Electron",
+      "license": {
+        "fr": "Licences par composant dans la notice",
+        "es": "Licencias por componente en el aviso",
+        "it": "Licenze dei componenti nella nota",
+        "pt": "Licenças por componente no aviso",
+        "ro": "Licențele componentelor în documentul atașat"
+      },
+      "source": "https://github.com/electron/electron/blob/v45.4.1/DEPS",
+      "notices": [
+        "LICENSES.chromium.html"
+      ]
+    },
+    {
+      "name": "DirectX Shader Compiler",
+      "version": "1.9.2609.0",
+      "role": "library",
+      "provider": "Microsoft",
+      "license": "LLVM Release License + Third Party Notices",
+      "source": "https://github.com/microsoft/DirectXShaderCompiler/tree/v1.9.2609",
+      "notices": [
+        "resources/notices/DXC-LICENSE.txt"
+      ]
+    },
+    {
+      "name": "D3DCompiler_47.dll",
+      "version": "10.0.28000.2270",
+      "role": "library",
+      "provider": "Microsoft",
+      "license": "Microsoft Windows SDK",
+      "source": "https://learn.microsoft.com/windows/win32/directx-sdk--august-2009-",
+      "notices": [
+        "resources/notices/Direct3D.txt"
+      ]
+    },
+    {
+      "name": "Inno Setup",
+      "version": "7.1.1",
+      "role": "installer",
+      "provider": "Jordan Russell · Martijn Laan",
+      "license": "Inno Setup License",
+      "source": "https://github.com/jrsoftware/issrc/tree/is-7_1_1",
+      "notices": [
+        "resources/notices/Inno-LICENSE.txt"
+      ]
+    },
+    {
+      "name": "Fuoricampo",
+      "version": "SHA-256 f5f4937d4207",
+      "role": "graphics",
+      "provider": "IC-Lab",
+      "license": {
+        "fr": "Licence de diffusion non précisée",
+        "es": "Licencia de distribución sin especificar",
+        "it": "Licenza di distribuzione non specificata",
+        "pt": "Licença de distribuição não especificada",
+        "ro": "Licență de distribuție nespecificată"
+      },
+      "source": "https://github.com/ugadavid/IC-Lab-Next",
+      "notices": [
+        "resources/notices/Provenance.txt"
+      ]
+    },
+    {
+      "name": "Parlavia",
+      "version": "SHA-256 d77136ce6911",
+      "role": "graphics",
+      "provider": "Parlavia",
+      "license": {
+        "fr": "Licence de diffusion non précisée",
+        "es": "Licencia de distribución sin especificar",
+        "it": "Licenza di distribuzione non specificata",
+        "pt": "Licença de distribuição não especificada",
+        "ro": "Licență de distribuție nespecificată"
+      },
+      "source": "https://github.com/ugadavid/IC-Lab-Next",
+      "notices": [
+        "resources/notices/Provenance.txt"
+      ]
+    },
+    {
+      "name": "UGA",
+      "version": "SHA-256 560a842adfdd",
+      "role": "graphics",
+      "provider": "Université Grenoble Alpes",
+      "license": {
+        "fr": "Licence de diffusion non précisée",
+        "es": "Licencia de distribución sin especificar",
+        "it": "Licenza di distribuzione non specificata",
+        "pt": "Licença de distribuição não especificada",
+        "ro": "Licență de distribuție nespecificată"
+      },
+      "source": "https://www.univ-grenoble-alpes.fr/",
+      "notices": [
+        "resources/notices/Provenance.txt"
+      ]
+    },
+    {
+      "name": "LIDILEM",
+      "version": "SHA-256 6937cf004d11",
+      "role": "graphics",
+      "provider": "LIDILEM · Université Grenoble Alpes",
+      "license": {
+        "fr": "Licence de diffusion non précisée",
+        "es": "Licencia de distribución sin especificar",
+        "it": "Licenza di distribuzione non specificata",
+        "pt": "Licença de distribuição não especificada",
+        "ro": "Licență de distribuție nespecificată"
+      },
+      "source": "https://lidilem.univ-grenoble-alpes.fr/",
+      "notices": [
+        "resources/notices/Provenance.txt"
+      ]
+    },
+    {
+      "name": "glib",
+      "version": "5cf924587ed152260d85c6ca8733546bcad5ee42",
+      "role": "buildDependency",
+      "provider": "GNOME",
+      "license": "@componentNotices",
+      "source": "https://github.com/GNOME/glib/tree/5cf924587ed152260d85c6ca8733546bcad5ee42",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "glib"
+    },
+    {
+      "name": "mingw-std-threads",
+      "version": "c931bac289dd431f1dd30fc4a5d1a7be36668073",
+      "role": "buildDependency",
+      "provider": "meganz",
+      "license": "@componentNotices",
+      "source": "https://github.com/meganz/mingw-std-threads/tree/c931bac289dd431f1dd30fc4a5d1a7be36668073",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "mingw-std-threads"
+    },
+    {
+      "name": "mingw",
+      "version": "41eb042358a52011b35350392130dcdc94a8ead8",
+      "role": "buildDependency",
+      "provider": "git.code.sf.net",
+      "license": "@componentNotices",
+      "source": "https://git.code.sf.net/p/mingw-w64/mingw-w64",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "mingw"
+    },
+    {
+      "name": "cairo",
+      "version": "07adef44b00a9765e9bdb92c4e6f3772debc83c2",
+      "role": "buildDependency",
+      "provider": "gitlab.freedesktop.org",
+      "license": "@componentNotices",
+      "source": "https://gitlab.freedesktop.org/cairo/cairo",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "cairo"
+    },
+    {
+      "name": "libiconv",
+      "version": "baaba39736e3b498e1597bf0e5e899b1f753fb01",
+      "role": "buildDependency",
+      "provider": "git.savannah.gnu.org",
+      "license": "@componentNotices",
+      "source": "https://git.savannah.gnu.org/git/libiconv",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libiconv"
+    },
+    {
+      "name": "zlib",
+      "version": "99623ef7097352da7993ba614161fd6a311e046e",
+      "role": "buildDependency",
+      "provider": "madler",
+      "license": "@componentNotices",
+      "source": "https://github.com/madler/zlib/tree/99623ef7097352da7993ba614161fd6a311e046e",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "zlib"
+    },
+    {
+      "name": "fftw3",
+      "version": "a7b679c528330cf6258253d6dcf5ec90552e6c93",
+      "role": "buildDependency",
+      "provider": "FFTW",
+      "license": "@componentNotices",
+      "source": "https://github.com/FFTW/fftw3/tree/a7b679c528330cf6258253d6dcf5ec90552e6c93",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "fftw3"
+    },
+    {
+      "name": "freetype",
+      "version": "dbb00e529e69a2be629a9ef98498e4f9b188aab1",
+      "role": "buildDependency",
+      "provider": "gitlab.freedesktop.org",
+      "license": "@componentNotices",
+      "source": "https://gitlab.freedesktop.org/freetype/freetype",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "freetype"
+    },
+    {
+      "name": "fribidi",
+      "version": "15393e4937aa95bcf865d92143735746aeb654fa",
+      "role": "buildDependency",
+      "provider": "fribidi",
+      "license": "@componentNotices",
+      "source": "https://github.com/fribidi/fribidi/tree/15393e4937aa95bcf865d92143735746aeb654fa",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "fribidi"
+    },
+    {
+      "name": "gmp",
+      "version": "f9095918ead819c0a2340232891b5acac24b8085",
+      "role": "buildDependency",
+      "provider": "BtbN",
+      "license": "@componentNotices",
+      "source": "https://github.com/BtbN/gmplib/tree/f9095918ead819c0a2340232891b5acac24b8085",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "gmp"
+    },
+    {
+      "name": "libogg",
+      "version": "06a5e0262cdc28aa4ae6797627a783b5010440f0",
+      "role": "buildDependency",
+      "provider": "xiph",
+      "license": "@componentNotices",
+      "source": "https://github.com/xiph/ogg/tree/06a5e0262cdc28aa4ae6797627a783b5010440f0",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libogg"
+    },
+    {
+      "name": "libpng",
+      "version": "5408ee7a2e56555cc4b0acc4051ae241fee38cf3",
+      "role": "buildDependency",
+      "provider": "glennrp",
+      "license": "@componentNotices",
+      "source": "https://github.com/glennrp/libpng/tree/5408ee7a2e56555cc4b0acc4051ae241fee38cf3",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libpng"
+    },
+    {
+      "name": "libxml2",
+      "version": "21c8223ac091b81d5914c52eb20b1b063e29cb92",
+      "role": "buildDependency",
+      "provider": "GNOME",
+      "license": "@componentNotices",
+      "source": "https://github.com/GNOME/libxml2/tree/21c8223ac091b81d5914c52eb20b1b063e29cb92",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libxml2"
+    },
+    {
+      "name": "openssl",
+      "version": "openssl-3.6.5",
+      "role": "buildDependency",
+      "provider": "openssl",
+      "license": "@componentNotices",
+      "source": "https://github.com/openssl/openssl",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "openssl"
+    },
+    {
+      "name": "xz",
+      "version": "f54febc540607b3bdee0a0e6793355df2a7e9f61",
+      "role": "buildDependency",
+      "provider": "tukaani-project",
+      "license": "@componentNotices",
+      "source": "https://github.com/tukaani-project/xz/tree/f54febc540607b3bdee0a0e6793355df2a7e9f61",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "xz"
+    },
+    {
+      "name": "libdvdcss",
+      "version": "811ce97a1d4d1c9d936f4b2707f533a9ef768251",
+      "role": "buildDependency",
+      "provider": "code.videolan.org",
+      "license": "@componentNotices",
+      "source": "https://code.videolan.org/videolan/libdvdcss",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libdvdcss"
+    },
+    {
+      "name": "pango",
+      "version": "6bd640fdbdfe4d751cc17e0fff25caa6a372d303",
+      "role": "buildDependency",
+      "provider": "GNOME",
+      "license": "@componentNotices",
+      "source": "https://github.com/GNOME/pango/tree/6bd640fdbdfe4d751cc17e0fff25caa6a372d303",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "pango"
+    },
+    {
+      "name": "fontconfig",
+      "version": "bb21be622280981392c0335fc22202fbba46d247",
+      "role": "buildDependency",
+      "provider": "gitlab.freedesktop.org",
+      "license": "@componentNotices",
+      "source": "https://gitlab.freedesktop.org/fontconfig/fontconfig",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "fontconfig"
+    },
+    {
+      "name": "libdvdread",
+      "version": "0f30df53125b564ef45903714403ce0a1e6c5e9e",
+      "role": "buildDependency",
+      "provider": "code.videolan.org",
+      "license": "@componentNotices",
+      "source": "https://code.videolan.org/videolan/libdvdread",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libdvdread"
+    },
+    {
+      "name": "libpsl",
+      "version": "88331dae18f1824ab033f7e77880cf65814fc21a",
+      "role": "buildDependency",
+      "provider": "rockdaboot",
+      "license": "@componentNotices",
+      "source": "https://github.com/rockdaboot/libpsl/tree/88331dae18f1824ab033f7e77880cf65814fc21a",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libpsl"
+    },
+    {
+      "name": "mbedtls",
+      "version": "v4.3.0",
+      "role": "buildDependency",
+      "provider": "ARMmbed",
+      "license": "@componentNotices",
+      "source": "https://github.com/ARMmbed/mbedtls",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "mbedtls"
+    },
+    {
+      "name": "nghttp2",
+      "version": "c785bf23f9d77966085ae1b32717f3e8c8d12090",
+      "role": "buildDependency",
+      "provider": "nghttp2",
+      "license": "@componentNotices",
+      "source": "https://github.com/nghttp2/nghttp2/tree/c785bf23f9d77966085ae1b32717f3e8c8d12090",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "nghttp2"
+    },
+    {
+      "name": "nghttp3",
+      "version": "e06a63ac6a0267149b480cd7fe04c8ea9a366d9e",
+      "role": "buildDependency",
+      "provider": "ngtcp2",
+      "license": "@componentNotices",
+      "source": "https://github.com/ngtcp2/nghttp3/tree/e06a63ac6a0267149b480cd7fe04c8ea9a366d9e",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "nghttp3"
+    },
+    {
+      "name": "ngtcp2",
+      "version": "9595a0dda7990b95cc2ff728d2524d7db0a8b7f3",
+      "role": "buildDependency",
+      "provider": "ngtcp2",
+      "license": "@componentNotices",
+      "source": "https://github.com/ngtcp2/ngtcp2/tree/9595a0dda7990b95cc2ff728d2524d7db0a8b7f3",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "ngtcp2"
+    },
+    {
+      "name": "vulkan-headers",
+      "version": "v1.4.368",
+      "role": "buildDependency",
+      "provider": "KhronosGroup",
+      "license": "@componentNotices",
+      "source": "https://github.com/KhronosGroup/Vulkan-Headers",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "vulkan-headers"
+    },
+    {
+      "name": "brotli",
+      "version": "3dce8720b74194027c7b4cf42dee5bd159786df5",
+      "role": "buildDependency",
+      "provider": "google",
+      "license": "@componentNotices",
+      "source": "https://github.com/google/brotli/tree/3dce8720b74194027c7b4cf42dee5bd159786df5",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "brotli"
+    },
+    {
+      "name": "harfbuzz",
+      "version": "8f1a4e0634a35182e5dd04401edcf57acf5eb12e",
+      "role": "buildDependency",
+      "provider": "harfbuzz",
+      "license": "@componentNotices",
+      "source": "https://github.com/harfbuzz/harfbuzz/tree/8f1a4e0634a35182e5dd04401edcf57acf5eb12e",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "harfbuzz"
+    },
+    {
+      "name": "lcms2",
+      "version": "ed288c301bd85eaabcb9e1ae0f73540c5f129e1e",
+      "role": "buildDependency",
+      "provider": "mm2",
+      "license": "@componentNotices",
+      "source": "https://github.com/mm2/Little-CMS/tree/ed288c301bd85eaabcb9e1ae0f73540c5f129e1e",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "lcms2"
+    },
+    {
+      "name": "libffi",
+      "version": "de7afe7aa9e8ab7ac36429428a7222caae1e7988",
+      "role": "buildDependency",
+      "provider": "libffi",
+      "license": "@componentNotices",
+      "source": "https://github.com/libffi/libffi/tree/de7afe7aa9e8ab7ac36429428a7222caae1e7988",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libffi"
+    },
+    {
+      "name": "libsamplerate",
+      "version": "0844c208f683527c08ea8a80acc13b398aa9c8bf",
+      "role": "buildDependency",
+      "provider": "libsndfile",
+      "license": "@componentNotices",
+      "source": "https://github.com/libsndfile/libsamplerate/tree/0844c208f683527c08ea8a80acc13b398aa9c8bf",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libsamplerate"
+    },
+    {
+      "name": "libudfread",
+      "version": "b0bc6957e7e07d5f35391f210596d9eb71cffdd9",
+      "role": "buildDependency",
+      "provider": "code.videolan.org",
+      "license": "@componentNotices",
+      "source": "https://code.videolan.org/videolan/libudfread",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libudfread"
+    },
+    {
+      "name": "libunibreak",
+      "version": "ff24f284a567a006c183b3507b6c650d6ec68b94",
+      "role": "buildDependency",
+      "provider": "adah1972",
+      "license": "@componentNotices",
+      "source": "https://github.com/adah1972/libunibreak/tree/ff24f284a567a006c183b3507b6c650d6ec68b94",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libunibreak"
+    },
+    {
+      "name": "libvorbis",
+      "version": "1b75110b5a2754ba1931d82dd83cb822b266a21d",
+      "role": "buildDependency",
+      "provider": "xiph",
+      "license": "@componentNotices",
+      "source": "https://github.com/xiph/vorbis/tree/1b75110b5a2754ba1931d82dd83cb822b266a21d",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libvorbis"
+    },
+    {
+      "name": "opencl",
+      "version": "82f60316cc142e7b21dc1d8983b26de18858fbd9",
+      "role": "buildDependency",
+      "provider": "KhronosGroup",
+      "license": "@componentNotices",
+      "source": "https://github.com/KhronosGroup/OpenCL-Headers/tree/82f60316cc142e7b21dc1d8983b26de18858fbd9",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "opencl"
+    },
+    {
+      "name": "pcre2",
+      "version": "49d26bca00694ae940adde6d8bd056d8bfc168fa",
+      "role": "buildDependency",
+      "provider": "PCRE2Project",
+      "license": "@componentNotices",
+      "source": "https://github.com/PCRE2Project/pcre2/tree/49d26bca00694ae940adde6d8bd056d8bfc168fa",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "pcre2"
+    },
+    {
+      "name": "pixman",
+      "version": "b88b92e512a33a222e08352e87ff90a57d33c7b5",
+      "role": "buildDependency",
+      "provider": "gitlab.freedesktop.org",
+      "license": "@componentNotices",
+      "source": "https://gitlab.freedesktop.org/pixman/pixman",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "pixman"
+    },
+    {
+      "name": "vmaf",
+      "version": "cf677baaa039723876fff8c2677164f25102e684",
+      "role": "buildDependency",
+      "provider": "Netflix",
+      "license": "@componentNotices",
+      "source": "https://github.com/Netflix/vmaf/tree/cf677baaa039723876fff8c2677164f25102e684",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "vmaf"
+    },
+    {
+      "name": "vulkan-loader",
+      "version": "65b3936528cd92eb4ea3de485d03f858a3850484",
+      "role": "buildDependency",
+      "provider": "BtbN",
+      "license": "@componentNotices",
+      "source": "https://github.com/BtbN/Vulkan-Shim-Loader/tree/65b3936528cd92eb4ea3de485d03f858a3850484",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "vulkan-loader"
+    },
+    {
+      "name": "xxhash",
+      "version": "2ec67caeb18ec15ae60c0853174331089acddfc0",
+      "role": "buildDependency",
+      "provider": "Cyan4973",
+      "license": "@componentNotices",
+      "source": "https://github.com/Cyan4973/xxHash/tree/2ec67caeb18ec15ae60c0853174331089acddfc0",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "xxhash"
+    },
+    {
+      "name": "zstd",
+      "version": "de6359d7ea2949afa1407ed2fc2423777ebf1e23",
+      "role": "buildDependency",
+      "provider": "facebook",
+      "license": "@componentNotices",
+      "source": "https://github.com/facebook/zstd/tree/de6359d7ea2949afa1407ed2fc2423777ebf1e23",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "zstd"
+    },
+    {
+      "name": "amf",
+      "version": "57ee0cfb0e1a08d9041f77435653794c1b012be0",
+      "role": "buildDependency",
+      "provider": "GPUOpen-LibrariesAndSDKs",
+      "license": "@componentNotices",
+      "source": "https://github.com/GPUOpen-LibrariesAndSDKs/AMF/tree/57ee0cfb0e1a08d9041f77435653794c1b012be0",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "amf"
+    },
+    {
+      "name": "aom",
+      "version": "aac27b8f291ed449fac576bcce0ad0ca189be851",
+      "role": "buildDependency",
+      "provider": "aomedia.googlesource.com",
+      "license": "@componentNotices",
+      "source": "https://aomedia.googlesource.com/aom",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "aom"
+    },
+    {
+      "name": "avisynth",
+      "version": "5da089a5889a69ebacc25139c7718b4ab12f3cfb",
+      "role": "buildDependency",
+      "provider": "AviSynth",
+      "license": "@componentNotices",
+      "source": "https://github.com/AviSynth/AviSynthPlus/tree/5da089a5889a69ebacc25139c7718b4ab12f3cfb",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "avisynth"
+    },
+    {
+      "name": "chromaprint",
+      "version": "3b38c100022bdfb49be7797c4828a476f1621d55",
+      "role": "buildDependency",
+      "provider": "acoustid",
+      "license": "@componentNotices",
+      "source": "https://github.com/acoustid/chromaprint/tree/3b38c100022bdfb49be7797c4828a476f1621d55",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "chromaprint"
+    },
+    {
+      "name": "dav1d",
+      "version": "6c7bee685677fd997a431302be4fea8ea4017606",
+      "role": "buildDependency",
+      "provider": "code.videolan.org",
+      "license": "@componentNotices",
+      "source": "https://code.videolan.org/videolan/dav1d",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "dav1d"
+    },
+    {
+      "name": "davs2",
+      "version": "b41cf117452e2d73d827f02d3e30aa20f1c721ac",
+      "role": "buildDependency",
+      "provider": "pkuvcl",
+      "license": "@componentNotices",
+      "source": "https://github.com/pkuvcl/davs2/tree/b41cf117452e2d73d827f02d3e30aa20f1c721ac",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "davs2"
+    },
+    {
+      "name": "ffnvcodec",
+      "version": "f2053071ea93137255b6dcf42e9b4c9e0965a44e",
+      "role": "buildDependency",
+      "provider": "FFmpeg",
+      "license": "@componentNotices",
+      "source": "https://github.com/FFmpeg/nv-codec-headers/tree/f2053071ea93137255b6dcf42e9b4c9e0965a44e",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "ffnvcodec"
+    },
+    {
+      "name": "freetype",
+      "version": "dbb00e529e69a2be629a9ef98498e4f9b188aab1",
+      "role": "buildDependency",
+      "provider": "gitlab.freedesktop.org",
+      "license": "@componentNotices",
+      "source": "https://gitlab.freedesktop.org/freetype/freetype",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "50-freetype"
+    },
+    {
+      "name": "frei0r",
+      "version": "f09dad3aeb8160244febac49589e47a1513549d4",
+      "role": "buildDependency",
+      "provider": "dyne",
+      "license": "@componentNotices",
+      "source": "https://github.com/dyne/frei0r/tree/f09dad3aeb8160244febac49589e47a1513549d4",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "frei0r"
+    },
+    {
+      "name": "gme",
+      "version": "8238afd9503a59ffcec0e2685584d5ce819ad7c6",
+      "role": "buildDependency",
+      "provider": "libgme",
+      "license": "@componentNotices",
+      "source": "https://github.com/libgme/game-music-emu/tree/8238afd9503a59ffcec0e2685584d5ce819ad7c6",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "gme"
+    },
+    {
+      "name": "kvazaar",
+      "version": "ec7562da7f5971f9fa3f984db358371e74bf3c7d",
+      "role": "buildDependency",
+      "provider": "ultravideo",
+      "license": "@componentNotices",
+      "source": "https://github.com/ultravideo/kvazaar/tree/ec7562da7f5971f9fa3f984db358371e74bf3c7d",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "kvazaar"
+    },
+    {
+      "name": "lcevcdec",
+      "version": "e295d8438ba554bc541fb269baa9cbd567b626a8",
+      "role": "buildDependency",
+      "provider": "v-novaltd",
+      "license": "@componentNotices",
+      "source": "https://github.com/v-novaltd/LCEVCdec/tree/e295d8438ba554bc541fb269baa9cbd567b626a8",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "lcevcdec"
+    },
+    {
+      "name": "libaribb24",
+      "version": "5e9be272f96e00f15a2f3c5f8ba7e124862aec38",
+      "role": "buildDependency",
+      "provider": "nkoriyama",
+      "license": "@componentNotices",
+      "source": "https://github.com/nkoriyama/aribb24/tree/5e9be272f96e00f15a2f3c5f8ba7e124862aec38",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libaribb24"
+    },
+    {
+      "name": "libaribcaption",
+      "version": "d59c9d6403645dd7e8098b02b887a6723b15259b",
+      "role": "buildDependency",
+      "provider": "xqq",
+      "license": "@componentNotices",
+      "source": "https://github.com/xqq/libaribcaption/tree/d59c9d6403645dd7e8098b02b887a6723b15259b",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libaribcaption"
+    },
+    {
+      "name": "libass",
+      "version": "21b5a54fceff49c126c201d4b51c6445287a5072",
+      "role": "buildDependency",
+      "provider": "libass",
+      "license": "@componentNotices",
+      "source": "https://github.com/libass/libass/tree/21b5a54fceff49c126c201d4b51c6445287a5072",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libass"
+    },
+    {
+      "name": "libbluray",
+      "version": "4613535451af402c6d72665e8cd88be1b29c9158",
+      "role": "buildDependency",
+      "provider": "code.videolan.org",
+      "license": "@componentNotices",
+      "source": "https://code.videolan.org/videolan/libbluray",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libbluray"
+    },
+    {
+      "name": "libcurl",
+      "version": "d999cc6c6bb1f73ca60593355e522f97240317ad",
+      "role": "buildDependency",
+      "provider": "curl",
+      "license": "@componentNotices",
+      "source": "https://github.com/curl/curl/tree/d999cc6c6bb1f73ca60593355e522f97240317ad",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libcurl"
+    },
+    {
+      "name": "libdvdnav",
+      "version": "8147ccd35e5aae4afdd21171cf7b6b4d8f179d28",
+      "role": "buildDependency",
+      "provider": "code.videolan.org",
+      "license": "@componentNotices",
+      "source": "https://code.videolan.org/videolan/libdvdnav",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libdvdnav"
+    },
+    {
+      "name": "libjxl",
+      "version": "a14f4e0ff32c07cbd19eae144c850e8bbfee2261",
+      "role": "buildDependency",
+      "provider": "libjxl",
+      "license": "@componentNotices",
+      "source": "https://github.com/libjxl/libjxl/tree/a14f4e0ff32c07cbd19eae144c850e8bbfee2261",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libjxl"
+    },
+    {
+      "name": "libmp3lame",
+      "version": "7153",
+      "role": "buildDependency",
+      "provider": "svn.code.sf.net",
+      "license": "@componentNotices",
+      "source": "https://svn.code.sf.net/p/lame/svn/trunk/lame",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libmp3lame"
+    },
+    {
+      "name": "libopus",
+      "version": "f1afc4222aff7c5456d27581ec618ae64158fbe1",
+      "role": "buildDependency",
+      "provider": "xiph",
+      "license": "@componentNotices",
+      "source": "https://github.com/xiph/opus/tree/f1afc4222aff7c5456d27581ec618ae64158fbe1",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libopus"
+    },
+    {
+      "name": "libplacebo",
+      "version": "e608e5b799b6515af2689fddbbed66ffae7b724c",
+      "role": "buildDependency",
+      "provider": "code.videolan.org",
+      "license": "@componentNotices",
+      "source": "https://code.videolan.org/videolan/libplacebo",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libplacebo"
+    },
+    {
+      "name": "librist",
+      "version": "a911bee8904d88beb1ccd3349ff9a3de1cadc1a6",
+      "role": "buildDependency",
+      "provider": "code.videolan.org",
+      "license": "@componentNotices",
+      "source": "https://code.videolan.org/rist/librist",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "librist"
+    },
+    {
+      "name": "libssh",
+      "version": "5138d46fd3b844d525b05938bf55a6d0d924c8d2",
+      "role": "buildDependency",
+      "provider": "gitlab.com",
+      "license": "@componentNotices",
+      "source": "https://gitlab.com/libssh/libssh-mirror",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libssh"
+    },
+    {
+      "name": "libtheora",
+      "version": "28fd5ec77f0ad0e07a371cef1047828116f6bd8a",
+      "role": "buildDependency",
+      "provider": "xiph",
+      "license": "@componentNotices",
+      "source": "https://github.com/xiph/theora/tree/28fd5ec77f0ad0e07a371cef1047828116f6bd8a",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libtheora"
+    },
+    {
+      "name": "libva",
+      "version": "f052e984e0c8bf10784198cc311b23c567b1367f",
+      "role": "buildDependency",
+      "provider": "intel",
+      "license": "@componentNotices",
+      "source": "https://github.com/intel/libva/tree/f052e984e0c8bf10784198cc311b23c567b1367f",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libva"
+    },
+    {
+      "name": "libvpx",
+      "version": "7e000a41a7727d5b9477dbbe5727431560d6a16c",
+      "role": "buildDependency",
+      "provider": "chromium.googlesource.com",
+      "license": "@componentNotices",
+      "source": "https://chromium.googlesource.com/webm/libvpx",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libvpx"
+    },
+    {
+      "name": "libwebp",
+      "version": "67b8354c37d21f36d6d5cdd027ca0bcf94d3243d",
+      "role": "buildDependency",
+      "provider": "chromium.googlesource.com",
+      "license": "@componentNotices",
+      "source": "https://chromium.googlesource.com/webm/libwebp",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libwebp"
+    },
+    {
+      "name": "libzmq",
+      "version": "46493370217ac135246617fa2f6ac819d8b61bfc",
+      "role": "buildDependency",
+      "provider": "zeromq",
+      "license": "@componentNotices",
+      "source": "https://github.com/zeromq/libzmq/tree/46493370217ac135246617fa2f6ac819d8b61bfc",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "libzmq"
+    },
+    {
+      "name": "onevpl",
+      "version": "412c5cffe3022d5ebb8a955c3b30afe7bd2e3929",
+      "role": "buildDependency",
+      "provider": "intel",
+      "license": "@componentNotices",
+      "source": "https://github.com/intel/libvpl/tree/412c5cffe3022d5ebb8a955c3b30afe7bd2e3929",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "onevpl"
+    },
+    {
+      "name": "openal",
+      "version": "0609c8df5848040a13d67d790ac65ed95fad265f",
+      "role": "buildDependency",
+      "provider": "kcat",
+      "license": "@componentNotices",
+      "source": "https://github.com/kcat/openal-soft/tree/0609c8df5848040a13d67d790ac65ed95fad265f",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "openal"
+    },
+    {
+      "name": "openapv",
+      "version": "3f0291391dbb1fbc27229b2543aad4ce778b0d72",
+      "role": "buildDependency",
+      "provider": "AcademySoftwareFoundation",
+      "license": "@componentNotices",
+      "source": "https://github.com/AcademySoftwareFoundation/openapv/tree/3f0291391dbb1fbc27229b2543aad4ce778b0d72",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "openapv"
+    },
+    {
+      "name": "opencore-amr",
+      "version": "7dba8c32238418ce0b316a852b2224df586ca896",
+      "role": "buildDependency",
+      "provider": "git.code.sf.net",
+      "license": "@componentNotices",
+      "source": "https://git.code.sf.net/p/opencore-amr/code",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "opencore-amr"
+    },
+    {
+      "name": "openh264",
+      "version": "1bca62311e447fd9c39fc93de2c4b96cd5ce971c",
+      "role": "buildDependency",
+      "provider": "cisco",
+      "license": "@componentNotices",
+      "source": "https://github.com/cisco/openh264/tree/1bca62311e447fd9c39fc93de2c4b96cd5ce971c",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "openh264"
+    },
+    {
+      "name": "openjpeg",
+      "version": "8314119b067c0fc77834731168daaebd379fdb12",
+      "role": "buildDependency",
+      "provider": "uclouvain",
+      "license": "@componentNotices",
+      "source": "https://github.com/uclouvain/openjpeg/tree/8314119b067c0fc77834731168daaebd379fdb12",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "openjpeg"
+    },
+    {
+      "name": "openmpt",
+      "version": "ad7ba02b3fd1212e65cca02c41476af4368491ce",
+      "role": "buildDependency",
+      "provider": "OpenMPT",
+      "license": "@componentNotices",
+      "source": "https://github.com/OpenMPT/openmpt/tree/ad7ba02b3fd1212e65cca02c41476af4368491ce",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "openmpt"
+    },
+    {
+      "name": "rav1e",
+      "version": "31435de9d76fddd38f6dcc31d4014574cebb2092",
+      "role": "buildDependency",
+      "provider": "xiph",
+      "license": "@componentNotices",
+      "source": "https://github.com/xiph/rav1e/tree/31435de9d76fddd38f6dcc31d4014574cebb2092",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "rav1e"
+    },
+    {
+      "name": "rubberband",
+      "version": "e4296ac80b1170018a110bc326fd0d45a0eb27d6",
+      "role": "buildDependency",
+      "provider": "breakfastquay",
+      "license": "@componentNotices",
+      "source": "https://github.com/breakfastquay/rubberband/tree/e4296ac80b1170018a110bc326fd0d45a0eb27d6",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "rubberband"
+    },
+    {
+      "name": "sdl",
+      "version": "fe30456e94e89ef2cab50172121bffb7f7f50830",
+      "role": "buildDependency",
+      "provider": "libsdl-org",
+      "license": "@componentNotices",
+      "source": "https://github.com/libsdl-org/SDL/tree/fe30456e94e89ef2cab50172121bffb7f7f50830",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "sdl"
+    },
+    {
+      "name": "shaderc",
+      "version": "05814952134d09f8b54ae925afe578fc341cf6c1",
+      "role": "buildDependency",
+      "provider": "google",
+      "license": "@componentNotices",
+      "source": "https://github.com/google/shaderc/tree/05814952134d09f8b54ae925afe578fc341cf6c1",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "shaderc"
+    },
+    {
+      "name": "snappy",
+      "version": "946606459314e55d029c85f9a8c46f8809467f0f",
+      "role": "buildDependency",
+      "provider": "google",
+      "license": "@componentNotices",
+      "source": "https://github.com/google/snappy/tree/946606459314e55d029c85f9a8c46f8809467f0f",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "snappy"
+    },
+    {
+      "name": "soxr",
+      "version": "945b592b70470e29f917f4de89b4281fbbd540c0",
+      "role": "buildDependency",
+      "provider": "git.code.sf.net",
+      "license": "@componentNotices",
+      "source": "https://git.code.sf.net/p/soxr/code",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "soxr"
+    },
+    {
+      "name": "srt",
+      "version": "23af65f7dafb0f65b80312b859f80aeece557924",
+      "role": "buildDependency",
+      "provider": "Haivision",
+      "license": "@componentNotices",
+      "source": "https://github.com/Haivision/srt/tree/23af65f7dafb0f65b80312b859f80aeece557924",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "srt"
+    },
+    {
+      "name": "svtav1",
+      "version": "5fdf6b2f373bd96256bb6b45f892077b1b4431d9",
+      "role": "buildDependency",
+      "provider": "AOMediaCodec",
+      "license": "@componentNotices",
+      "source": "https://github.com/AOMediaCodec/SVT-AV1/tree/5fdf6b2f373bd96256bb6b45f892077b1b4431d9",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "svtav1"
+    },
+    {
+      "name": "twolame",
+      "version": "6fced852d4d5cfad58cf9dbe3ea619b08e87d398",
+      "role": "buildDependency",
+      "provider": "njh",
+      "license": "@componentNotices",
+      "source": "https://github.com/njh/twolame/tree/6fced852d4d5cfad58cf9dbe3ea619b08e87d398",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "twolame"
+    },
+    {
+      "name": "uavs3d",
+      "version": "0e20d2c291853f196c68922a264bcd8471d75b68",
+      "role": "buildDependency",
+      "provider": "uavs3",
+      "license": "@componentNotices",
+      "source": "https://github.com/uavs3/uavs3d/tree/0e20d2c291853f196c68922a264bcd8471d75b68",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "uavs3d"
+    },
+    {
+      "name": "vapoursynth",
+      "version": "R82",
+      "role": "buildDependency",
+      "provider": "vapoursynth",
+      "license": "@componentNotices",
+      "source": "https://github.com/vapoursynth/vapoursynth",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "vapoursynth"
+    },
+    {
+      "name": "vidstab",
+      "version": "e2445c4081658318223762a696eb1c645c2d7168",
+      "role": "buildDependency",
+      "provider": "georgmartius",
+      "license": "@componentNotices",
+      "source": "https://github.com/georgmartius/vid.stab/tree/e2445c4081658318223762a696eb1c645c2d7168",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "vidstab"
+    },
+    {
+      "name": "vvenc",
+      "version": "7804c92e133983e5d81c88d0ae642201d73ee457",
+      "role": "buildDependency",
+      "provider": "fraunhoferhhi",
+      "license": "@componentNotices",
+      "source": "https://github.com/fraunhoferhhi/vvenc/tree/7804c92e133983e5d81c88d0ae642201d73ee457",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "vvenc"
+    },
+    {
+      "name": "x264",
+      "version": "0480cb05fa188d37ae87e8f4fd8f1aea3711f7ee",
+      "role": "buildDependency",
+      "provider": "code.videolan.org",
+      "license": "@componentNotices",
+      "source": "https://code.videolan.org/videolan/x264",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "x264"
+    },
+    {
+      "name": "x265",
+      "version": "217c4f9b88a06513afb7ea44d55b832d6618f80c",
+      "role": "buildDependency",
+      "provider": "Multicorewareinc",
+      "license": "@componentNotices",
+      "source": "https://github.com/Multicorewareinc/x265/tree/217c4f9b88a06513afb7ea44d55b832d6618f80c",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "x265"
+    },
+    {
+      "name": "xavs2",
+      "version": "eae1e8b9d12468059bdd7dee893508e470fa83d8",
+      "role": "buildDependency",
+      "provider": "pkuvcl",
+      "license": "@componentNotices",
+      "source": "https://github.com/pkuvcl/xavs2/tree/eae1e8b9d12468059bdd7dee893508e470fa83d8",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "xavs2"
+    },
+    {
+      "name": "xvid",
+      "version": "2204",
+      "role": "buildDependency",
+      "provider": "svn.xvid.org",
+      "license": "@componentNotices",
+      "source": "https://svn.xvid.org/trunk/xvidcore",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "xvid"
+    },
+    {
+      "name": "zimg",
+      "version": "67e0603271c080e22c8429856dd4a8a56587e61e",
+      "role": "buildDependency",
+      "provider": "sekrit-twc",
+      "license": "@componentNotices",
+      "source": "https://github.com/sekrit-twc/zimg/tree/67e0603271c080e22c8429856dd4a8a56587e61e",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "zimg"
+    },
+    {
+      "name": "spirv-cross",
+      "version": "57e4efcc84112abcd426dc5ec248b5339bee04f2",
+      "role": "buildDependency",
+      "provider": "KhronosGroup",
+      "license": "@componentNotices",
+      "source": "https://github.com/KhronosGroup/SPIRV-Cross/tree/57e4efcc84112abcd426dc5ec248b5339bee04f2",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "spirv-cross"
+    },
+    {
+      "name": "spirv-headers",
+      "version": "5c6004e758e0c80185ef2cee93ae5c10fa342a5b",
+      "role": "buildDependency",
+      "provider": "KhronosGroup",
+      "license": "@componentNotices",
+      "source": "https://github.com/KhronosGroup/SPIRV-Headers/tree/5c6004e758e0c80185ef2cee93ae5c10fa342a5b",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "spirv-headers"
+    },
+    {
+      "name": "lv2",
+      "version": "3c57dae600a5ad8d05acd53ee3490f7d91cb7be6",
+      "role": "buildDependency",
+      "provider": "lv2",
+      "license": "@componentNotices",
+      "source": "https://github.com/lv2/lv2/tree/3c57dae600a5ad8d05acd53ee3490f7d91cb7be6",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "lv2"
+    },
+    {
+      "name": "serd",
+      "version": "b621b0bc790d1e8102d3138ead16b974ddda8432",
+      "role": "buildDependency",
+      "provider": "drobilla",
+      "license": "@componentNotices",
+      "source": "https://github.com/drobilla/serd/tree/b621b0bc790d1e8102d3138ead16b974ddda8432",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "serd"
+    },
+    {
+      "name": "zix",
+      "version": "17d632393f5addb6fa24dda2927b96515407cca7",
+      "role": "buildDependency",
+      "provider": "drobilla",
+      "license": "@componentNotices",
+      "source": "https://github.com/drobilla/zix/tree/17d632393f5addb6fa24dda2927b96515407cca7",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "zix"
+    },
+    {
+      "name": "sord",
+      "version": "4b5232bb91e7f2f1b84df384494d073fabbcd312",
+      "role": "buildDependency",
+      "provider": "drobilla",
+      "license": "@componentNotices",
+      "source": "https://github.com/drobilla/sord/tree/4b5232bb91e7f2f1b84df384494d073fabbcd312",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "sord"
+    },
+    {
+      "name": "sratom",
+      "version": "9e8ee84eed502e6030ce8bb49694fd28542b08fc",
+      "role": "buildDependency",
+      "provider": "lv2",
+      "license": "@componentNotices",
+      "source": "https://github.com/lv2/sratom/tree/9e8ee84eed502e6030ce8bb49694fd28542b08fc",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "sratom"
+    },
+    {
+      "name": "librsvg",
+      "version": "a6ab2529560de5e17551a9ca3ed9e8a9b9bc9a2e",
+      "role": "buildDependency",
+      "provider": "GNOME",
+      "license": "@componentNotices",
+      "source": "https://github.com/GNOME/librsvg/tree/a6ab2529560de5e17551a9ca3ed9e8a9b9bc9a2e",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "librsvg"
+    },
+    {
+      "name": "lilv",
+      "version": "4b8f30055fa5cb4134a2eb45fc1555bc04289314",
+      "role": "buildDependency",
+      "provider": "lv2",
+      "license": "@componentNotices",
+      "source": "https://github.com/lv2/lilv/tree/4b8f30055fa5cb4134a2eb45fc1555bc04289314",
+      "notices": [
+        "resources/outils/NOTICES.html"
+      ],
+      "noticeAnchor": "lilv"
+    }
+  ],
+  "libraryNoticesSha256": "f46904bff24b29211407b3921673941f62a382f6a29780b47e870250a18cbbed"
+}

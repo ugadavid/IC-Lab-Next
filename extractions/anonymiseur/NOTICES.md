@@ -8,9 +8,13 @@ Cette extraction reprend l’atelier publié dans **IC-Lab-Next, Proto05 0.1.69*
 | `ui/workshop-timeline.js`, `ui/workshop-timeline.css` | Timeline intégrée, masques, aperçu, boucle, historique et styles de `shared/`. Adaptations JS pour la clé de brouillon et le rattachement explicite des anciens projets. Les pictogrammes sont les tracés SVG de la page et du script d’origine. |
 | `ui/workshop-project.js`, `ui/workshop-progress.js` | Validateur JSON v2 et panneau de progression de `shared/`, repris à l’identique. |
 | `ui/workshop-versions.js`, `ui/workshop-export.js` | Commandes intégrées de `shared/`, raccordées aux variantes et aux destinations locales. |
-| `moteur/workshop-mp4.js` | `server/workshop-mp4.js`, repris à l’identique. Le module appelle FFmpeg et FFprobe par leurs exécutables. |
+| `moteur/workshop-mp4.js` | `server/workshop-mp4.js`, adapté aux extraits et aux bornes de masques. Le module appelle FFmpeg et FFprobe par leurs exécutables. |
 | `test/moteur.test.js` | Cas de rendu de `server/test/workshop-mp4.test.js`, avec résolution locale des outils. Le test des traitements MariaDB est remplacé par les essais du raccord local dans `test/atelier-local.test.js`. |
 | `atelier.js`, `atelier-local.js`, `http-local.js`, `stockage.js`, `choisir.ps1`, `ui/local.js` | Raccord de la mission 245. Démarrage, choix des chemins, identité de la vidéo, variantes, fichiers de lecture et publication locale. |
+
+## Édition Windows
+
+La distribution installée dispose de son propre inventaire hors ligne dans **Aide → Sources et licences**. Les outils ci-dessous décrivent les essais historiques de l’extraction en navigateur.
 
 ## Outils utilisés sur CODEX_VM
 

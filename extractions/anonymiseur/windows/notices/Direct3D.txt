@@ -1,0 +1,3 @@
+D3DCompiler_47.dll — Microsoft Corporation
+Windows SDK · Direct3D shader compiler. Microsoft documents redistribution of this DLL alongside desktop applications. Distributed in the official Electron Windows x64 archive.
+https://learn.microsoft.com/windows/win32/directx-sdk--august-2009-

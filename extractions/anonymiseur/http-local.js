@@ -11,7 +11,7 @@ const types = {".html":"text/html; charset=utf-8", ".js":"text/javascript; chars
   ".css":"text/css; charset=utf-8", ".mp4":"video/mp4", ".m4v":"video/mp4", ".mov":"video/quicktime", ".webm":"video/webm"};
 const localizedFigures = ["es","it","pt","ro"].flatMap(code =>
   ["extrait","masque-son","versions"].map(name => "aide/" + code + "/" + name + ".png"));
-const ui = new Set([...localizedFigures,"index.html","langues.js","localisation.js","local.js","menus.js","bandeau.css","aide.css",
+const ui = new Set([...localizedFigures,"index.html","langues.js","localisation.js","local.js","menus.js","sources.js","bandeau.css","aide.css",
   "aide/extrait.png","aide/masque-son.png","aide/versions.png","workshop-project.js","workshop-timeline.js","workshop-timeline.css",
   "workshop-progress.js","workshop-batch.js","workshop-versions.js","workshop-export.js"]);
 const logos = new Set(["logos/fuoricampo.png","logos/parlavia.png","logos/uga.webp","logos/lidilem.svg"]);

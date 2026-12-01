@@ -129,6 +129,10 @@ test("extrait entre images clés : première et dernière images, limites du son
       ", durée vidéo/son "+info.video.duration+"/"+info.audio.duration+" s, PCM "+pcm.length/4+
       " échantillons, pic final "+peak.toFixed(5));
   }
+  const boundary = await render("bornes-decimales", {start:.5,end:2.7}, [{...image,start:.95,end:1.55}]);
+  for (const [time, masked] of [[.4,false],[.45,true],[1,true],[1.05,false]]) {
+    assert.equal(contrast(boundary.output,time,24,28) < 35,masked,`flou à ${time} s dans l’extrait`);
+  }
   const short = await render("moins-une-image",{start:.777,end:.779},parts);
   assert.equal(markers(short.output).length,1);
   assert.ok(contrast(short.output,0,24,28)<35);

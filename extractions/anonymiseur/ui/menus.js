@@ -4,7 +4,7 @@ window.workshopMenu = (() => {
   const $ = id => document.getElementById(id);
   const desktop = window.fuoricampoDesktop;
   const help = $('helpBox');
-  const helpPages = ['guide', 'shortcuts', 'about'];
+  const helpPages = ['guide', 'shortcuts', 'sources', 'about'];
   const fileActions = ['saveVersion', 'listVersions', 'pickopenProject', 'save', 'exportMp4', 'lastExport'];
   const editActions = ['undo', 'redo', 'newMask', 'newSound', 'split', 'deletePart'];
   let lastState, previousFocus;
@@ -14,7 +14,7 @@ window.workshopMenu = (() => {
     const working = !$('workspace').hidden && !modal;
     const editing = working && $('popup').hidden && !$('layoutBox').matches(':popover-open');
     const text = document.activeElement?.closest('input:not([type=range]),textarea,select,[contenteditable=true]');
-    const result = {chooseMedia: !modal && !$('chooseMedia').disabled, guide: true, shortcuts: true, about: true};
+    const result = {chooseMedia: !modal && !$('chooseMedia').disabled, guide: true, shortcuts: true, sources: !!desktop?.inventory, about: true};
     for (const id of fileActions) {
       result[id] = working && !$(id).disabled && (id !== 'lastExport' || $(id).hasAttribute('href'));
     }

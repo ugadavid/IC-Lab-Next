@@ -6,6 +6,7 @@ const path = require("node:path");
 const {createWorkshop} = require("../atelier-local");
 const {desktopHandler,origin} = require("./transport.cjs");
 
+const {noticeFor,noticeResponse} = require("./sources.cjs");
 const {installMenus} = require("./menus.cjs");
 
 const {names, translate} = require("../ui/langues.js");
@@ -98,12 +99,20 @@ async function start() {
     return result;
   };
   const ses = session.defaultSession;
-  ses.protocol.handle("https",desktopHandler(workshop,details => {
+  const inventory = require(app.isPackaged ? "../ui/inventaire.json" : "./inventaire.json");
+  const installDir = path.dirname(process.execPath);
+  const workshopRequest = desktopHandler(workshop,details => {
     try {
       const entry = {date:new Date().toISOString(), version:app.getVersion(), ...details};
       require("node:fs").writeFileSync(path.join(profile,"diagnostic-acces.json"),JSON.stringify(entry,null,2),"utf8");
     } catch (error) { console.warn("Diagnostic d’accès",error.message); }
-  }));
+  });
+  ses.protocol.handle("https", request => {
+    const url = new URL(request.url);
+    if (url.origin === origin && url.pathname.startsWith("/notices/") && request.method === "GET")
+      return noticeResponse(inventory,url.pathname,installDir);
+    return workshopRequest(request);
+  });
   ses.setPermissionRequestHandler((_contents,_permission,answer) => answer(false));
   ses.setPermissionCheckHandler(() => false);
   ses.webRequest.onBeforeRequest((details,answer) => {
@@ -113,6 +122,10 @@ async function start() {
   win = new BrowserWindow({title,icon:path.join(__dirname,"fuoricampo.ico"),width:1280,height:840,minWidth:750,minHeight:540,show:false,
     autoHideMenuBar:false,webPreferences:{preload:path.join(__dirname,"preload.cjs"),
       additionalArguments:["--fuoricampo-version="+app.getVersion()],sandbox:true,contextIsolation:true,nodeIntegration:false,webviewTag:false}});
+  ipcMain.on("fuoricampo:inventory", event => {
+    event.returnValue = event.sender === win.webContents && event.senderFrame === win.webContents.mainFrame &&
+      URL.parse(event.senderFrame.url)?.origin === origin ? inventory : null;
+  });
   ipcMain.on("fuoricampo:initial-language", event => {
     event.returnValue = event.sender === win.webContents && event.senderFrame === win.webContents.mainFrame &&
       URL.parse(event.senderFrame.url)?.origin === origin ? code : "fr";
@@ -122,7 +135,17 @@ async function start() {
   win.webContents.setWindowOpenHandler(({url}) => {
     const link = new URL(url);
     const match = /^\/api\/exports\/([a-f0-9-]{36})$/.exec(link.pathname);
-    if (link.origin === origin && match) {
+    const notice = link.origin === origin && noticeFor(inventory,link.pathname,installDir);
+    if (notice) {
+      const reader = new BrowserWindow({parent:win, title:path.basename(notice), width:900, height:680,
+        autoHideMenuBar:true, webPreferences:{sandbox:true, contextIsolation:true, nodeIntegration:false, javascript:false}});
+      reader.removeMenu();
+      reader.webContents.on("will-navigate", event => event.preventDefault());
+      reader.webContents.setWindowOpenHandler(() => ({action:"deny"}));
+      reader.loadURL(origin + link.pathname + link.hash).catch(error => dialog.showErrorBox(title,error.message));
+    } else if (link.protocol === "https:" && inventory.components.some(item => URL.parse(item.source)?.href === link.href)) {
+      shell.openExternal(link.href).catch(error => dialog.showErrorBox(title,error.message));
+    } else if (link.origin === origin && match) {
       workshop.outputFile(match[1]).then(file => shell.openPath(file)).then(error => {
         if (error) dialog.showErrorBox(title,error);
       }).catch(error => dialog.showErrorBox(title,error.message));
