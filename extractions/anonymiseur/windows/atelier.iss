@@ -4,7 +4,8 @@ AppName=Fuoricampo
 AppVersion={#AtelierVersion}
 AppPublisher=IC-Lab
 DefaultDirName={localappdata}\Programs\AtelierAnonymisation
-DefaultGroupName=Atelier d’anonymisation
+DefaultGroupName=Fuoricampo
+UsePreviousGroup=no
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
@@ -68,6 +69,11 @@ pt.FinishedLabelNoIcons=A sua oficina está pronta.
 ro.FinishedLabelNoIcons=Atelierul este pregătit.
 
 [CustomMessages]
+fr.ShortcutConflict=Un autre raccourci utilise déjà ce nom : %1
+es.ShortcutConflict=Otro acceso directo ya utiliza este nombre: %1
+it.ShortcutConflict=Un altro collegamento usa già questo nome: %1
+pt.ShortcutConflict=Outro atalho já utiliza este nome: %1
+ro.ShortcutConflict=O altă comandă rapidă folosește deja acest nume: %1
 fr.OpenApp=Ouvrir Fuoricampo
 es.OpenApp=Abrir Fuoricampo
 it.OpenApp=Apri Fuoricampo
@@ -78,8 +84,8 @@ ro.OpenApp=Deschide Fuoricampo
 Source: "{#Stage}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\Atelier d’anonymisation"; Filename: "{app}\Atelier.exe"; WorkingDir: "{app}"; IconFilename: "{app}\Atelier.exe"; IconIndex: 0; AppUserModelID: "ICLab.AtelierAnonymisation"; Check: IntegrateWithWindows
-Name: "{app}\Atelier d’anonymisation"; Filename: "{app}\Atelier.exe"; WorkingDir: "{app}"; IconFilename: "{app}\Atelier.exe"; IconIndex: 0; AppUserModelID: "ICLab.AtelierAnonymisation"
+Name: "{autoprograms}\Fuoricampo"; Filename: "{app}\Atelier.exe"; WorkingDir: "{app}"; IconFilename: "{app}\Atelier.exe"; IconIndex: 0; AppUserModelID: "ICLab.AtelierAnonymisation"; Check: IntegrateWithWindows
+Name: "{app}\Fuoricampo"; Filename: "{app}\Atelier.exe"; WorkingDir: "{app}"; IconFilename: "{app}\Atelier.exe"; IconIndex: 0; AppUserModelID: "ICLab.AtelierAnonymisation"
 
 [Run]
 Filename: "{app}\Atelier.exe"; Description: "{cm:OpenApp}"; Flags: postinstall nowait skipifsilent
@@ -98,10 +104,63 @@ begin
   Result := ExpandConstant('{param:IntegrationWindows|oui}') <> 'non';
 end;
 
+function TargetsAtelier(const LinkPath: String): Boolean;
+var
+  Shell, Shortcut: Variant;
+  Target: String;
+begin
+  Result := False;
+  try
+    Shell := CreateOleObject('WScript.Shell');
+    Shortcut := Shell.CreateShortcut(LinkPath);
+    Target := Shortcut.TargetPath;
+    Result := CompareText(Target, ExpandConstant('{app}\Atelier.exe')) = 0;
+  except
+    Log('Cannot identify shortcut: ' + LinkPath);
+  end;
+end;
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  AppLink, StartLink: String;
+begin
+  Result := '';
+  AppLink := ExpandConstant('{app}\Fuoricampo.lnk');
+  StartLink := ExpandConstant('{autoprograms}\Fuoricampo.lnk');
+  if FileExists(AppLink) and not TargetsAtelier(AppLink) then
+    Result := AppLink
+  else if IntegrateWithWindows and FileExists(StartLink) and not TargetsAtelier(StartLink) then
+    Result := StartLink;
+  if Result <> '' then
+    Result := FmtMessage(CustomMessage('ShortcutConflict'), [Result]);
+end;
+
+procedure MigrateShortcut(const Folder: String);
+var
+  Previous, Destination: String;
+begin
+  Previous := AddBackslash(Folder) + 'Atelier d’anonymisation.lnk';
+  if not FileExists(Previous) then Exit;
+  if not TargetsAtelier(Previous) then Exit;
+  Destination := AddBackslash(Folder) + 'Fuoricampo.lnk';
+  if FileExists(Destination) then begin
+    { Deux liens existent déjà. Conserver une copie avant de retirer le doublon. }
+    if not TargetsAtelier(Destination) then Exit;
+    Destination := Previous + '.bak';
+    while FileExists(Destination) do Destination := Destination + '.bak';
+  end;
+  if not RenameFile(Previous, Destination) then
+    RaiseException('Cannot rename shortcut: ' + Previous);
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   Profile: String;
 begin
+  if CurStep = ssInstall then begin
+    MigrateShortcut(ExpandConstant('{app}'));
+    if IntegrateWithWindows then MigrateShortcut(ExpandConstant('{autoprograms}'));
+  end;
   if CurStep = ssPostInstall then begin
     Profile := ExpandConstant('{localappdata}\IC-Lab\Anonymiseur\profil-windows');
     if not IntegrateWithWindows then

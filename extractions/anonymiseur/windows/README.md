@@ -1,6 +1,6 @@
 # Construire l’application Windows
 
-**Fuoricampo 0.1.10** reprend la version autonome 0.1.1. L’installateur x64 s’utilise hors ligne, par utilisateur. Electron embarque le moteur JavaScript et le lecteur. Les deux programmes de rendu sont lancés par leur chemin absolu sous `resources/outils`. La version en navigateur reste disponible avec son lanceur d’origine.
+**Fuoricampo 0.1.11** reprend la version autonome 0.1.1. L’installateur x64 s’utilise hors ligne, par utilisateur. Electron embarque le moteur JavaScript et le lecteur. Les deux programmes de rendu sont lancés par leur chemin absolu sous `resources/outils`. La version en navigateur reste disponible avec son lanceur d’origine.
 
 ## Construction sur CODEX_VM
 
@@ -19,7 +19,7 @@ $archive = Get-ChildItem "$env:LOCALAPPDATA\electron\Cache" -Recurse -File -Filt
 .\extractions\anonymiseur\windows\build.ps1 -ElectronZip $archive.FullName -FFmpegDir 'C:\Tools\FFmpeg' -LibraryNotices 'C:\Sources\NOTICES.html' -OutputRoot (Join-Path $PWD 'dist')
 ```
 
-Cette commande dépose le setup, `SHA256.txt` et `MEMO-ZI.md` dans `dist\Fuoricampo-0.1.10-ZI` du projet. Le script construit dans un dossier temporaire neuf et préserve une livraison existante. Les signatures et horodatages du compilateur peuvent faire varier le SHA du setup entre deux constructions. Les exécutables tiers ont chacun une empreinte verrouillée.
+Cette commande dépose le setup, `SHA256.txt` et `MEMO-ZI.md` dans `dist\Fuoricampo-0.1.11-ZI` du projet. Le script construit dans un dossier temporaire neuf et préserve une livraison existante. Les signatures et horodatages du compilateur peuvent faire varier le SHA du setup entre deux constructions. Les exécutables tiers ont chacun une empreinte verrouillée.
 
 ## Langues
 
@@ -33,6 +33,6 @@ Le profil Electron réside dans `%LOCALAPPDATA%\IC-Lab\Anonymiseur\profil-window
 
 Les pages et les plages d’octets des médias passent par le gestionnaire de l’atelier dans une session Electron locale. L’application utilise une origine fixe pour la reprise et ne lance aucun serveur TCP. Le processus principal présente les dialogues rattachés à la fenêtre et vérifie l’identité du MP4 avant de l’ouvrir dans le lecteur associé. Pendant un rendu, l’utilisateur peut continuer ou arrêter et quitter. Les projets et les vidéos appartiennent à l’utilisateur et sont conservés lors de la désinstallation.
 
-Pour la recette isolée, le même setup accepte `/DIR=<dossier de test> /IntegrationWindows=non`. Il crée le raccourci **Atelier d’anonymisation** dans ce dossier, avec le même exécutable et le même AppUserModelID que l’entrée Démarrer d’une installation ordinaire. Ce réglage réserve les écritures du test au dossier choisi et évite une entrée de désinstallation dans le compte courant.
+Pour la recette isolée, le même setup accepte `/DIR=<dossier de test> /IntegrationWindows=non`. Il crée le raccourci **Fuoricampo** dans ce dossier, avec le même exécutable et le même AppUserModelID que l’entrée Démarrer d’une installation ordinaire. Ce réglage réserve les écritures du test au dossier choisi et évite une entrée de désinstallation dans le compte courant.
 
 [Provenance et conditions de remise des composants tiers](DEPENDANCES.md)

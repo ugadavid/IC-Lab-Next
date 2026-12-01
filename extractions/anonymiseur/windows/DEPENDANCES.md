@@ -1,4 +1,4 @@
-# Fuoricampo 0.1.10 pour Windows x64
+# Fuoricampo 0.1.11 pour Windows x64
 
 Dans **Aide → Sources et licences**, chaque entrée donne sa référence, sa provenance et ses notices locales. Les versions d’Electron, Chromium et Node sont lues dans le processus installé. La liste des dépendances du moteur vidéo provient de la compilation Windows GPL 9.1 de BtbN du 30 novembre 2026.
 
